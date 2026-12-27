@@ -8,7 +8,7 @@
             <f:if condition="{pagination.previousPageNumber}">
                 <f:then>
                     <li class="page-item">
-                        <f:link.action action="listFiltered" controller="Academic" extensionName="Academics"
+                        <f:link.action action="list" controller="Academic" extensionName="Academics"
                             pluginName="List" arguments="{currentPage: pagination.previousPageNumber, filter: filter}"
                             class="page-link" title="{f:translate(key: 'pagination.previous', default: 'Previous')}">
                             <i class="bi bi-chevron-left"></i>
@@ -25,7 +25,7 @@
             <!-- Pages -->
             <f:for each="{pagination.allPageNumbers}" as="page">
                 <li class="page-item {f:if(condition: '{page} == {paginator.currentPageNumber}', then: 'active')}">
-                    <f:link.action action="listFiltered" controller="Academic" extensionName="Academics"
+                    <f:link.action action="list" controller="Academic" extensionName="Academics"
                         pluginName="List" arguments="{currentPage: page, filter: filter}" class="page-link">
                         {page}
                     </f:link.action>
@@ -36,7 +36,7 @@
             <f:if condition="{pagination.nextPageNumber}">
                 <f:then>
                     <li class="page-item">
-                        <f:link.action action="listFiltered" controller="Academic" extensionName="Academics"
+                        <f:link.action action="list" controller="Academic" extensionName="Academics"
                             pluginName="List" arguments="{currentPage: pagination.nextPageNumber, filter: filter}"
                             class="page-link" title="{f:translate(key: 'pagination.next', default: 'Next')}">
                             <i class="bi bi-chevron-right"></i>

@@ -60,8 +60,6 @@ plugin.tx_academics_list {
 }
 
 plugin.tx_academics_show {
-    # Unify namespace so Show (Detail) can read List arguments
-    view.pluginNamespace = tx_academics_list
     
     # Settings structure for FlexForm override
     settings {

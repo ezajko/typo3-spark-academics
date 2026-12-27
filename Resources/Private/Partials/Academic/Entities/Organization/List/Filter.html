@@ -11,9 +11,11 @@
         <!-- Search Field -->
         <f:if condition="{settings.view.frontendFilter.showSearch}">
             <div class="col-md-4">
-                <label for="filter-search" class="form-label fw-bold">Search</label>
+                <label for="filter-search" class="form-label fw-bold">
+                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:organization.search" />
+                </label>
                 <f:form.textfield name="filter[search]" id="filter-search" value="{filter.search}" class="form-control"
-                    placeholder="Organization name..." />
+                    placeholder="{f:translate(key: 'LLL:EXT:academics/Resources/Private/Language/locallang.xlf:organization.search_placeholder')}" />
             </div>
         </f:if>
 
@@ -22,9 +24,12 @@
             <!-- Organization Type Filter -->
             <f:if condition="{availableTypes}">
                 <div class="col-md-3">
-                    <label for="filter-type" class="form-label fw-bold">Type</label>
+                    <label for="filter-type" class="form-label fw-bold">
+                        <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:organization.type" />
+                    </label>
                     <f:form.select name="filter[organizationType]" id="filter-type" options="{availableTypes}"
-                        optionValueField="uid" optionLabelField="title" prependOptionLabel="-- All --"
+                        optionValueField="uid" optionLabelField="title"
+                        prependOptionLabel="{f:translate(key: 'LLL:EXT:academics/Resources/Private/Language/locallang.xlf:organization.all_types')}"
                         prependOptionValue="" value="{filter.organizationType}" class="form-select" />
                 </div>
             </f:if>
@@ -32,14 +37,17 @@
 
         <!-- Submit Button -->
         <div class="col-md-2 d-flex align-items-end">
-            <f:form.submit value="Filter" class="btn btn-primary w-100" />
+            <f:form.submit value="{f:translate(key: 'LLL:EXT:academics/Resources/Private/Language/locallang.xlf:organization.filter')}"
+                class="btn btn-primary w-100" />
         </div>
 
         <!-- Reset Button -->
         <f:if condition="{settings.view.frontendFilter.showReset}">
             <div class="col-md-auto d-flex align-items-end">
                 <f:link.action action="list" extensionName="Academics" pluginName="List"
-                    class="btn btn-outline-secondary">Reset</f:link.action>
+                    class="btn btn-outline-secondary">
+                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:organization.reset" />
+                </f:link.action>
             </div>
         </f:if>
     </f:form>

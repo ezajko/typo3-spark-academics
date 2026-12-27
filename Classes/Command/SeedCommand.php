@@ -599,6 +599,7 @@ class SeedCommand extends Command
             ['title' => 'Research Group', 'type' => 'research_group'],
             ['title' => 'Center', 'type' => 'center'],
             ['title' => 'Institute', 'type' => 'institute'],
+            ['title' => 'Laboratory', 'type' => 'laboratory', 'sorting' => 70],
         ];
 
         return $this->insertRecords($io, 'tx_academics_domain_model_organizationtype', $data, $pid, $force, 'type');

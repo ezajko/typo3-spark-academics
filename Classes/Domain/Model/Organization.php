@@ -44,8 +44,8 @@ class Organization extends AbstractEntity
     protected string $vision = '';
     
     // Page Links
-    protected int $landingPage = 0;    // Internal TYPO3 page for organization presentation
-    protected string $homePage = '';   // External homepage URL (organization's own website)
+    protected string $landingPage = ''; // Internal TYPO3 page link (t3://page?uid=...)
+    protected string $homePage = '';    // External homepage URL (organization's own website)
     
     // Relations
     protected ?OrganizationType $type = null;
@@ -279,12 +279,12 @@ class Organization extends AbstractEntity
         $this->vision = $vision;
     }
 
-    public function getLandingPage(): int
+    public function getLandingPage(): string
     {
         return $this->landingPage;
     }
 
-    public function setLandingPage(int $landingPage): void
+    public function setLandingPage(string $landingPage): void
     {
         $this->landingPage = $landingPage;
     }

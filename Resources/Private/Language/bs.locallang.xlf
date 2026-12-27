@@ -408,6 +408,106 @@
 				<source>Items Per Page (0 = show all)</source>
 				<target>Stavki po stranici (0 = prikaži sve)</target>
 			</trans-unit>
+
+			<!-- ================================================================== -->
+			<!-- Organization frontend labels -->
+			<!-- ================================================================== -->
+			<trans-unit id="item.not_found">
+				<source>Item not found.</source>
+				<target>Stavka nije pronađena.</target>
+			</trans-unit>
+			<trans-unit id="organization.no_results">
+				<source>No organizations found.</source>
+				<target>Nema pronađenih organizacija.</target>
+			</trans-unit>
+			<trans-unit id="organization.search">
+				<source>Search</source>
+				<target>Pretraga</target>
+			</trans-unit>
+			<trans-unit id="organization.search_placeholder">
+				<source>Search organizations...</source>
+				<target>Pretraži organizacije...</target>
+			</trans-unit>
+			<trans-unit id="organization.type">
+				<source>Type</source>
+				<target>Tip</target>
+			</trans-unit>
+			<trans-unit id="organization.all_types">
+				<source>All types</source>
+				<target>Svi tipovi</target>
+			</trans-unit>
+			<trans-unit id="organization.filter">
+				<source>Filter</source>
+				<target>Filtriraj</target>
+			</trans-unit>
+			<trans-unit id="organization.reset">
+				<source>Reset</source>
+				<target>Poništi</target>
+			</trans-unit>
+			<trans-unit id="organization.title">
+				<source>Title</source>
+				<target>Naziv</target>
+			</trans-unit>
+			<trans-unit id="organization.acronym">
+				<source>Acronym</source>
+				<target>Skraćenica</target>
+			</trans-unit>
+			<trans-unit id="organization.parent">
+				<source>Parent</source>
+				<target>Nadređena organizacija</target>
+			</trans-unit>
+			<trans-unit id="organization.action">
+				<source>Action</source>
+				<target>Akcija</target>
+			</trans-unit>
+			<trans-unit id="organization.show">
+				<source>Show</source>
+				<target>Prikaži</target>
+			</trans-unit>
+			<trans-unit id="organization.description">
+				<source>Description</source>
+				<target>Opis</target>
+			</trans-unit>
+			<trans-unit id="organization.sub_organizations">
+				<source>Sub-Organizations</source>
+				<target>Podorganizacije</target>
+			</trans-unit>
+			<trans-unit id="organization.members">
+				<source>Members</source>
+				<target>Članovi</target>
+			</trans-unit>
+			<trans-unit id="organization.information">
+				<source>Information</source>
+				<target>Informacije</target>
+			</trans-unit>
+			<trans-unit id="organization.head">
+				<source>Head</source>
+				<target>Rukovodilac</target>
+			</trans-unit>
+			<trans-unit id="organization.sub_units">
+				<source>Sub-units</source>
+				<target>Podjedinice</target>
+			</trans-unit>
+			<trans-unit id="organization.contact">
+				<source>Contact</source>
+				<target>Kontakt</target>
+			</trans-unit>
+			<trans-unit id="organization.room">
+				<source>Room</source>
+				<target>Prostorija</target>
+			</trans-unit>
+			<trans-unit id="organization.back_to_list">
+				<source>Back to List</source>
+				<target>Nazad na listu</target>
+			</trans-unit>
+			<trans-unit id="organization.more_information">
+				<source>More information</source>
+				<target>Više informacija</target>
+			</trans-unit>
+			<trans-unit id="organization.part_of">
+				<source>Part of</source>
+				<target>Dio organizacije</target>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

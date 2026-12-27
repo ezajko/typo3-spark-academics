@@ -4,6 +4,8 @@
     Detailed view for a single Organization entity
     Author: Ernedin Zajko <ezajko@root.ba>
 -->
+<f:variable name="childrenCount" value="{item.children -> f:count()}" />
+<f:variable name="membersCount" value="{item.primaryMembers -> f:count()}" />
 <div class="organization-detail">
     <div class="row">
         <!-- Main Content -->
@@ -23,11 +25,12 @@
                         </p>
                     </f:if>
 
-                    <hr>
-
                     <f:if condition="{item.description}">
-                        <div class="mb-4">
-                            <h5>Description</h5>
+                        <hr>
+                        <div class="mb-0">
+                            <h5>
+                                <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:organization.description" />
+                            </h5>
                             <f:format.html>{item.description}</f:format.html>
                         </div>
                     </f:if>
@@ -35,10 +38,12 @@
             </div>
 
             <!-- Child Organizations -->
-            <f:if condition="{item.children}">
+            <f:if condition="{childrenCount} > 0">
                 <div class="card mb-4 shadow-sm">
                     <div class="card-header bg-light">
-                        <h5 class="mb-0">Sub-Organizations</h5>
+                        <h5 class="mb-0">
+                            <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:organization.sub_organizations" />
+                        </h5>
                     </div>
                     <div class="list-group list-group-flush">
                         <f:for each="{item.children}" as="child">
@@ -55,13 +60,15 @@
             </f:if>
 
             <!-- Members -->
-            <f:if condition="{item.persons}">
+            <f:if condition="{membersCount} > 0">
                 <div class="card mb-4 shadow-sm">
                     <div class="card-header bg-light">
-                        <h5 class="mb-0">Members</h5>
+                        <h5 class="mb-0">
+                            <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:organization.members" />
+                        </h5>
                     </div>
                     <div class="list-group list-group-flush">
-                        <f:for each="{item.persons}" as="person">
+                        <f:for each="{item.primaryMembers}" as="person">
                             <div class="list-group-item d-flex justify-content-between align-items-center">
                                 <span>{person.firstName} {person.lastName}</span>
                                 <f:if condition="{person.academicRank}">
@@ -79,61 +86,94 @@
             <!-- Quick Info -->
             <div class="card mb-4 shadow-sm">
                 <div class="card-header bg-light">
-                    <h5 class="card-title mb-0 h6">Information</h5>
+                    <h5 class="card-title mb-0 h6">
+                        <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:organization.information" />
+                    </h5>
                 </div>
                 <ul class="list-group list-group-flush">
                     <f:if condition="{item.headPerson}">
                         <li class="list-group-item d-flex justify-content-between align-items-center">
-                            <span>Head</span>
+                            <span>
+                                <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:organization.head" />
+                            </span>
                             <span class="fw-bold">{item.headPerson.firstName} {item.headPerson.lastName}</span>
                         </li>
                     </f:if>
                     <f:if condition="{item.parent}">
                         <li class="list-group-item d-flex justify-content-between align-items-center">
-                            <span>Parent</span>
+                            <span>
+                                <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:organization.parent" />
+                            </span>
                             <f:link.action action="show" arguments="{organization: item.parent}" pageUid="{detailPid}">
                                 {item.parent.title}
                             </f:link.action>
                         </li>
                     </f:if>
-                    <f:if condition="{item.children}">
+                    <f:if condition="{childrenCount} > 0">
                         <li class="list-group-item d-flex justify-content-between align-items-center">
-                            <span>Sub-units</span>
-                            <span class="badge bg-primary rounded-pill">{item.children -> f:count()}</span>
+                            <span>
+                                <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:organization.sub_units" />
+                            </span>
+                            <span class="badge bg-primary rounded-pill">{childrenCount}</span>
                         </li>
                     </f:if>
                 </ul>
             </div>
 
             <!-- Contact -->
-            <f:if condition="{item.contactEmail} || {item.contactPhone} || {item.contactWebsite}">
+            <f:if condition="{item.email} || {item.phone} || {item.website} || {item.address} || {item.room} || {item.landingPage}">
                 <div class="card mb-4 shadow-sm">
                     <div class="card-header bg-light">
-                        <h5 class="card-title mb-0 h6">Contact</h5>
+                        <h5 class="card-title mb-0 h6">
+                            <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:organization.contact" />
+                        </h5>
                     </div>
                     <ul class="list-group list-group-flush">
-                        <f:if condition="{item.contactEmail}">
+                        <f:if condition="{item.email}">
                             <li class="list-group-item">
                                 <i class="bi bi-envelope me-2"></i>
-                                <a href="mailto:{item.contactEmail}">{item.contactEmail}</a>
+                                <a href="mailto:{item.email}">{item.email}</a>
                             </li>
                         </f:if>
-                        <f:if condition="{item.contactPhone}">
+                        <f:if condition="{item.phone}">
                             <li class="list-group-item">
-                                <i class="bi bi-telephone me-2"></i>{item.contactPhone}
+                                <i class="bi bi-telephone me-2"></i>{item.phone}
                             </li>
                         </f:if>
-                        <f:if condition="{item.contactWebsite}">
+                        <f:if condition="{item.address}">
+                            <li class="list-group-item">
+                                <i class="bi bi-geo-alt me-2"></i>{item.address}
+                            </li>
+                        </f:if>
+                        <f:if condition="{item.room}">
+                            <li class="list-group-item">
+                                <i class="bi bi-door-open me-2"></i>
+                                <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:organization.room" />: {item.room}
+                            </li>
+                        </f:if>
+                        <f:if condition="{item.website}">
                             <li class="list-group-item">
                                 <i class="bi bi-globe me-2"></i>
-                                <a href="{item.contactWebsite}" target="_blank">{item.contactWebsite}</a>
+                                <a href="{item.website}" target="_blank" rel="noopener">{item.website}</a>
+                            </li>
+                        </f:if>
+                        <f:if condition="{item.landingPage}">
+                            <li class="list-group-item">
+                                <f:link.typolink parameter="{item.landingPage}" class="btn btn-outline-primary btn-sm w-100">
+                                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:organization.more_information" />
+                                </f:link.typolink>
                             </li>
                         </f:if>
                     </ul>
                 </div>
             </f:if>
 
-            <f:link.action action="list" class="btn btn-outline-secondary w-100">Back to List</f:link.action>
+            <f:if condition="{settings.listPid}">
+                <f:link.action action="list" pageUid="{settings.listPid}" extensionName="Academics" pluginName="List"
+                    class="btn btn-outline-secondary w-100">
+                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:organization.back_to_list" />
+                </f:link.action>
+            </f:if>
         </div>
     </div>
 </div>

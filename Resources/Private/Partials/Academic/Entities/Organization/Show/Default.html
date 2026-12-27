@@ -84,41 +84,43 @@
         <!-- Sidebar -->
         <div class="col-lg-4">
             <!-- Quick Info -->
-            <div class="card mb-4 shadow-sm">
-                <div class="card-header bg-light">
-                    <h5 class="card-title mb-0 h6">
-                        <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:organization.information" />
-                    </h5>
+            <f:if condition="{item.headPerson} || {item.parent} || {childrenCount}">
+                <div class="card mb-4 shadow-sm">
+                    <div class="card-header bg-light">
+                        <h5 class="card-title mb-0 h6">
+                            <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:organization.information" />
+                        </h5>
+                    </div>
+                    <ul class="list-group list-group-flush">
+                        <f:if condition="{item.headPerson}">
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span>
+                                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:organization.head" />
+                                </span>
+                                <span class="fw-bold">{item.headPerson.firstName} {item.headPerson.lastName}</span>
+                            </li>
+                        </f:if>
+                        <f:if condition="{item.parent}">
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span>
+                                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:organization.parent" />
+                                </span>
+                                <f:link.action action="show" arguments="{organization: item.parent}" pageUid="{detailPid}">
+                                    {item.parent.title}
+                                </f:link.action>
+                            </li>
+                        </f:if>
+                        <f:if condition="{childrenCount} > 0">
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span>
+                                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:organization.sub_units" />
+                                </span>
+                                <span class="badge bg-primary rounded-pill">{childrenCount}</span>
+                            </li>
+                        </f:if>
+                    </ul>
                 </div>
-                <ul class="list-group list-group-flush">
-                    <f:if condition="{item.headPerson}">
-                        <li class="list-group-item d-flex justify-content-between align-items-center">
-                            <span>
-                                <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:organization.head" />
-                            </span>
-                            <span class="fw-bold">{item.headPerson.firstName} {item.headPerson.lastName}</span>
-                        </li>
-                    </f:if>
-                    <f:if condition="{item.parent}">
-                        <li class="list-group-item d-flex justify-content-between align-items-center">
-                            <span>
-                                <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:organization.parent" />
-                            </span>
-                            <f:link.action action="show" arguments="{organization: item.parent}" pageUid="{detailPid}">
-                                {item.parent.title}
-                            </f:link.action>
-                        </li>
-                    </f:if>
-                    <f:if condition="{childrenCount} > 0">
-                        <li class="list-group-item d-flex justify-content-between align-items-center">
-                            <span>
-                                <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:organization.sub_units" />
-                            </span>
-                            <span class="badge bg-primary rounded-pill">{childrenCount}</span>
-                        </li>
-                    </f:if>
-                </ul>
-            </div>
+            </f:if>
 
             <!-- Contact -->
             <f:if condition="{item.email} || {item.phone} || {item.website} || {item.address} || {item.room} || {item.landingPage}">

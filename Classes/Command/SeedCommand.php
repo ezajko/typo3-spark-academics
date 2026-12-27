@@ -27,7 +27,8 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
  * 
  * Seeds: ScientificField (OECD FOS), AcademicRank, AcademicTitle, 
  *        ProjectStatus, ProjectType, FundingProgram,
- *        SDG, CourseCategory, StudyCycle, CourseStatus, TeachingMethod, Language
+ *        SDG, CourseCategory, StudyCycle, CourseStatus, TeachingMethod, Language,
+ *        StudyType, ModeOfStudy, OrganizationType, PersonType
  * 
  * Usage:
  *   ddev typo3 academics:seed --pid=123
@@ -58,6 +59,8 @@ class SeedCommand extends Command
         'languages',
         'study-types',
         'study-modes',
+        'organization-types',
+        'person-types',
     ];
 
     protected function configure(): void
@@ -81,7 +84,7 @@ class SeedCommand extends Command
                 'force',
                 'f',
                 InputOption::VALUE_NONE,
-                'Force seeding even if records already exist (will skip duplicates)'
+                'Update existing records instead of skipping them'
             );
     }
 
@@ -125,7 +128,7 @@ class SeedCommand extends Command
         }
         
         if ($type === 'all' || $type === 'project-status') {
-            $folderPid = $this->getOrCreateFolderPage($io, $pid, 'Statusi projekata', 'Project Status');
+            $folderPid = $this->getOrCreateFolderPage($io, $pid, 'Statusi projekata', 'Project Statuses');
             $totalInserted += $this->seedProjectStatus($io, $folderPid, $force);
         }
         
@@ -155,7 +158,7 @@ class SeedCommand extends Command
         }
         
         if ($type === 'all' || $type === 'course-status') {
-            $folderPid = $this->getOrCreateFolderPage($io, $pid, 'Statusi predmeta', 'Course Status');
+            $folderPid = $this->getOrCreateFolderPage($io, $pid, 'Statusi predmeta', 'Course Statuses');
             $totalInserted += $this->seedCourseStatus($io, $folderPid, $force);
         }
         
@@ -178,6 +181,16 @@ class SeedCommand extends Command
             $folderPid = $this->getOrCreateFolderPage($io, $pid, 'Načini studiranja', 'Study Modes');
             $totalInserted += $this->seedStudyModes($io, $folderPid, $force);
         }
+
+        if ($type === 'all' || $type === 'organization-types') {
+            $folderPid = $this->getOrCreateFolderPage($io, $pid, 'Tipovi organizacija', 'Organization Types');
+            $totalInserted += $this->seedOrganizationTypes($io, $folderPid, $force);
+        }
+
+        if ($type === 'all' || $type === 'person-types') {
+            $folderPid = $this->getOrCreateFolderPage($io, $pid, 'Tipovi osoba', 'Person Types');
+            $totalInserted += $this->seedPersonTypes($io, $folderPid, $force);
+        }
         
         $io->success("Seeding complete! Total records inserted: $totalInserted");
         
@@ -190,32 +203,63 @@ class SeedCommand extends Command
     private function getOrCreateFolderPage(SymfonyStyle $io, int $parentPid, string $title, string $titleEn): int
     {
         $connection = GeneralUtility::makeInstance(ConnectionPool::class)->getConnectionForTable('pages');
-        
-        // Check if folder already exists
-        $existing = $connection->select(
-            ['uid'],
+
+        // Check if folder already exists (accept both localized and English folder titles)
+        $existingFolders = $connection->select(
+            ['uid', 'title'],
             'pages',
-            ['pid' => $parentPid, 'title' => $title, 'doktype' => 254, 'deleted' => 0]
-        )->fetchAssociative();
-        
-        if ($existing) {
-            $io->text("  → Using existing folder: $title (UID: {$existing['uid']})");
-            return (int)$existing['uid'];
+            ['pid' => $parentPid, 'doktype' => 254, 'deleted' => 0]
+        )->fetchAllAssociative();
+
+        foreach ($existingFolders as $folder) {
+            if (in_array($folder['title'], [$title, $titleEn], true)) {
+                $io->text("  → Using existing folder: {$folder['title']} (UID: {$folder['uid']})");
+                return (int)$folder['uid'];
+            }
         }
-        
+
+        // Build a unique slug below the parent page
+        $parent = $connection->select(
+            ['slug'],
+            'pages',
+            ['uid' => $parentPid, 'deleted' => 0]
+        )->fetchAssociative();
+        $parentSlug = rtrim((string)($parent['slug'] ?? ''), '/');
+        $slugPart = strtolower(trim((string)preg_replace('/[^a-z0-9]+/i', '-', $titleEn), '-'));
+        $slug = $parentSlug . '/' . $slugPart;
+        $baseSlug = $slug;
+        $suffix = 2;
+        while ($connection->count('*', 'pages', ['slug' => $slug, 'deleted' => 0]) > 0) {
+            $slug = $baseSlug . '-' . $suffix;
+            $suffix++;
+        }
+
         // Create new folder page
+        $maxSorting = (int)$connection->fetchOne(
+            'SELECT MAX(sorting) FROM pages WHERE pid = ? AND deleted = 0',
+            [$parentPid]
+        );
         $connection->insert('pages', [
             'pid' => $parentPid,
             'doktype' => 254, // Folder
-            'title' => $title,
-            'slug' => '/' . strtolower(str_replace(' ', '-', $titleEn)),
+            'title' => $titleEn,
+            'slug' => $slug,
+            'sorting' => $maxSorting + 256,
+            'perms_user' => 31,
+            'perms_group' => 27,
+            'perms_everybody' => 0,
+            'hidden' => 0,
+            'nav_hide' => 0,
+            'sys_language_uid' => 0,
+            'l10n_parent' => 0,
+            'fe_group' => '',
             'tstamp' => time(),
             'crdate' => time(),
         ]);
-        
+
         $newUid = (int)$connection->lastInsertId('pages');
-        $io->text("  → Created folder: $title (UID: $newUid)");
-        
+        $io->text("  → Created folder: $titleEn (UID: $newUid)");
+
         return $newUid;
     }
 
@@ -269,7 +313,7 @@ class SeedCommand extends Command
             ['code' => '5.9', 'title' => 'Other Social Sciences', 'level' => 2],
         ];
         
-        return $this->insertRecords($io, 'tx_academics_domain_model_scientific_field', $data, $pid, $force, 'code');
+        return $this->insertRecords($io, 'tx_academics_domain_model_scientificfield', $data, $pid, $force, 'code');
     }
 
     /**
@@ -294,7 +338,7 @@ class SeedCommand extends Command
             ['title' => 'Research Advisor', 'abbreviation' => 'Res. Adv.', 'sorting' => 15],
         ];
         
-        return $this->insertRecords($io, 'tx_academics_domain_model_academic_rank', $data, $pid, $force, 'title');
+        return $this->insertRecords($io, 'tx_academics_domain_model_academicrank', $data, $pid, $force, 'title');
     }
 
     /**
@@ -316,7 +360,7 @@ class SeedCommand extends Command
             ['title' => 'Academician', 'abbreviation' => 'Acad.', 'abbreviation_after' => '', 'sorting' => 5],
         ];
         
-        return $this->insertRecords($io, 'tx_academics_domain_model_academic_title', $data, $pid, $force, 'title');
+        return $this->insertRecords($io, 'tx_academics_domain_model_academictitle', $data, $pid, $force, 'title');
     }
 
     /**
@@ -336,7 +380,7 @@ class SeedCommand extends Command
             ['title' => 'Suspended', 'description' => 'Project suspended'],
         ];
         
-        return $this->insertRecords($io, 'tx_academics_domain_model_project_status', $data, $pid, $force, 'title');
+        return $this->insertRecords($io, 'tx_academics_domain_model_projectstatus', $data, $pid, $force, 'title');
     }
 
     /**
@@ -356,7 +400,7 @@ class SeedCommand extends Command
             ['title' => 'Innovation Project', 'description' => 'Innovation project'],
         ];
         
-        return $this->insertRecords($io, 'tx_academics_domain_model_project_type', $data, $pid, $force, 'title');
+        return $this->insertRecords($io, 'tx_academics_domain_model_projecttype', $data, $pid, $force, 'title');
     }
 
     /**
@@ -380,7 +424,7 @@ class SeedCommand extends Command
             ['title' => 'Internal Funding', 'description' => 'Internal / Self-funded'],
         ];
         
-        return $this->insertRecords($io, 'tx_academics_domain_model_funding_program', $data, $pid, $force, 'title');
+        return $this->insertRecords($io, 'tx_academics_domain_model_fundingprogram', $data, $pid, $force, 'title');
     }
 
     /**
@@ -428,7 +472,7 @@ class SeedCommand extends Command
             ['title' => 'Practical Course', 'code' => 'E', 'description' => 'Practice/internship course', 'sorting' => 50],
         ];
         
-        return $this->insertRecords($io, 'tx_academics_domain_model_course_category', $data, $pid, $force, 'code');
+        return $this->insertRecords($io, 'tx_academics_domain_model_coursecategory', $data, $pid, $force, 'code');
     }
 
     /**
@@ -444,7 +488,7 @@ class SeedCommand extends Command
             ['title' => 'Third Cycle (Doctoral)', 'level' => 3, 'description' => 'Doctoral studies, 180 ECTS'],
         ];
         
-        return $this->insertRecords($io, 'tx_academics_domain_model_study_cycle', $data, $pid, $force, 'level');
+        return $this->insertRecords($io, 'tx_academics_domain_model_studycycle', $data, $pid, $force, 'level');
     }
 
     /**
@@ -461,7 +505,7 @@ class SeedCommand extends Command
             ['title' => 'Draft', 'code' => 'draft', 'sorting' => 5],
         ];
         
-        return $this->insertRecords($io, 'tx_academics_domain_model_course_status', $data, $pid, $force, 'code');
+        return $this->insertRecords($io, 'tx_academics_domain_model_coursestatus', $data, $pid, $force, 'code');
     }
 
     /**
@@ -484,7 +528,7 @@ class SeedCommand extends Command
             ['title' => 'Workshops', 'description' => 'Interactive hands-on workshops', 'sorting' => 100],
         ];
         
-        return $this->insertRecords($io, 'tx_academics_domain_model_teaching_method', $data, $pid, $force, 'title');
+        return $this->insertRecords($io, 'tx_academics_domain_model_teachingmethod', $data, $pid, $force, 'title');
     }
 
     /**
@@ -522,7 +566,7 @@ class SeedCommand extends Command
             ['title' => 'Specialist', 'description' => 'Specialist study program', 'sorting' => 40],
         ];
 
-        return $this->insertRecords($io, 'tx_academics_domain_model_study_type', $data, $pid, $force, 'title');
+        return $this->insertRecords($io, 'tx_academics_domain_model_studytype', $data, $pid, $force, 'title');
     }
 
     /**
@@ -538,7 +582,43 @@ class SeedCommand extends Command
             ['title' => 'Distance Learning', 'description' => 'Distance learning / E-learning', 'sorting' => 30],
         ];
 
-        return $this->insertRecords($io, 'tx_academics_domain_model_mode_of_study', $data, $pid, $force, 'title');
+        return $this->insertRecords($io, 'tx_academics_domain_model_modeofstudy', $data, $pid, $force, 'title');
+    }
+
+    /**
+     * Seeds Organization Types
+     */
+    private function seedOrganizationTypes(SymfonyStyle $io, int $pid, bool $force): int
+    {
+        $io->section('Seeding Organization Types');
+
+        $data = [
+            ['title' => 'Department', 'type' => 'department'],
+            ['title' => 'Chair', 'type' => 'chair'],
+            ['title' => 'Research Lab', 'type' => 'research_lab'],
+            ['title' => 'Research Group', 'type' => 'research_group'],
+            ['title' => 'Center', 'type' => 'center'],
+            ['title' => 'Institute', 'type' => 'institute'],
+        ];
+
+        return $this->insertRecords($io, 'tx_academics_domain_model_organizationtype', $data, $pid, $force, 'type');
+    }
+
+    /**
+     * Seeds Person Types
+     */
+    private function seedPersonTypes(SymfonyStyle $io, int $pid, bool $force): int
+    {
+        $io->section('Seeding Person Types');
+
+        $data = [
+            ['title' => 'Internal Staff', 'abbreviation' => 'INT', 'title_en' => 'Internal Staff', 'is_external' => 0],
+            ['title' => 'Visiting Professor', 'abbreviation' => 'VP', 'title_en' => 'Visiting Professor', 'is_external' => 1],
+            ['title' => 'Guest Lecturer', 'abbreviation' => 'GL', 'title_en' => 'Guest Lecturer', 'is_external' => 1],
+            ['title' => 'External Collaborator', 'abbreviation' => 'EC', 'title_en' => 'External Collaborator', 'is_external' => 1],
+        ];
+
+        return $this->insertRecords($io, 'tx_academics_domain_model_persontype', $data, $pid, $force, 'abbreviation');
     }
 
     /**
@@ -548,38 +628,48 @@ class SeedCommand extends Command
     {
         $connection = GeneralUtility::makeInstance(ConnectionPool::class)->getConnectionForTable($table);
         $inserted = 0;
+        $updated = 0;
         $skipped = 0;
-        
-        foreach ($data as $record) {
-            // Check if record already exists
-            $existing = $connection->count(
-                '*',
-                $table,
-                [$uniqueField => $record[$uniqueField], 'pid' => $pid, 'deleted' => 0]
-            );
-            
-            if ($existing > 0 && !$force) {
-                $skipped++;
-                continue;
+
+        $connection->beginTransaction();
+        try {
+            foreach ($data as $record) {
+                // Check if record already exists in this lookup folder
+                $existingUid = $connection->select(
+                    ['uid'],
+                    $table,
+                    [$uniqueField => $record[$uniqueField], 'pid' => $pid, 'deleted' => 0]
+                )->fetchOne();
+
+                if ($existingUid !== false) {
+                    if (!$force) {
+                        $skipped++;
+                        continue;
+                    }
+
+                    unset($record['uid'], $record['pid']);
+                    $record['tstamp'] = time();
+                    $connection->update($table, $record, ['uid' => (int)$existingUid]);
+                    $updated++;
+                    continue;
+                }
+
+                // Add system fields
+                $record['pid'] = $pid;
+                $record['tstamp'] = time();
+                $record['crdate'] = time();
+
+                $connection->insert($table, $record);
+                $inserted++;
             }
-            
-            if ($existing > 0 && $force) {
-                // Skip duplicate even with force flag
-                $skipped++;
-                continue;
-            }
-            
-            // Add system fields
-            $record['pid'] = $pid;
-            $record['tstamp'] = time();
-            $record['crdate'] = time();
-            
-            $connection->insert($table, $record);
-            $inserted++;
+            $connection->commit();
+        } catch (\Throwable $e) {
+            $connection->rollBack();
+            throw $e;
         }
-        
-        $io->text("  - Inserted: $inserted, Skipped: $skipped");
-        
-        return $inserted;
+
+        $io->text("  - Inserted: $inserted, Updated: $updated, Skipped: $skipped");
+
+        return $inserted + $updated;
     }
 }

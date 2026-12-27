@@ -593,16 +593,97 @@ class SeedCommand extends Command
         $io->section('Seeding Organization Types');
 
         $data = [
-            ['title' => 'Department', 'type' => 'department'],
-            ['title' => 'Chair', 'type' => 'chair'],
-            ['title' => 'Research Lab', 'type' => 'research_lab'],
-            ['title' => 'Research Group', 'type' => 'research_group'],
-            ['title' => 'Center', 'type' => 'center'],
-            ['title' => 'Institute', 'type' => 'institute'],
-            ['title' => 'Laboratory', 'type' => 'laboratory', 'sorting' => 70],
+            ['title' => 'Odsjek', 'type' => 'department', 'sorting' => 10],
+            ['title' => 'Katedra', 'type' => 'chair', 'sorting' => 20],
+            ['title' => 'Istraživačka laboratorija', 'type' => 'research_lab', 'sorting' => 30],
+            ['title' => 'Istraživačka grupa', 'type' => 'research_group', 'sorting' => 40],
+            ['title' => 'Centar', 'type' => 'center', 'sorting' => 50],
+            ['title' => 'Institut', 'type' => 'institute', 'sorting' => 60],
+            ['title' => 'Laboratorija', 'type' => 'laboratory', 'sorting' => 70],
         ];
 
-        return $this->insertRecords($io, 'tx_academics_domain_model_organizationtype', $data, $pid, $force, 'type');
+        $result = $this->insertRecords($io, 'tx_academics_domain_model_organizationtype', $data, $pid, $force, 'type', ['l10n_parent' => 0]);
+        $result += $this->seedOrganizationTypeTranslations($io, $pid, $force);
+
+        return $result;
+    }
+
+    /**
+     * Seeds English translations for organization types
+     */
+    private function seedOrganizationTypeTranslations(SymfonyStyle $io, int $pid, bool $force): int
+    {
+        $translations = [
+            'department' => 'Department',
+            'chair' => 'Chair',
+            'research_lab' => 'Research Lab',
+            'research_group' => 'Research Group',
+            'center' => 'Center',
+            'institute' => 'Institute',
+            'laboratory' => 'Laboratory',
+        ];
+        $table = 'tx_academics_domain_model_organizationtype';
+        $connection = GeneralUtility::makeInstance(ConnectionPool::class)->getConnectionForTable($table);
+        $inserted = 0;
+        $updated = 0;
+        $skipped = 0;
+
+        $connection->beginTransaction();
+        try {
+            foreach ($translations as $type => $title) {
+                $default = $connection->select(
+                    ['uid', 'sorting'],
+                    $table,
+                    ['pid' => $pid, 'type' => $type, 'sys_language_uid' => 0, 'deleted' => 0]
+                )->fetchAssociative();
+                if (!$default) {
+                    continue;
+                }
+
+                $translationUid = $connection->select(
+                    ['uid'],
+                    $table,
+                    ['pid' => $pid, 'l10n_parent' => (int)$default['uid'], 'sys_language_uid' => 1, 'deleted' => 0]
+                )->fetchOne();
+
+                if ($translationUid !== false) {
+                    if (!$force) {
+                        $skipped++;
+                        continue;
+                    }
+                    $connection->update($table, [
+                        'title' => $title,
+                        'type' => $type,
+                        'sorting' => (int)$default['sorting'],
+                        'tstamp' => time(),
+                    ], ['uid' => (int)$translationUid]);
+                    $updated++;
+                    continue;
+                }
+
+                $connection->insert($table, [
+                    'pid' => $pid,
+                    'tstamp' => time(),
+                    'crdate' => time(),
+                    'deleted' => 0,
+                    'hidden' => 0,
+                    'sys_language_uid' => 1,
+                    'l10n_parent' => (int)$default['uid'],
+                    'title' => $title,
+                    'type' => $type,
+                    'sorting' => (int)$default['sorting'],
+                ]);
+                $inserted++;
+            }
+            $connection->commit();
+        } catch (\Throwable $e) {
+            $connection->rollBack();
+            throw $e;
+        }
+
+        $io->text("  - Translations inserted: $inserted, Updated: $updated, Skipped: $skipped");
+
+        return $inserted + $updated;
     }
 
     /**
@@ -625,7 +706,15 @@ class SeedCommand extends Command
     /**
      * Helper method to insert records into a table
      */
-    private function insertRecords(SymfonyStyle $io, string $table, array $data, int $pid, bool $force, string $uniqueField): int
+    private function insertRecords(
+        SymfonyStyle $io,
+        string $table,
+        array $data,
+        int $pid,
+        bool $force,
+        string $uniqueField,
+        array $additionalConditions = []
+    ): int
     {
         $connection = GeneralUtility::makeInstance(ConnectionPool::class)->getConnectionForTable($table);
         $inserted = 0;
@@ -639,7 +728,7 @@ class SeedCommand extends Command
                 $existingUid = $connection->select(
                     ['uid'],
                     $table,
-                    [$uniqueField => $record[$uniqueField], 'pid' => $pid, 'deleted' => 0]
+                    array_merge([$uniqueField => $record[$uniqueField], 'pid' => $pid, 'deleted' => 0], $additionalConditions)
                 )->fetchOne();
 
                 if ($existingUid !== false) {

@@ -53,6 +53,9 @@ class Person extends AbstractEntity
     /** @var AcademicRank|null Academic rank (e.g., Full Professor, Associate Professor) */
     protected ?AcademicRank $academicRank = null;
 
+    /** @var string Position or job title (e.g., Head of Teaching Office) */
+    protected string $position = '';
+
     /** @var PersonType|null Person type (internal, visiting, guest, etc.) */
     protected ?PersonType $personType = null;
 
@@ -296,6 +299,16 @@ class Person extends AbstractEntity
     public function setAcademicRank(?AcademicRank $academicRank): void
     {
         $this->academicRank = $academicRank;
+    }
+
+    public function getPosition(): string
+    {
+        return $this->position;
+    }
+
+    public function setPosition(string $position): void
+    {
+        $this->position = $position;
     }
 
     public function getPersonType(): ?PersonType

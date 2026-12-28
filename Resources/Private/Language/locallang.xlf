@@ -471,6 +471,33 @@
 			<trans-unit id="project.back_to_list">
 				<source>Back to List</source>
 			</trans-unit>
+			<trans-unit id="person.position">
+				<source>Position</source>
+			</trans-unit>
+			<trans-unit id="fe.search">
+				<source>Search</source>
+			</trans-unit>
+			<trans-unit id="fe.search_placeholder">
+				<source>Name, email...</source>
+			</trans-unit>
+			<trans-unit id="fe.organization">
+				<source>Organization</source>
+			</trans-unit>
+			<trans-unit id="fe.rank">
+				<source>Rank</source>
+			</trans-unit>
+			<trans-unit id="fe.type">
+				<source>Type</source>
+			</trans-unit>
+			<trans-unit id="fe.filter">
+				<source>Filter</source>
+			</trans-unit>
+			<trans-unit id="fe.reset">
+				<source>Reset</source>
+			</trans-unit>
+			<trans-unit id="fe.all">
+				<source>-- All --</source>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

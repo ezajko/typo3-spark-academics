@@ -86,9 +86,9 @@ return [
         'name' => [
             'showitem' => 'first_name, last_name',
         ],
-        // Affiliation palette: academic title, rank, type, and primary organization
+        // Affiliation palette: academic title, rank, position, type, and primary organization
         'affiliation' => [
-            'showitem' => 'academic_title, academic_rank, person_type, primary_organization',
+            'showitem' => 'academic_title, academic_rank, position, person_type, primary_organization',
         ],
         'status' => [
             'showitem' => 'is_academic, is_council_member, staff_status',
@@ -242,6 +242,16 @@ return [
                     ['', 0],
                 ],
                 'default' => 0,
+            ],
+        ],
+        'position' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:academics/Resources/Private/Language/locallang.xlf:person.position',
+            'config' => [
+                'type' => 'input',
+                'size' => 50,
+                'max' => 255,
+                'eval' => 'trim',
             ],
         ],
         'person_type' => [

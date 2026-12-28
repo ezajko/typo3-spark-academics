@@ -28,8 +28,13 @@
                     </div>
                     <!-- Content -->
                     <div class="flex-grow-1">
-                        <h6 class="mb-0">{item.academicTitle.title} {item.firstName} {item.lastName}</h6>
-                        <small class="text-muted">{item.academicRank.title}</small>
+                        <h6 class="mb-0"><f:if condition="{item.academicTitle.abbreviation}">{item.academicTitle.abbreviation} </f:if>{item.firstName} {item.lastName}</h6>
+                        <small class="text-muted">
+                            <f:if condition="{item.position}">
+                                <f:then>{item.position}</f:then>
+                                <f:else><f:if condition="{item.academicRank}">{item.academicRank.title}</f:if></f:else>
+                            </f:if>
+                        </small>
                     </div>
                     <!-- Email (optional) -->
                     <f:if condition="{item.contactEmail}">

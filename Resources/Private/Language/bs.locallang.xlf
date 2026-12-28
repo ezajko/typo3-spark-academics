@@ -616,6 +616,42 @@
 				<source>Back to List</source>
 				<target>Nazad na listu</target>
 			</trans-unit>
+			<trans-unit id="person.position">
+				<source>Position</source>
+				<target>Radno mjesto</target>
+			</trans-unit>
+			<trans-unit id="fe.search">
+				<source>Search</source>
+				<target>Pretraga</target>
+			</trans-unit>
+			<trans-unit id="fe.search_placeholder">
+				<source>Name, email...</source>
+				<target>Ime, email...</target>
+			</trans-unit>
+			<trans-unit id="fe.organization">
+				<source>Organization</source>
+				<target>Organizacija</target>
+			</trans-unit>
+			<trans-unit id="fe.rank">
+				<source>Rank</source>
+				<target>Zvanje</target>
+			</trans-unit>
+			<trans-unit id="fe.type">
+				<source>Type</source>
+				<target>Tip</target>
+			</trans-unit>
+			<trans-unit id="fe.filter">
+				<source>Filter</source>
+				<target>Filtriraj</target>
+			</trans-unit>
+			<trans-unit id="fe.reset">
+				<source>Reset</source>
+				<target>Poništi</target>
+			</trans-unit>
+			<trans-unit id="fe.all">
+				<source>-- All --</source>
+				<target>-- Sve --</target>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

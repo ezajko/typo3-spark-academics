@@ -32,12 +32,17 @@
                                 <f:link.action action="show" arguments="{person: item}" pageUid="{detailPid}"
                                     pluginName="Show" extensionName="Academics"
                                     class="text-decoration-none text-dark stretched-link">
-                                    {item.academicTitle.title} {item.firstName} {item.lastName}
+                                    <f:if condition="{item.academicTitle.abbreviation}">{item.academicTitle.abbreviation} </f:if>{item.firstName} {item.lastName}
                                 </f:link.action>
                             </h5>
 
-                            <f:if condition="{item.academicRank}">
-                                <p class="card-text text-muted small mb-1">{item.academicRank.title}</p>
+                            <f:if condition="{item.position}">
+                                <p class="card-text text-muted small mb-1">{item.position}</p>
+                            <f:else>
+                                <f:if condition="{item.academicRank}">
+                                    <p class="card-text text-muted small mb-1">{item.academicRank.title}</p>
+                                </f:if>
+                            </f:else>
                             </f:if>
                             <f:if condition="{item.primaryOrganization}">
                                 <p class="card-text text-muted smaller mb-0">{item.primaryOrganization.title}</p>

@@ -25,16 +25,17 @@
         </div>
         <div class="col">
             <h1 class="h2 fw-bold mb-1">
-                <f:if condition="{item.academicTitle}">{item.academicTitle.title} </f:if>{item.firstName}
+                <f:if condition="{item.academicTitle.abbreviation}">{item.academicTitle.abbreviation} </f:if>{item.firstName}
                 {item.lastName}
             </h1>
             <p class="text-muted mb-0 fs-5">
-                <f:if condition="{item.academicRank}">{item.academicRank.title}</f:if>
-                <f:if condition="{item.academicRank} && {item.primaryOrganization}"> · </f:if>
+                <f:if condition="{item.position}">
+                    <f:then>{item.position}</f:then>
+                    <f:else><f:if condition="{item.academicRank}">{item.academicRank.title}</f:if></f:else>
+                </f:if>
                 <f:if condition="{item.primaryOrganization}">
-                    <f:link.action action="show" arguments="{organization: item.primaryOrganization}" pluginName="Pi2">
-                        {item.primaryOrganization.title}
-                    </f:link.action>
+                    <f:if condition="{item.position} || {item.academicRank}"> · </f:if>
+                    {item.primaryOrganization.title}
                 </f:if>
             </p>
         </div>

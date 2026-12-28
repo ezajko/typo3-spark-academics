@@ -37,7 +37,7 @@ return [
     'types' => [
         '1' => [
             'showitem' => '
-                --div--;General, sys_language_uid, l10n_parent, l10n_diffsource, hidden, title, acronym, uuid, description, start_date, end_date, status, project_type, keywords, landing_page,
+                --div--;General, sys_language_uid, l10n_parent, l10n_diffsource, hidden, title, acronym, uuid, description, start_date, end_date, status, scope, project_type, keywords, landing_page,
                 --div--;Budget, funding_program, grant_agreement_number, total_budget, local_budget,
                 --div--;People, coordinator, persons, partners,
                 --div--;Classification, scientific_fields,
@@ -374,6 +374,21 @@ return [
                 'cols' => 40,
                 'rows' => 3,
                 'eval' => 'trim',
+            ],
+        ],
+        'scope' => [
+            'exclude' => true,
+            'label' => 'Project Scope',
+            'description' => 'International or national project',
+            'config' => [
+                'type' => 'select',
+                'renderType' => 'selectSingle',
+                'items' => [
+                    ['label' => '-- Select Scope --', 'value' => ''],
+                    ['label' => 'International', 'value' => 'international'],
+                    ['label' => 'National', 'value' => 'national'],
+                ],
+                'default' => '',
             ],
         ],
         'project_type' => [

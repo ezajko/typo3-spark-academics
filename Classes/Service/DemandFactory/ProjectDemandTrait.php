@@ -46,6 +46,11 @@ trait ProjectDemandTrait
         if (!empty($filter['projectType'])) {
             $demand->setProjectType((int)$filter['projectType']);
         }
+
+        // Project Scope filter
+        if (!empty($filter['scope'])) {
+            $demand->setScope((string)$filter['scope']);
+        }
         
         // Funding Program filter
         if (!empty($filter['fundingProgram'])) {

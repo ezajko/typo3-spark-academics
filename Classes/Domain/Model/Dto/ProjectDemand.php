@@ -34,6 +34,11 @@ class ProjectDemand extends AbstractDemand
     protected int $projectType = 0;
 
     /**
+     * Filter by project scope (international / national)
+     */
+    protected string $scope = '';
+
+    /**
      * Filter by funding program
      */
     protected int $fundingProgram = 0;
@@ -90,6 +95,21 @@ class ProjectDemand extends AbstractDemand
     public function setProjectType(int $projectType): self
     {
         $this->projectType = $projectType;
+        return $this;
+    }
+
+    // =========================================================================
+    // Scope
+    // =========================================================================
+
+    public function getScope(): string
+    {
+        return $this->scope;
+    }
+
+    public function setScope(string $scope): self
+    {
+        $this->scope = $scope;
         return $this;
     }
 
@@ -187,6 +207,7 @@ class ProjectDemand extends AbstractDemand
     {
         return $this->projectStatus > 0
             || $this->projectType > 0
+            || $this->scope !== ''
             || $this->fundingProgram > 0
             || $this->scientificField > 0
             || $this->organization > 0
@@ -204,6 +225,9 @@ class ProjectDemand extends AbstractDemand
         }
         if ($this->projectType > 0) {
             $filters['projectType'] = $this->projectType;
+        }
+        if ($this->scope !== '') {
+            $filters['scope'] = $this->scope;
         }
         if ($this->fundingProgram > 0) {
             $filters['fundingProgram'] = $this->fundingProgram;

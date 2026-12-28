@@ -56,6 +56,11 @@ class Project extends AbstractEntity
     protected string $keywords = '';
 
     /**
+     * Project scope: international or national
+     */
+    protected string $scope = '';
+
+    /**
      * Project type classification
      * CERIF: cfProj_Class (semantic layer)
      */
@@ -388,6 +393,16 @@ class Project extends AbstractEntity
             return [];
         }
         return array_map('trim', explode(',', $this->keywords));
+    }
+
+    public function getScope(): string
+    {
+        return $this->scope;
+    }
+
+    public function setScope(string $scope): void
+    {
+        $this->scope = $scope;
     }
 
     public function getProjectType(): ?ProjectType

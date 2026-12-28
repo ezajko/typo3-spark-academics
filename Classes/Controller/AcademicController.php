@@ -128,6 +128,14 @@ class AcademicController extends ActionController
      */
     public function listAction(int $currentPage = 1, ?array $filter = null): ResponseInterface
     {
+        // Post/Redirect/Get: avoid leaving a POST entry in browser history
+        if ($this->request->getMethod() === 'POST') {
+            $arguments = [];
+            if (!empty($filter)) {
+                $arguments['filter'] = $filter;
+            }
+            return $this->redirect('list', null, null, $arguments);
+        }
         return $this->dispatchListAction($this->settings, $currentPage, $filter);
     }
 

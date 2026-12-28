@@ -37,12 +37,14 @@
                             </h5>
 
                             <f:if condition="{item.position}">
-                                <p class="card-text text-muted small mb-1">{item.position}</p>
-                            <f:else>
-                                <f:if condition="{item.academicRank}">
-                                    <p class="card-text text-muted small mb-1">{item.academicRank.title}</p>
-                                </f:if>
-                            </f:else>
+                                <f:then>
+                                    <p class="card-text text-muted small mb-1">{item.position}</p>
+                                </f:then>
+                                <f:else>
+                                    <f:if condition="{item.academicRank}">
+                                        <p class="card-text text-muted small mb-1">{item.academicRank.title}</p>
+                                    </f:if>
+                                </f:else>
                             </f:if>
                             <f:if condition="{item.primaryOrganization}">
                                 <p class="card-text text-muted smaller mb-0">{item.primaryOrganization.title}</p>
@@ -66,7 +68,7 @@
     <f:else>
         <div class="alert alert-info">
             <i class="bi bi-info-circle me-2"></i>
-            <f:translate key="fe.no_results" extensionName="spark_academics" />
+            <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:fe.no_results" />
         </div>
     </f:else>
 </f:if>

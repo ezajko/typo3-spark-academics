@@ -29,7 +29,9 @@
             <p class="text-muted mb-2">
                 <f:if condition="{item.position}">
                     <f:then>{item.position}</f:then>
-                    <f:else><f:if condition="{item.academicRank}">{item.academicRank.title}</f:if></f:else>
+                    <f:else>
+                        <f:if condition="{item.academicRank}">{item.academicRank.title}</f:if>
+                    </f:else>
                 </f:if>
             </p>
 
@@ -43,13 +45,13 @@
                 <f:if condition="{item.contactEmail}">
                     <a href="mailto:{item.contactEmail}" class="btn btn-sm btn-outline-primary">
                         <i class="bi bi-envelope me-1"></i>
-                        <f:translate key="fe.email" extensionName="spark_academics" />
+                        <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:fe.email" />
                     </a>
                 </f:if>
                 <f:if condition="{item.phoneOffice}">
                     <a href="tel:{item.phoneOffice}" class="btn btn-sm btn-outline-secondary">
                         <i class="bi bi-telephone me-1"></i>
-                        <f:translate key="fe.call" extensionName="spark_academics" />
+                        <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:fe.call" />
                     </a>
                 </f:if>
             </div>

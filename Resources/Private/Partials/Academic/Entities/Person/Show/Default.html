@@ -31,7 +31,9 @@
             <p class="text-muted mb-0 fs-5">
                 <f:if condition="{item.position}">
                     <f:then>{item.position}</f:then>
-                    <f:else><f:if condition="{item.academicRank}">{item.academicRank.title}</f:if></f:else>
+                    <f:else>
+                        <f:if condition="{item.academicRank}">{item.academicRank.title}</f:if>
+                    </f:else>
                 </f:if>
                 <f:if condition="{item.primaryOrganization}">
                     <f:if condition="{item.position} || {item.academicRank}"> · </f:if>
@@ -69,14 +71,14 @@
             <f:if condition="{item.contactWebsite}">
                 <a href="{item.contactWebsite}" target="_blank" class="btn btn-sm btn-outline-info">
                     <i class="bi bi-globe me-1"></i>
-                    <f:translate key="fe.personal_website" extensionName="spark_academics" />
+                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:fe.personal_website" />
                 </a>
             </f:if>
             <f:if condition="{item.biographyFilePdf}">
                 <a href="{f:uri.resource(path: item.biographyFilePdf.originalResource.publicUrl)}" target="_blank"
                     class="btn btn-sm btn-outline-success">
                     <i class="bi bi-file-pdf me-1"></i>
-                    <f:translate key="fe.download_cv" extensionName="spark_academics" />
+                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:fe.download_cv" />
                 </a>
             </f:if>
         </div>
@@ -142,7 +144,7 @@
             <li class="nav-item">
                 <button class="nav-link active" id="biography-tab" data-bs-toggle="tab" data-bs-target="#biography"
                     type="button">
-                    <f:translate key="person.biography" extensionName="spark_academics" />
+                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:person.biography" />
                 </button>
             </li>
         </f:if>
@@ -152,7 +154,7 @@
             <li class="nav-item">
                 <button class="nav-link {f:if(condition: '!{item.biography}', then: 'active')}" id="research-tab"
                     data-bs-toggle="tab" data-bs-target="#research" type="button">
-                    <f:translate key="person.research_interests" extensionName="spark_academics" />
+                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:person.research_interests" />
                 </button>
             </li>
         </f:if>
@@ -172,7 +174,7 @@
             <li class="nav-item">
                 <button class="nav-link" id="education-tab" data-bs-toggle="tab" data-bs-target="#education"
                     type="button">
-                    <f:translate key="person.education" extensionName="spark_academics" />
+                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:person.education" />
                 </button>
             </li>
         </f:if>
@@ -182,7 +184,7 @@
             <li class="nav-item">
                 <button class="nav-link" id="mentoring-tab" data-bs-toggle="tab" data-bs-target="#mentoring"
                     type="button">
-                    <f:translate key="person.tab.mentoring" extensionName="spark_academics" />
+                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:person.tab.mentoring" />
                 </button>
             </li>
         </f:if>
@@ -192,7 +194,7 @@
             <li class="nav-item">
                 <button class="nav-link" id="projects-tab" data-bs-toggle="tab" data-bs-target="#projects"
                     type="button">
-                    <f:translate key="fe.projects" extensionName="spark_academics" />
+                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:fe.projects" />
                 </button>
             </li>
         </f:if>
@@ -202,7 +204,7 @@
             <li class="nav-item">
                 <button class="nav-link" id="teaching-tab" data-bs-toggle="tab" data-bs-target="#teaching"
                     type="button">
-                    <f:translate key="person.teaching" extensionName="spark_academics" />
+                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:person.teaching" />
                 </button>
             </li>
         </f:if>
@@ -212,7 +214,7 @@
             <li class="nav-item">
                 <button class="nav-link" id="affiliations-tab" data-bs-toggle="tab" data-bs-target="#affiliations"
                     type="button">
-                    <f:translate key="fe.affiliations" extensionName="spark_academics" />
+                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:fe.affiliations" />
                 </button>
             </li>
         </f:if>
@@ -222,7 +224,7 @@
             <li class="nav-item">
                 <button class="nav-link" id="consultation-tab" data-bs-toggle="tab" data-bs-target="#consultation"
                     type="button">
-                    <f:translate key="person.consultation_hours" extensionName="spark_academics" />
+                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:person.consultation_hours" />
                 </button>
             </li>
         </f:if>
@@ -248,7 +250,7 @@
                 <f:if condition="{item.keywords}">
                     <div class="mt-4">
                         <h6 class="text-muted">
-                            <f:translate key="person.keywords" extensionName="spark_academics" />
+                            <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:person.keywords" />
                         </h6>
                         <f:for each="{item.keywordsArray}" as="keyword">
                             <span class="badge bg-light text-dark border me-1">{keyword}</span>
@@ -410,7 +412,7 @@
                 <!-- Courses List -->
                 <f:if condition="{item.courses -> f:count()} > 0">
                     <h5 class="mb-3">
-                        <f:translate key="fe.courses" extensionName="spark_academics" />
+                        <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:fe.courses" />
                     </h5>
                     <div class="list-group list-group-flush mb-4">
                         <f:for each="{item.courses}" as="course">
@@ -427,7 +429,7 @@
                 <!-- Study Programs List -->
                 <f:if condition="{item.studyPrograms -> f:count()} > 0">
                     <h5 class="mb-3">
-                        <f:translate key="person.study_programs" extensionName="spark_academics" />
+                        <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:person.study_programs" />
                     </h5>
                     <ul class="list-unstyled">
                         <f:for each="{item.studyPrograms}" as="program">
@@ -448,7 +450,7 @@
                     <f:if condition="{item.laboratories -> f:count()} > 0">
                         <div class="col-md-6">
                             <h6 class="text-muted mb-3">
-                                <f:translate key="fe.lab" extensionName="spark_academics" />
+                                <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:fe.lab" />
                             </h6>
                             <ul class="list-unstyled">
                                 <f:for each="{item.laboratories}" as="lab">
@@ -465,7 +467,7 @@
                     <f:if condition="{item.groups -> f:count()} > 0">
                         <div class="col-md-6">
                             <h6 class="text-muted mb-3">
-                                <f:translate key="fe.group" extensionName="spark_academics" />
+                                <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:fe.group" />
                             </h6>
                             <ul class="list-unstyled">
                                 <f:for each="{item.groups}" as="group">

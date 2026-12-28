@@ -6,9 +6,9 @@
     Author: Ernedin Zajko <ezajko@root.ba>
 -->
 
-<f:variable name="allLabel"><f:translate key="fe.all" extensionName="spark_academics" /></f:variable>
-<f:variable name="searchPlaceholderLabel"><f:translate key="fe.search_placeholder" extensionName="spark_academics" /></f:variable>
-<f:variable name="filterLabel"><f:translate key="fe.filter" extensionName="spark_academics" /></f:variable>
+<f:variable name="allLabel"><f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:fe.all" /></f:variable>
+<f:variable name="searchPlaceholderLabel"><f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:fe.search_placeholder" /></f:variable>
+<f:variable name="filterLabel"><f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:fe.filter" /></f:variable>
 
 <div class="spark-academics-filter mb-4 p-4 bg-light rounded">
     <f:form action="list" method="post" class="row g-3">
@@ -16,7 +16,7 @@
         <!-- Search Field (conditional) -->
         <f:if condition="{settings.view.frontendFilter.showSearch}">
             <div class="col-md-4">
-                <label for="filter-search" class="form-label fw-bold"><f:translate key="fe.search" extensionName="spark_academics" /></label>
+                <label for="filter-search" class="form-label fw-bold"><f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:fe.search" /></label>
                 <f:form.textfield name="filter[search]" id="filter-search" value="{filter.search}" class="form-control"
                     placeholder="{searchPlaceholderLabel}" />
             </div>
@@ -27,7 +27,7 @@
             <!-- Organization Filter -->
             <f:if condition="{availableOrganizations}">
                 <div class="col-md-3">
-                    <label for="filter-org" class="form-label fw-bold"><f:translate key="fe.organization" extensionName="spark_academics" /></label>
+                    <label for="filter-org" class="form-label fw-bold"><f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:fe.organization" /></label>
                     <f:form.select name="filter[primaryOrganization]" id="filter-org" options="{availableOrganizations}"
                         optionValueField="uid" optionLabelField="title" prependOptionLabel="{allLabel}"
                         prependOptionValue="" value="{filter.primaryOrganization}" class="form-select" />
@@ -37,7 +37,7 @@
             <!-- Academic Rank Filter -->
             <f:if condition="{availableRanks}">
                 <div class="col-md-2">
-                    <label for="filter-rank" class="form-label fw-bold"><f:translate key="fe.rank" extensionName="spark_academics" /></label>
+                    <label for="filter-rank" class="form-label fw-bold"><f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:fe.rank" /></label>
                     <f:form.select name="filter[academicRank]" id="filter-rank" options="{availableRanks}"
                         optionValueField="uid" optionLabelField="title" prependOptionLabel="{allLabel}"
                         prependOptionValue="" value="{filter.academicRank}" class="form-select" />
@@ -47,7 +47,7 @@
             <!-- Person Type Filter -->
             <f:if condition="{availablePersonTypes}">
                 <div class="col-md-2">
-                    <label for="filter-type" class="form-label fw-bold"><f:translate key="fe.type" extensionName="spark_academics" /></label>
+                    <label for="filter-type" class="form-label fw-bold"><f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:fe.type" /></label>
                     <f:form.select name="filter[personType]" id="filter-type" options="{availablePersonTypes}"
                         optionValueField="uid" optionLabelField="title" prependOptionLabel="{allLabel}"
                         prependOptionValue="" value="{filter.personType}" class="form-select" />
@@ -64,7 +64,7 @@
         <f:if condition="{settings.view.frontendFilter.showReset}">
             <div class="col-md-auto d-flex align-items-end">
                 <f:link.action action="list" extensionName="Academics" pluginName="List"
-                    class="btn btn-outline-secondary"><f:translate key="fe.reset" extensionName="spark_academics" /></f:link.action>
+                    class="btn btn-outline-secondary"><f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:fe.reset" /></f:link.action>
             </div>
         </f:if>
     </f:form>

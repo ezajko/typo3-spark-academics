@@ -1,11 +1,12 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
 <!--
     Project Show Default Template
-    Comprehensive project detail view with all CERIF-compatible fields
-    Author: Ernedin Zajko <ezajko@root.ba>
+    Project detail view
 -->
+<f:variable name="personsCount" value="{item.persons -> f:count()}" />
+<f:variable name="partnersCount" value="{item.partners -> f:count()}" />
+<f:variable name="organizationsCount" value="{item.organizations -> f:count()}" />
 <div class="project-detail">
-    <!-- Header Section -->
     <div class="mb-4">
         <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
             <div>
@@ -19,23 +20,21 @@
             </f:if>
         </div>
 
-        <!-- Badges Row -->
         <div class="mt-3">
             <f:if condition="{item.projectType}">
                 <span class="badge bg-primary me-2"><i class="bi bi-tag me-1"></i>{item.projectType.title}</span>
             </f:if>
             <f:if condition="{item.fundingProgram}">
-                <span class="badge bg-info text-dark me-2"><i
-                        class="bi bi-bank me-1"></i>{item.fundingProgram.title}</span>
+                <span class="badge bg-info text-dark me-2"><i class="bi bi-bank me-1"></i>{item.fundingProgram.title}</span>
             </f:if>
             <f:if condition="{item.grantAgreementNumber}">
-                <span class="badge bg-light text-dark border"><i class="bi bi-file-earmark-text me-1"></i>Grant:
+                <span class="badge bg-light text-dark border"><i class="bi bi-file-earmark-text me-1"></i>
+                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:project.grant_agreement" />:
                     {item.grantAgreementNumber}</span>
             </f:if>
         </div>
     </div>
 
-    <!-- Main Image -->
     <f:if condition="{item.mainImage}">
         <div class="mb-4">
             <f:media file="{item.mainImage}" class="img-fluid rounded" alt="{item.title}" />
@@ -43,42 +42,45 @@
     </f:if>
 
     <div class="row">
-        <!-- Left Column: Details -->
         <div class="col-lg-8">
-            <!-- Description -->
             <f:if condition="{item.description}">
                 <section class="mb-4">
-                    <h4>Description</h4>
+                    <h4>
+                        <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:project.description" />
+                    </h4>
                     <div class="card-text">
                         <f:format.html>{item.description}</f:format.html>
                     </div>
                 </section>
             </f:if>
 
-            <!-- Objectives -->
             <f:if condition="{item.objectives}">
                 <section class="mb-4">
-                    <h4>Objectives</h4>
+                    <h4>
+                        <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:project.objectives" />
+                    </h4>
                     <div class="card-text">
                         <f:format.html>{item.objectives}</f:format.html>
                     </div>
                 </section>
             </f:if>
 
-            <!-- Outcomes -->
             <f:if condition="{item.outcomes}">
                 <section class="mb-4">
-                    <h4>Expected Outcomes</h4>
+                    <h4>
+                        <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:project.outcomes" />
+                    </h4>
                     <div class="card-text">
                         <f:format.html>{item.outcomes}</f:format.html>
                     </div>
                 </section>
             </f:if>
 
-            <!-- Scientific Fields -->
             <f:if condition="{item.scientificFields}">
                 <section class="mb-4">
-                    <h4>Scientific Fields</h4>
+                    <h4>
+                        <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:project.scientific_fields" />
+                    </h4>
                     <div>
                         <f:for each="{item.scientificFields}" as="field">
                             <span class="badge bg-light text-dark border me-1 mb-1">{field.code} - {field.title}</span>
@@ -87,105 +89,94 @@
                 </section>
             </f:if>
 
-            <!-- Keywords -->
             <f:if condition="{item.keywords}">
                 <section class="mb-4">
-                    <h4>Keywords</h4>
+                    <h4>
+                        <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:project.keywords" />
+                    </h4>
                     <p class="text-muted fst-italic">{item.keywords}</p>
                 </section>
             </f:if>
         </div>
 
-        <!-- Right Column: Key Facts -->
         <div class="col-lg-4">
             <div class="card bg-light border-0">
                 <div class="card-body">
-                    <h5 class="card-title mb-3">Key Facts</h5>
+                    <h5 class="card-title mb-3">
+                        <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:project.key_facts" />
+                    </h5>
                     <dl class="mb-0">
-                        <!-- Duration -->
                         <f:if condition="{item.startDate}">
-                            <dt>Duration</dt>
+                            <dt>
+                                <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:project.duration" />
+                            </dt>
                             <dd><i class="bi bi-calendar3 me-1"></i>
-                                <f:format.date format="d M Y">{item.startDate}</f:format.date> - <f:format.date
-                                    format="d M Y">{item.endDate}</f:format.date>
+                                <f:format.date format="d.m.Y">{item.startDate}</f:format.date>
+                                <f:if condition="{item.endDate}">
+                                    – <f:format.date format="d.m.Y">{item.endDate}</f:format.date>
+                                </f:if>
                             </dd>
                         </f:if>
 
-                        <!-- Total Budget -->
-                        <f:if condition="{item.totalBudget}">
-                            <dt>Total Budget</dt>
-                            <dd><i class="bi bi-currency-euro me-1"></i>
-                                <f:format.number decimals="2" thousandsSeparator="," decimalSeparator=".">
-                                    {item.totalBudget}</f:format.number> EUR
-                            </dd>
+                        <f:if condition="{item.coordinator}">
+                            <dt>
+                                <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:project.coordinator" />
+                            </dt>
+                            <dd><i class="bi bi-person me-1"></i>{item.coordinator.firstName} {item.coordinator.lastName}</dd>
                         </f:if>
 
-                        <!-- Local Budget -->
-                        <f:if condition="{item.localBudget}">
-                            <dt>Local Contribution</dt>
-                            <dd><i class="bi bi-currency-euro me-1"></i>
-                                <f:format.number decimals="2" thousandsSeparator="," decimalSeparator=".">
-                                    {item.localBudget}</f:format.number> EUR
-                            </dd>
-                        </f:if>
-
-                        <!-- Funding Program -->
                         <f:if condition="{item.fundingProgram}">
-                            <dt>Funding Program</dt>
+                            <dt>
+                                <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:project.funding_program" />
+                            </dt>
                             <dd>{item.fundingProgram.title}</dd>
                         </f:if>
 
-                        <!-- Grant Number -->
+                        <f:if condition="{item.projectType}">
+                            <dt>
+                                <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:project.project_type" />
+                            </dt>
+                            <dd>{item.projectType.title}</dd>
+                        </f:if>
+
                         <f:if condition="{item.grantAgreementNumber}">
-                            <dt>Grant Agreement</dt>
+                            <dt>
+                                <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:project.grant_agreement" />
+                            </dt>
                             <dd>{item.grantAgreementNumber}</dd>
                         </f:if>
 
-                        <!-- Website -->
                         <f:if condition="{item.website}">
-                            <dt>Website</dt>
-                            <dd><a href="{item.website}" target="_blank" class="text-break"><i
-                                        class="bi bi-box-arrow-up-right me-1"></i>{item.website}</a></dd>
-                        </f:if>
-
-                        <!-- Project Type -->
-                        <f:if condition="{item.projectType}">
-                            <dt>Project Type</dt>
-                            <dd>{item.projectType.title}</dd>
+                            <dt>
+                                <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:project.website" />
+                            </dt>
+                            <dd><a href="{item.website}" target="_blank" rel="noopener" class="text-break">
+                                <i class="bi bi-box-arrow-up-right me-1"></i>{item.website}</a></dd>
                         </f:if>
                     </dl>
                 </div>
             </div>
 
-            <!-- Coordinator Card -->
-            <f:if condition="{item.coordinator}">
-                <div class="card mt-3 border-0 bg-light">
-                    <div class="card-body">
-                        <h5 class="card-title mb-2">Coordinator</h5>
-                        <f:link.action action="show" arguments="{person: item.coordinator}" pluginName="Pi2"
-                            class="text-decoration-none">
-                            <i class="bi bi-person-circle me-1"></i>{item.coordinator.firstName}
-                            {item.coordinator.lastName}
-                        </f:link.action>
-                    </div>
-                </div>
+            <f:if condition="{settings.listPid}">
+                <f:link.action action="list" pageUid="{settings.listPid}" extensionName="Academics" pluginName="List"
+                    class="btn btn-outline-secondary w-100 mt-3">
+                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:project.back_to_list" />
+                </f:link.action>
             </f:if>
         </div>
     </div>
 
-    <!-- Team Members -->
-    <f:if condition="{item.persons}">
+    <f:if condition="{personsCount} > 0">
         <section class="mt-4">
-            <h4>Team Members</h4>
+            <h4>
+                <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:project.team_members" />
+            </h4>
             <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
                 <f:for each="{item.persons}" as="person">
                     <div class="col">
                         <div class="card h-100 border-0 bg-light">
                             <div class="card-body py-2">
-                                <f:link.action action="show" arguments="{person: person}" pluginName="Pi2"
-                                    class="text-decoration-none">
-                                    <i class="bi bi-person me-1"></i>{person.firstName} {person.lastName}
-                                </f:link.action>
+                                <i class="bi bi-person me-1"></i>{person.firstName} {person.lastName}
                             </div>
                         </div>
                     </div>
@@ -194,10 +185,11 @@
         </section>
     </f:if>
 
-    <!-- Partners -->
-    <f:if condition="{item.partners}">
+    <f:if condition="{partnersCount} > 0">
         <section class="mt-4">
-            <h4>Partners</h4>
+            <h4>
+                <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:project.partners" />
+            </h4>
             <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
                 <f:for each="{item.partners}" as="partner">
                     <div class="col">
@@ -212,10 +204,11 @@
         </section>
     </f:if>
 
-    <!-- Related: Organizations -->
-    <f:if condition="{item.organizations}">
+    <f:if condition="{organizationsCount} > 0">
         <section class="mt-4">
-            <h4>Organizations</h4>
+            <h4>
+                <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:project.organizations" />
+            </h4>
             <ul class="list-inline">
                 <f:for each="{item.organizations}" as="org">
                     <li class="list-inline-item"><span class="badge bg-secondary">{org.title}</span></li>

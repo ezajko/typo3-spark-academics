@@ -389,6 +389,88 @@
 			<trans-unit id="organization.part_of">
 				<source>Part of</source>
 			</trans-unit>
+
+			<!-- ================================================================== -->
+			<!-- Project frontend labels -->
+			<!-- ================================================================== -->
+			<trans-unit id="project.no_results">
+				<source>No projects found.</source>
+			</trans-unit>
+			<trans-unit id="project.search">
+				<source>Search</source>
+			</trans-unit>
+			<trans-unit id="project.search_placeholder">
+				<source>Search projects...</source>
+			</trans-unit>
+			<trans-unit id="project.status">
+				<source>Status</source>
+			</trans-unit>
+			<trans-unit id="project.type">
+				<source>Type</source>
+			</trans-unit>
+			<trans-unit id="project.funding">
+				<source>Funding</source>
+			</trans-unit>
+			<trans-unit id="project.all">
+				<source>All</source>
+			</trans-unit>
+			<trans-unit id="project.filter">
+				<source>Filter</source>
+			</trans-unit>
+			<trans-unit id="project.reset">
+				<source>Reset</source>
+			</trans-unit>
+			<trans-unit id="project.show">
+				<source>Show</source>
+			</trans-unit>
+			<trans-unit id="project.description">
+				<source>Description</source>
+			</trans-unit>
+			<trans-unit id="project.objectives">
+				<source>Objectives</source>
+			</trans-unit>
+			<trans-unit id="project.outcomes">
+				<source>Expected Outcomes</source>
+			</trans-unit>
+			<trans-unit id="project.scientific_fields">
+				<source>Scientific Fields</source>
+			</trans-unit>
+			<trans-unit id="project.keywords">
+				<source>Keywords</source>
+			</trans-unit>
+			<trans-unit id="project.key_facts">
+				<source>Key Facts</source>
+			</trans-unit>
+			<trans-unit id="project.duration">
+				<source>Duration</source>
+			</trans-unit>
+			<trans-unit id="project.project_type">
+				<source>Project Type</source>
+			</trans-unit>
+			<trans-unit id="project.funding_program">
+				<source>Funding Program</source>
+			</trans-unit>
+			<trans-unit id="project.grant_agreement">
+				<source>Grant Agreement</source>
+			</trans-unit>
+			<trans-unit id="project.website">
+				<source>Website</source>
+			</trans-unit>
+			<trans-unit id="project.coordinator">
+				<source>Project Leader</source>
+			</trans-unit>
+			<trans-unit id="project.team_members">
+				<source>Team Members</source>
+			</trans-unit>
+			<trans-unit id="project.partners">
+				<source>Partners</source>
+			</trans-unit>
+			<trans-unit id="project.organizations">
+				<source>Organizations</source>
+			</trans-unit>
+			<trans-unit id="project.back_to_list">
+				<source>Back to List</source>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

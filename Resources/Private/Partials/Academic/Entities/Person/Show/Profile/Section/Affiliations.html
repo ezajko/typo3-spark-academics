@@ -1,0 +1,10 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<ul class="list-group list-group-flush">
+    <f:for each="{item.additionalOrganizations}" as="organization">
+        <li class="list-group-item px-0 py-2 d-flex align-items-center gap-2">
+            <i class="bi bi-building text-primary" aria-hidden="true"></i>
+            <span>{organization.title}</span>
+        </li>
+    </f:for>
+</ul>
+</html>

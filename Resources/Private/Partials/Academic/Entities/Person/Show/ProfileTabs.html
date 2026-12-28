@@ -1,0 +1,343 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<!--
+    Person Show - Profile view with tabs
+    Tabbed content beside a sticky sidebar card. No banner.
+-->
+<f:variable name="hasBiography" value="0" />
+<f:if condition="{item.biography}">
+    <f:variable name="hasBiography" value="1" />
+</f:if>
+<f:variable name="hasEducation" value="0" />
+<f:if condition="{item.education -> f:count()} > 0">
+    <f:variable name="hasEducation" value="1" />
+</f:if>
+<f:variable name="hasTeaching" value="0" />
+<f:if condition="{item.teaching} || {item.courses -> f:count()} > 0 || {item.studyPrograms -> f:count()} > 0">
+    <f:variable name="hasTeaching" value="1" />
+</f:if>
+<f:variable name="hasMentoring" value="0" />
+<f:if condition="{item.mentoring -> f:count()} > 0">
+    <f:variable name="hasMentoring" value="1" />
+</f:if>
+<f:variable name="hasResearch" value="0" />
+<f:if condition="{item.researchInterests} || {item.keywords}">
+    <f:variable name="hasResearch" value="1" />
+</f:if>
+<f:variable name="hasProjects" value="0" />
+<f:if condition="{item.projects -> f:count()} > 0">
+    <f:variable name="hasProjects" value="1" />
+</f:if>
+<f:variable name="hasPublications" value="0" />
+<f:if condition="{item.publications -> f:count()} > 0">
+    <f:variable name="hasPublications" value="1" />
+</f:if>
+<f:variable name="hasAffiliations" value="0" />
+<f:if condition="{item.additionalOrganizations -> f:count()} > 0">
+    <f:variable name="hasAffiliations" value="1" />
+</f:if>
+<f:variable name="hasConsultation" value="0" />
+<f:if condition="{item.consultationHours}">
+    <f:variable name="hasConsultation" value="1" />
+</f:if>
+
+<f:variable name="sectionCount" value="0" />
+<f:if condition="{hasBiography} == 1">
+    <f:variable name="sectionCount" value="{sectionCount + 1}" />
+</f:if>
+<f:if condition="{hasEducation} == 1">
+    <f:variable name="sectionCount" value="{sectionCount + 1}" />
+</f:if>
+<f:if condition="{hasTeaching} == 1">
+    <f:variable name="sectionCount" value="{sectionCount + 1}" />
+</f:if>
+<f:if condition="{hasMentoring} == 1">
+    <f:variable name="sectionCount" value="{sectionCount + 1}" />
+</f:if>
+<f:if condition="{hasResearch} == 1">
+    <f:variable name="sectionCount" value="{sectionCount + 1}" />
+</f:if>
+<f:if condition="{hasProjects} == 1">
+    <f:variable name="sectionCount" value="{sectionCount + 1}" />
+</f:if>
+<f:if condition="{hasPublications} == 1">
+    <f:variable name="sectionCount" value="{sectionCount + 1}" />
+</f:if>
+<f:if condition="{hasAffiliations} == 1">
+    <f:variable name="sectionCount" value="{sectionCount + 1}" />
+</f:if>
+<f:if condition="{hasConsultation} == 1">
+    <f:variable name="sectionCount" value="{sectionCount + 1}" />
+</f:if>
+
+<f:variable name="activeBiography" value="0" />
+<f:if condition="{hasBiography} == 1">
+    <f:variable name="activeBiography" value="1" />
+</f:if>
+<f:variable name="activeEducation" value="0" />
+<f:if condition="{activeBiography} == 0 && {hasEducation} == 1">
+    <f:variable name="activeEducation" value="1" />
+</f:if>
+<f:variable name="activeTeaching" value="0" />
+<f:if condition="{activeBiography} == 0 && {activeEducation} == 0 && {hasTeaching} == 1">
+    <f:variable name="activeTeaching" value="1" />
+</f:if>
+<f:variable name="activeMentoring" value="0" />
+<f:if condition="{activeBiography} == 0 && {activeEducation} == 0 && {activeTeaching} == 0 && {hasMentoring} == 1">
+    <f:variable name="activeMentoring" value="1" />
+</f:if>
+<f:variable name="activeResearch" value="0" />
+<f:if condition="{activeBiography} == 0 && {activeEducation} == 0 && {activeTeaching} == 0 && {activeMentoring} == 0 && {hasResearch} == 1">
+    <f:variable name="activeResearch" value="1" />
+</f:if>
+<f:variable name="activeProjects" value="0" />
+<f:if condition="{activeBiography} == 0 && {activeEducation} == 0 && {activeTeaching} == 0 && {activeMentoring} == 0 && {activeResearch} == 0 && {hasProjects} == 1">
+    <f:variable name="activeProjects" value="1" />
+</f:if>
+<f:variable name="activePublications" value="0" />
+<f:if condition="{activeBiography} == 0 && {activeEducation} == 0 && {activeTeaching} == 0 && {activeMentoring} == 0 && {activeResearch} == 0 && {activeProjects} == 0 && {hasPublications} == 1">
+    <f:variable name="activePublications" value="1" />
+</f:if>
+<f:variable name="activeAffiliations" value="0" />
+<f:if condition="{activeBiography} == 0 && {activeEducation} == 0 && {activeTeaching} == 0 && {activeMentoring} == 0 && {activeResearch} == 0 && {activeProjects} == 0 && {activePublications} == 0 && {hasAffiliations} == 1">
+    <f:variable name="activeAffiliations" value="1" />
+</f:if>
+<f:variable name="activeConsultation" value="0" />
+<f:if condition="{activeBiography} == 0 && {activeEducation} == 0 && {activeTeaching} == 0 && {activeMentoring} == 0 && {activeResearch} == 0 && {activeProjects} == 0 && {activePublications} == 0 && {activeAffiliations} == 0 && {hasConsultation} == 1">
+    <f:variable name="activeConsultation" value="1" />
+</f:if>
+
+<article class="person-profile">
+    <f:render partial="Academic/Entities/Person/Show/Profile/Header" arguments="{item: item}" />
+
+    <f:if condition="{sectionCount} > 0">
+        <f:then>
+            <div class="row g-4">
+                <div class="col-lg-9">
+                    <ul class="nav nav-tabs mb-4" id="personProfileTabs" role="tablist"
+                        aria-label="{f:translate(key: 'LLL:EXT:academics/Resources/Private/Language/locallang.xlf:fe.profile_sections')}">
+                        <f:if condition="{hasBiography} == 1">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link{f:if(condition: '{activeBiography} == 1', then: ' active')}"
+                                    id="person-tab-biography" data-bs-toggle="tab"
+                                    data-bs-target="#person-panel-biography" type="button" role="tab"
+                                    aria-selected="{f:if(condition: '{activeBiography} == 1', then: 'true', else: 'false')}">
+                                    <f:translate
+                                        key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:person.biography" />
+                                </button>
+                            </li>
+                        </f:if>
+                        <f:if condition="{hasEducation} == 1">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link{f:if(condition: '{activeEducation} == 1', then: ' active')}"
+                                    id="person-tab-education" data-bs-toggle="tab"
+                                    data-bs-target="#person-panel-education" type="button" role="tab"
+                                    aria-selected="{f:if(condition: '{activeEducation} == 1', then: 'true', else: 'false')}">
+                                    <f:translate
+                                        key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:person.education" />
+                                </button>
+                            </li>
+                        </f:if>
+                        <f:if condition="{hasTeaching} == 1">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link{f:if(condition: '{activeTeaching} == 1', then: ' active')}"
+                                    id="person-tab-teaching" data-bs-toggle="tab"
+                                    data-bs-target="#person-panel-teaching" type="button" role="tab"
+                                    aria-selected="{f:if(condition: '{activeTeaching} == 1', then: 'true', else: 'false')}">
+                                    <f:translate
+                                        key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:person.teaching" />
+                                </button>
+                            </li>
+                        </f:if>
+                        <f:if condition="{hasMentoring} == 1">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link{f:if(condition: '{activeMentoring} == 1', then: ' active')}"
+                                    id="person-tab-mentoring" data-bs-toggle="tab"
+                                    data-bs-target="#person-panel-mentoring" type="button" role="tab"
+                                    aria-selected="{f:if(condition: '{activeMentoring} == 1', then: 'true', else: 'false')}">
+                                    <f:translate
+                                        key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:person.tab.mentoring" />
+                                </button>
+                            </li>
+                        </f:if>
+                        <f:if condition="{hasResearch} == 1">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link{f:if(condition: '{activeResearch} == 1', then: ' active')}"
+                                    id="person-tab-research" data-bs-toggle="tab"
+                                    data-bs-target="#person-panel-research" type="button" role="tab"
+                                    aria-selected="{f:if(condition: '{activeResearch} == 1', then: 'true', else: 'false')}">
+                                    <f:translate
+                                        key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:person.research_interests" />
+                                </button>
+                            </li>
+                        </f:if>
+                        <f:if condition="{hasProjects} == 1">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link{f:if(condition: '{activeProjects} == 1', then: ' active')}"
+                                    id="person-tab-projects" data-bs-toggle="tab"
+                                    data-bs-target="#person-panel-projects" type="button" role="tab"
+                                    aria-selected="{f:if(condition: '{activeProjects} == 1', then: 'true', else: 'false')}">
+                                    <f:translate
+                                        key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:person.projects" />
+                                </button>
+                            </li>
+                        </f:if>
+                        <f:if condition="{hasPublications} == 1">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link{f:if(condition: '{activePublications} == 1', then: ' active')}"
+                                    id="person-tab-publications" data-bs-toggle="tab"
+                                    data-bs-target="#person-panel-publications" type="button" role="tab"
+                                    aria-selected="{f:if(condition: '{activePublications} == 1', then: 'true', else: 'false')}">
+                                    <f:translate
+                                        key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:person.publications" />
+                                </button>
+                            </li>
+                        </f:if>
+                        <f:if condition="{hasAffiliations} == 1">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link{f:if(condition: '{activeAffiliations} == 1', then: ' active')}"
+                                    id="person-tab-affiliations" data-bs-toggle="tab"
+                                    data-bs-target="#person-panel-affiliations" type="button" role="tab"
+                                    aria-selected="{f:if(condition: '{activeAffiliations} == 1', then: 'true', else: 'false')}">
+                                    <f:translate
+                                        key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:fe.affiliations" />
+                                </button>
+                            </li>
+                        </f:if>
+                        <f:if condition="{hasConsultation} == 1">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link{f:if(condition: '{activeConsultation} == 1', then: ' active')}"
+                                    id="person-tab-consultation" data-bs-toggle="tab"
+                                    data-bs-target="#person-panel-consultation" type="button" role="tab"
+                                    aria-selected="{f:if(condition: '{activeConsultation} == 1', then: 'true', else: 'false')}">
+                                    <f:translate
+                                        key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:person.consultation_hours" />
+                                </button>
+                            </li>
+                        </f:if>
+                    </ul>
+                    <div class="tab-content" id="personProfileTabContent">
+                        <f:if condition="{hasBiography} == 1">
+                            <div class="tab-pane fade{f:if(condition: '{activeBiography} == 1', then: ' show active')}"
+                                id="person-panel-biography" role="tabpanel"
+                                aria-labelledby="person-tab-biography" tabindex="0">
+                                <h2 class="h4 mb-3">
+                                    <f:translate
+                                        key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:person.biography" />
+                                </h2>
+                                <f:render partial="Academic/Entities/Person/Show/Profile/Section/Biography"
+                                    arguments="{item: item}" />
+                            </div>
+                        </f:if>
+                        <f:if condition="{hasEducation} == 1">
+                            <div class="tab-pane fade{f:if(condition: '{activeEducation} == 1', then: ' show active')}"
+                                id="person-panel-education" role="tabpanel"
+                                aria-labelledby="person-tab-education" tabindex="0">
+                                <h2 class="h4 mb-3">
+                                    <f:translate
+                                        key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:person.education" />
+                                </h2>
+                                <f:render partial="Academic/Entities/Person/Show/Profile/Section/Education"
+                                    arguments="{item: item}" />
+                            </div>
+                        </f:if>
+                        <f:if condition="{hasTeaching} == 1">
+                            <div class="tab-pane fade{f:if(condition: '{activeTeaching} == 1', then: ' show active')}"
+                                id="person-panel-teaching" role="tabpanel"
+                                aria-labelledby="person-tab-teaching" tabindex="0">
+                                <h2 class="h4 mb-3">
+                                    <f:translate
+                                        key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:person.teaching" />
+                                </h2>
+                                <f:render partial="Academic/Entities/Person/Show/Profile/Section/Teaching"
+                                    arguments="{item: item}" />
+                            </div>
+                        </f:if>
+                        <f:if condition="{hasMentoring} == 1">
+                            <div class="tab-pane fade{f:if(condition: '{activeMentoring} == 1', then: ' show active')}"
+                                id="person-panel-mentoring" role="tabpanel"
+                                aria-labelledby="person-tab-mentoring" tabindex="0">
+                                <h2 class="h4 mb-3">
+                                    <f:translate
+                                        key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:person.tab.mentoring" />
+                                </h2>
+                                <f:render partial="Academic/Entities/Person/Show/Profile/Section/Mentoring"
+                                    arguments="{item: item}" />
+                            </div>
+                        </f:if>
+                        <f:if condition="{hasResearch} == 1">
+                            <div class="tab-pane fade{f:if(condition: '{activeResearch} == 1', then: ' show active')}"
+                                id="person-panel-research" role="tabpanel"
+                                aria-labelledby="person-tab-research" tabindex="0">
+                                <h2 class="h4 mb-3">
+                                    <f:translate
+                                        key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:person.research_interests" />
+                                </h2>
+                                <f:render partial="Academic/Entities/Person/Show/Profile/Section/Research"
+                                    arguments="{item: item}" />
+                            </div>
+                        </f:if>
+                        <f:if condition="{hasProjects} == 1">
+                            <div class="tab-pane fade{f:if(condition: '{activeProjects} == 1', then: ' show active')}"
+                                id="person-panel-projects" role="tabpanel"
+                                aria-labelledby="person-tab-projects" tabindex="0">
+                                <h2 class="h4 mb-3">
+                                    <f:translate
+                                        key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:person.projects" />
+                                </h2>
+                                <f:render partial="Academic/Entities/Person/Show/Profile/Section/Projects"
+                                    arguments="{item: item}" />
+                            </div>
+                        </f:if>
+                        <f:if condition="{hasPublications} == 1">
+                            <div class="tab-pane fade{f:if(condition: '{activePublications} == 1', then: ' show active')}"
+                                id="person-panel-publications" role="tabpanel"
+                                aria-labelledby="person-tab-publications" tabindex="0">
+                                <h2 class="h4 mb-3">
+                                    <f:translate
+                                        key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:person.publications" />
+                                </h2>
+                                <f:render partial="Academic/Entities/Person/Show/Profile/Section/Publications"
+                                    arguments="{item: item}" />
+                            </div>
+                        </f:if>
+                        <f:if condition="{hasAffiliations} == 1">
+                            <div class="tab-pane fade{f:if(condition: '{activeAffiliations} == 1', then: ' show active')}"
+                                id="person-panel-affiliations" role="tabpanel"
+                                aria-labelledby="person-tab-affiliations" tabindex="0">
+                                <h2 class="h4 mb-3">
+                                    <f:translate
+                                        key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:fe.affiliations" />
+                                </h2>
+                                <f:render partial="Academic/Entities/Person/Show/Profile/Section/Affiliations"
+                                    arguments="{item: item}" />
+                            </div>
+                        </f:if>
+                        <f:if condition="{hasConsultation} == 1">
+                            <div class="tab-pane fade{f:if(condition: '{activeConsultation} == 1', then: ' show active')}"
+                                id="person-panel-consultation" role="tabpanel"
+                                aria-labelledby="person-tab-consultation" tabindex="0">
+                                <h2 class="h4 mb-3">
+                                    <f:translate
+                                        key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:person.consultation_hours" />
+                                </h2>
+                                <f:render partial="Academic/Entities/Person/Show/Profile/Section/Consultation"
+                                    arguments="{item: item}" />
+                            </div>
+                        </f:if>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <f:render partial="Academic/Entities/Person/Show/Profile/Sidebar" arguments="{item: item}" />
+                </div>
+            </div>
+        </f:then>
+        <f:else>
+            <div class="row">
+                <div class="col-lg-8">
+                    <f:render partial="Academic/Entities/Person/Show/Profile/Sidebar" arguments="{item: item}" />
+                </div>
+            </div>
+        </f:else>
+    </f:if>
+</article>
+</html>

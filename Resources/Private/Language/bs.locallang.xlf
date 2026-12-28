@@ -652,6 +652,14 @@
 				<source>-- All --</source>
 				<target>-- Sve --</target>
 			</trans-unit>
+			<trans-unit id="fe.profile_sections">
+				<source>On this page</source>
+				<target>Na ovoj stranici</target>
+			</trans-unit>
+			<trans-unit id="fe.selected">
+				<source>Selected</source>
+				<target>Odabrano</target>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

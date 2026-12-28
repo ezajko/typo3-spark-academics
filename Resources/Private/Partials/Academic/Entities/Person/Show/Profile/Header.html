@@ -1,0 +1,44 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<!--
+    Person Profile Header
+    Identity block shared by the Profile and ProfileTabs views.
+-->
+<header class="mb-4 pb-4 border-bottom">
+    <div class="row align-items-center g-4">
+        <div class="col-auto">
+            <f:if condition="{item.mediaImage}">
+                <f:then>
+                    <f:media file="{item.mediaImage}" class="rounded-circle shadow-sm"
+                        style="width: 120px; height: 120px; object-fit: cover;"
+                        alt="{item.firstName} {item.lastName}" />
+                </f:then>
+                <f:else>
+                    <div class="rounded-circle bg-light d-flex align-items-center justify-content-center shadow-sm"
+                        style="width: 120px; height: 120px;" aria-hidden="true">
+                        <i class="bi bi-person fs-1 text-muted"></i>
+                    </div>
+                </f:else>
+            </f:if>
+        </div>
+        <div class="col">
+            <h1 class="h2 fw-bold mb-1">
+                <f:if condition="{item.academicTitle.abbreviation}">{item.academicTitle.abbreviation} </f:if>{item.firstName}
+                {item.lastName}
+            </h1>
+            <f:if condition="{item.position} || {item.academicRank} || {item.primaryOrganization}">
+                <p class="text-muted mb-0 fs-5">
+                    <f:if condition="{item.position}">
+                        <f:then>{item.position}</f:then>
+                        <f:else>
+                            <f:if condition="{item.academicRank}">{item.academicRank.title}</f:if>
+                        </f:else>
+                    </f:if>
+                    <f:if condition="{item.primaryOrganization}">
+                        <f:if condition="{item.position} || {item.academicRank}"> · </f:if>{item.primaryOrganization.title}
+                    </f:if>
+                </p>
+            </f:if>
+        </div>
+    </div>
+</header>
+</html>

@@ -1,0 +1,116 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<!--
+    Person Profile Sidebar
+    Contact details, CV download and academic profile links.
+-->
+<aside class="card border-0 shadow-sm p-3 sticky-lg-top" style="top: 1.5rem;">
+    <f:if
+        condition="{item.contactEmail} || {item.phoneOffice} || {item.phoneMobile} || {item.contactOffice} || {item.contactWebsite}">
+        <h2 class="h6 text-uppercase text-muted fw-bold mb-3">
+            <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:fe.contact_information" />
+        </h2>
+        <ul class="list-group list-group-flush mb-3">
+            <f:if condition="{item.contactEmail}">
+                <li class="list-group-item px-0 py-2 border-0 d-flex align-items-start gap-2">
+                    <i class="bi bi-envelope text-primary fs-5" aria-hidden="true"></i>
+                    <a href="mailto:{item.contactEmail}" class="text-break text-decoration-none">{item.contactEmail}</a>
+                </li>
+            </f:if>
+            <f:if condition="{item.phoneOffice}">
+                <li class="list-group-item px-0 py-2 border-0 d-flex align-items-start gap-2">
+                    <i class="bi bi-telephone text-primary fs-5" aria-hidden="true"></i>
+                    <a href="tel:{item.phoneOffice}" class="text-decoration-none">{item.phoneOffice}</a>
+                </li>
+            </f:if>
+            <f:if condition="{item.phoneMobile}">
+                <li class="list-group-item px-0 py-2 border-0 d-flex align-items-start gap-2">
+                    <i class="bi bi-phone text-primary fs-5" aria-hidden="true"></i>
+                    <a href="tel:{item.phoneMobile}" class="text-decoration-none">{item.phoneMobile}</a>
+                </li>
+            </f:if>
+            <f:if condition="{item.contactOffice}">
+                <li class="list-group-item px-0 py-2 border-0 d-flex align-items-start gap-2">
+                    <i class="bi bi-geo-alt text-primary fs-5" aria-hidden="true"></i>
+                    <span>{item.contactOffice}</span>
+                </li>
+            </f:if>
+            <f:if condition="{item.contactWebsite}">
+                <li class="list-group-item px-0 py-2 border-0 d-flex align-items-start gap-2">
+                    <i class="bi bi-globe text-primary fs-5" aria-hidden="true"></i>
+                    <a href="{item.contactWebsite}" target="_blank" rel="noopener noreferrer"
+                        class="text-decoration-none">
+                        <f:translate
+                            key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:fe.personal_website" />
+                    </a>
+                </li>
+            </f:if>
+        </ul>
+    </f:if>
+
+    <f:if condition="{item.biographyFilePdf}">
+        <a href="{f:uri.resource(path: item.biographyFilePdf.originalResource.publicUrl)}" target="_blank"
+            rel="noopener noreferrer" class="btn btn-outline-primary w-100 mb-3">
+            <i class="bi bi-file-earmark-pdf me-2" aria-hidden="true"></i>
+            <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:fe.download_cv" />
+        </a>
+    </f:if>
+
+    <f:if
+        condition="{item.profileGoogleScholar} || {item.profileResearchGate} || {item.profileOrcid} || {item.scopusId} || {item.researcherId} || {item.profileLinkedin} || {item.profileGithub}">
+        <h2 class="h6 text-uppercase text-muted fw-bold mb-3">
+            <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:person.tab.profiles" />
+        </h2>
+        <div class="d-flex flex-column gap-2">
+            <f:if condition="{item.profileGoogleScholar}">
+                <a href="{item.profileGoogleScholar}" target="_blank" rel="noopener noreferrer"
+                    class="text-decoration-none d-flex align-items-center gap-2">
+                    <i class="bi bi-mortarboard text-primary" aria-hidden="true"></i>
+                    <span>Google Scholar</span>
+                </a>
+            </f:if>
+            <f:if condition="{item.profileResearchGate}">
+                <a href="{item.profileResearchGate}" target="_blank" rel="noopener noreferrer"
+                    class="text-decoration-none d-flex align-items-center gap-2">
+                    <i class="bi bi-journal-text text-primary" aria-hidden="true"></i>
+                    <span>ResearchGate</span>
+                </a>
+            </f:if>
+            <f:if condition="{item.profileOrcid}">
+                <a href="https://orcid.org/{item.profileOrcid}" target="_blank" rel="noopener noreferrer"
+                    class="text-decoration-none d-flex align-items-center gap-2">
+                    <i class="bi bi-person-badge text-primary" aria-hidden="true"></i>
+                    <span>ORCID</span>
+                </a>
+            </f:if>
+            <f:if condition="{item.scopusId}">
+                <a href="https://www.scopus.com/authid/detail.uri?authorId={item.scopusId}" target="_blank"
+                    rel="noopener noreferrer" class="text-decoration-none d-flex align-items-center gap-2">
+                    <i class="bi bi-database text-primary" aria-hidden="true"></i>
+                    <span>Scopus</span>
+                </a>
+            </f:if>
+            <f:if condition="{item.researcherId}">
+                <a href="https://www.webofscience.com/wos/author/record/{item.researcherId}" target="_blank"
+                    rel="noopener noreferrer" class="text-decoration-none d-flex align-items-center gap-2">
+                    <i class="bi bi-book text-primary" aria-hidden="true"></i>
+                    <span>Web of Science</span>
+                </a>
+            </f:if>
+            <f:if condition="{item.profileLinkedin}">
+                <a href="{item.profileLinkedin}" target="_blank" rel="noopener noreferrer"
+                    class="text-decoration-none d-flex align-items-center gap-2">
+                    <i class="bi bi-linkedin text-primary" aria-hidden="true"></i>
+                    <span>LinkedIn</span>
+                </a>
+            </f:if>
+            <f:if condition="{item.profileGithub}">
+                <a href="https://github.com/{item.profileGithub}" target="_blank" rel="noopener noreferrer"
+                    class="text-decoration-none d-flex align-items-center gap-2">
+                    <i class="bi bi-github text-primary" aria-hidden="true"></i>
+                    <span>GitHub</span>
+                </a>
+            </f:if>
+        </div>
+    </f:if>
+</aside>
+</html>

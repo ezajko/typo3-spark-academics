@@ -498,6 +498,12 @@
 			<trans-unit id="fe.all">
 				<source>-- All --</source>
 			</trans-unit>
+			<trans-unit id="fe.profile_sections">
+				<source>On this page</source>
+			</trans-unit>
+			<trans-unit id="fe.selected">
+				<source>Selected</source>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

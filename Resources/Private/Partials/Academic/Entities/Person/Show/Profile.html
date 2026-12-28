@@ -1,0 +1,276 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<!--
+    Person Show - Profile view
+    Stacked content sections with a sticky sidebar card. No banner.
+-->
+<f:variable name="hasBiography" value="0" />
+<f:if condition="{item.biography}">
+    <f:variable name="hasBiography" value="1" />
+</f:if>
+<f:variable name="hasEducation" value="0" />
+<f:if condition="{item.education -> f:count()} > 0">
+    <f:variable name="hasEducation" value="1" />
+</f:if>
+<f:variable name="hasTeaching" value="0" />
+<f:if condition="{item.teaching} || {item.courses -> f:count()} > 0 || {item.studyPrograms -> f:count()} > 0">
+    <f:variable name="hasTeaching" value="1" />
+</f:if>
+<f:variable name="hasMentoring" value="0" />
+<f:if condition="{item.mentoring -> f:count()} > 0">
+    <f:variable name="hasMentoring" value="1" />
+</f:if>
+<f:variable name="hasResearch" value="0" />
+<f:if condition="{item.researchInterests} || {item.keywords}">
+    <f:variable name="hasResearch" value="1" />
+</f:if>
+<f:variable name="hasProjects" value="0" />
+<f:if condition="{item.projects -> f:count()} > 0">
+    <f:variable name="hasProjects" value="1" />
+</f:if>
+<f:variable name="hasPublications" value="0" />
+<f:if condition="{item.publications -> f:count()} > 0">
+    <f:variable name="hasPublications" value="1" />
+</f:if>
+<f:variable name="hasAffiliations" value="0" />
+<f:if condition="{item.additionalOrganizations -> f:count()} > 0">
+    <f:variable name="hasAffiliations" value="1" />
+</f:if>
+<f:variable name="hasConsultation" value="0" />
+<f:if condition="{item.consultationHours}">
+    <f:variable name="hasConsultation" value="1" />
+</f:if>
+
+<f:variable name="sectionCount" value="0" />
+<f:if condition="{hasBiography} == 1">
+    <f:variable name="sectionCount" value="{sectionCount + 1}" />
+</f:if>
+<f:if condition="{hasEducation} == 1">
+    <f:variable name="sectionCount" value="{sectionCount + 1}" />
+</f:if>
+<f:if condition="{hasTeaching} == 1">
+    <f:variable name="sectionCount" value="{sectionCount + 1}" />
+</f:if>
+<f:if condition="{hasMentoring} == 1">
+    <f:variable name="sectionCount" value="{sectionCount + 1}" />
+</f:if>
+<f:if condition="{hasResearch} == 1">
+    <f:variable name="sectionCount" value="{sectionCount + 1}" />
+</f:if>
+<f:if condition="{hasProjects} == 1">
+    <f:variable name="sectionCount" value="{sectionCount + 1}" />
+</f:if>
+<f:if condition="{hasPublications} == 1">
+    <f:variable name="sectionCount" value="{sectionCount + 1}" />
+</f:if>
+<f:if condition="{hasAffiliations} == 1">
+    <f:variable name="sectionCount" value="{sectionCount + 1}" />
+</f:if>
+<f:if condition="{hasConsultation} == 1">
+    <f:variable name="sectionCount" value="{sectionCount + 1}" />
+</f:if>
+
+<article class="person-profile">
+    <f:render partial="Academic/Entities/Person/Show/Profile/Header" arguments="{item: item}" />
+
+    <f:if condition="{sectionCount} > 0">
+        <f:then>
+            <div class="row g-4">
+                <div class="col-lg-9">
+                    <f:if condition="{sectionCount} > 1">
+                        <nav aria-label="{f:translate(key: 'LLL:EXT:academics/Resources/Private/Language/locallang.xlf:fe.profile_sections')}"
+                            class="mb-4">
+                            <div class="h6 text-uppercase text-muted small fw-bold mb-2">
+                                <f:translate
+                                    key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:fe.profile_sections" />
+                            </div>
+                            <ul class="nav nav-pills flex-wrap gap-2">
+                                <f:if condition="{hasBiography} == 1">
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="#person-biography">
+                                            <f:translate
+                                                key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:person.biography" />
+                                        </a>
+                                    </li>
+                                </f:if>
+                                <f:if condition="{hasEducation} == 1">
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="#person-education">
+                                            <f:translate
+                                                key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:person.education" />
+                                        </a>
+                                    </li>
+                                </f:if>
+                                <f:if condition="{hasTeaching} == 1">
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="#person-teaching">
+                                            <f:translate
+                                                key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:person.teaching" />
+                                        </a>
+                                    </li>
+                                </f:if>
+                                <f:if condition="{hasMentoring} == 1">
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="#person-mentoring">
+                                            <f:translate
+                                                key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:person.tab.mentoring" />
+                                        </a>
+                                    </li>
+                                </f:if>
+                                <f:if condition="{hasResearch} == 1">
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="#person-research">
+                                            <f:translate
+                                                key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:person.research_interests" />
+                                        </a>
+                                    </li>
+                                </f:if>
+                                <f:if condition="{hasProjects} == 1">
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="#person-projects">
+                                            <f:translate
+                                                key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:person.projects" />
+                                        </a>
+                                    </li>
+                                </f:if>
+                                <f:if condition="{hasPublications} == 1">
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="#person-publications">
+                                            <f:translate
+                                                key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:person.publications" />
+                                        </a>
+                                    </li>
+                                </f:if>
+                                <f:if condition="{hasAffiliations} == 1">
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="#person-affiliations">
+                                            <f:translate
+                                                key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:fe.affiliations" />
+                                        </a>
+                                    </li>
+                                </f:if>
+                                <f:if condition="{hasConsultation} == 1">
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="#person-consultation">
+                                            <f:translate
+                                                key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:person.consultation_hours" />
+                                        </a>
+                                    </li>
+                                </f:if>
+                            </ul>
+                        </nav>
+                    </f:if>
+
+                    <f:if condition="{hasBiography} == 1">
+                        <section id="person-biography" class="mb-5" aria-labelledby="person-biography-heading">
+                            <h2 id="person-biography-heading" class="h4 border-bottom pb-2 mb-3">
+                                <f:translate
+                                    key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:person.biography" />
+                            </h2>
+                            <f:render partial="Academic/Entities/Person/Show/Profile/Section/Biography"
+                                arguments="{item: item}" />
+                        </section>
+                    </f:if>
+
+                    <f:if condition="{hasEducation} == 1">
+                        <section id="person-education" class="mb-5" aria-labelledby="person-education-heading">
+                            <h2 id="person-education-heading" class="h4 border-bottom pb-2 mb-3">
+                                <f:translate
+                                    key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:person.education" />
+                            </h2>
+                            <f:render partial="Academic/Entities/Person/Show/Profile/Section/Education"
+                                arguments="{item: item}" />
+                        </section>
+                    </f:if>
+
+                    <f:if condition="{hasTeaching} == 1">
+                        <section id="person-teaching" class="mb-5" aria-labelledby="person-teaching-heading">
+                            <h2 id="person-teaching-heading" class="h4 border-bottom pb-2 mb-3">
+                                <f:translate
+                                    key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:person.teaching" />
+                            </h2>
+                            <f:render partial="Academic/Entities/Person/Show/Profile/Section/Teaching"
+                                arguments="{item: item}" />
+                        </section>
+                    </f:if>
+
+                    <f:if condition="{hasMentoring} == 1">
+                        <section id="person-mentoring" class="mb-5" aria-labelledby="person-mentoring-heading">
+                            <h2 id="person-mentoring-heading" class="h4 border-bottom pb-2 mb-3">
+                                <f:translate
+                                    key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:person.tab.mentoring" />
+                            </h2>
+                            <f:render partial="Academic/Entities/Person/Show/Profile/Section/Mentoring"
+                                arguments="{item: item}" />
+                        </section>
+                    </f:if>
+
+                    <f:if condition="{hasResearch} == 1">
+                        <section id="person-research" class="mb-5" aria-labelledby="person-research-heading">
+                            <h2 id="person-research-heading" class="h4 border-bottom pb-2 mb-3">
+                                <f:translate
+                                    key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:person.research_interests" />
+                            </h2>
+                            <f:render partial="Academic/Entities/Person/Show/Profile/Section/Research"
+                                arguments="{item: item}" />
+                        </section>
+                    </f:if>
+
+                    <f:if condition="{hasProjects} == 1">
+                        <section id="person-projects" class="mb-5" aria-labelledby="person-projects-heading">
+                            <h2 id="person-projects-heading" class="h4 border-bottom pb-2 mb-3">
+                                <f:translate
+                                    key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:person.projects" />
+                            </h2>
+                            <f:render partial="Academic/Entities/Person/Show/Profile/Section/Projects"
+                                arguments="{item: item}" />
+                        </section>
+                    </f:if>
+
+                    <f:if condition="{hasPublications} == 1">
+                        <section id="person-publications" class="mb-5" aria-labelledby="person-publications-heading">
+                            <h2 id="person-publications-heading" class="h4 border-bottom pb-2 mb-3">
+                                <f:translate
+                                    key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:person.publications" />
+                            </h2>
+                            <f:render partial="Academic/Entities/Person/Show/Profile/Section/Publications"
+                                arguments="{item: item}" />
+                        </section>
+                    </f:if>
+
+                    <f:if condition="{hasAffiliations} == 1">
+                        <section id="person-affiliations" class="mb-5" aria-labelledby="person-affiliations-heading">
+                            <h2 id="person-affiliations-heading" class="h4 border-bottom pb-2 mb-3">
+                                <f:translate
+                                    key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:fe.affiliations" />
+                            </h2>
+                            <f:render partial="Academic/Entities/Person/Show/Profile/Section/Affiliations"
+                                arguments="{item: item}" />
+                        </section>
+                    </f:if>
+
+                    <f:if condition="{hasConsultation} == 1">
+                        <section id="person-consultation" class="mb-5" aria-labelledby="person-consultation-heading">
+                            <h2 id="person-consultation-heading" class="h4 border-bottom pb-2 mb-3">
+                                <f:translate
+                                    key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:person.consultation_hours" />
+                            </h2>
+                            <f:render partial="Academic/Entities/Person/Show/Profile/Section/Consultation"
+                                arguments="{item: item}" />
+                        </section>
+                    </f:if>
+                </div>
+                <div class="col-lg-3">
+                    <f:render partial="Academic/Entities/Person/Show/Profile/Sidebar" arguments="{item: item}" />
+                </div>
+            </div>
+        </f:then>
+        <f:else>
+            <div class="row">
+                <div class="col-lg-8">
+                    <f:render partial="Academic/Entities/Person/Show/Profile/Sidebar" arguments="{item: item}" />
+                </div>
+            </div>
+        </f:else>
+    </f:if>
+</article>
+</html>

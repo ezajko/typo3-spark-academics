@@ -1,0 +1,65 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<ul class="list-group list-group-flush">
+    <f:for each="{item.sortedPublications}" as="pub">
+        <li class="list-group-item px-0 py-3">
+            <f:if condition="{pub.isFeatured}">
+                <div class="mb-1">
+                    <span class="badge bg-warning text-dark">
+                        <i class="bi bi-star-fill me-1" aria-hidden="true"></i>
+                        <f:translate
+                            key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:fe.selected" />
+                    </span>
+                </div>
+            </f:if>
+
+            <h3 class="h6 mb-1">
+                <f:if condition="{pub.accessUrl}">
+                    <f:then>
+                        <a href="{pub.accessUrl}" target="_blank" rel="noopener noreferrer"
+                            class="text-decoration-none">
+                            {pub.title}
+                            <i class="bi bi-box-arrow-up-right small ms-1" aria-hidden="true"></i>
+                        </a>
+                    </f:then>
+                    <f:else>
+                        {pub.title}
+                    </f:else>
+                </f:if>
+            </h3>
+
+            <p class="mb-1 text-muted">
+                <f:if condition="{pub.authorList}">
+                    <span>{pub.authorList}</span>
+                </f:if>
+                <f:if condition="{pub.publicationYear}">
+                    <span class="{f:if(condition: '{pub.authorList}', then: 'ms-1')}">({pub.publicationYear}).</span>
+                </f:if>
+                <f:if condition="{pub.journalTitle}">
+                    <span class="fst-italic ms-1">{pub.journalTitle}</span>
+                </f:if>
+                <f:if condition="{pub.volume} || {pub.issue} || {pub.pages}">
+                    <span class="ms-1">
+                        <f:if condition="{pub.volume}">, {pub.volume}</f:if>
+                        <f:if condition="{pub.issue}">({pub.issue})</f:if>
+                        <f:if condition="{pub.pages}">, {pub.pages}</f:if>
+                    </span>
+                </f:if>
+            </p>
+
+            <f:if condition="{pub.publicationType} || {pub.doi}">
+                <div class="d-flex flex-wrap gap-2 align-items-center small">
+                    <f:if condition="{pub.publicationType}">
+                        <span class="badge bg-light text-dark border text-uppercase">{pub.publicationType}</span>
+                    </f:if>
+                    <f:if condition="{pub.doi}">
+                        <a href="https://doi.org/{pub.doi}" target="_blank" rel="noopener noreferrer"
+                            class="text-muted text-decoration-none">
+                            <i class="bi bi-link-45deg me-1" aria-hidden="true"></i>DOI: {pub.doi}
+                        </a>
+                    </f:if>
+                </div>
+            </f:if>
+        </li>
+    </f:for>
+</ul>
+</html>

@@ -121,6 +121,14 @@
                                     <label>Default</label>
                                     <value>Default</value>
                                 </numIndex>
+                                <numIndex index="1">
+                                    <label>Profile - Sections</label>
+                                    <value>Profile</value>
+                                </numIndex>
+                                <numIndex index="2">
+                                    <label>Profile - Tabs</label>
+                                    <value>ProfileTabs</value>
+                                </numIndex>
                             </items>
                         </config>
                     </settings.view.viewType.person>

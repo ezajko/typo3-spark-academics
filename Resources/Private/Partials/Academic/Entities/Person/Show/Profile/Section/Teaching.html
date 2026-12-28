@@ -1,0 +1,39 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:if condition="{item.teaching}">
+    <div class="mb-4">
+        <f:format.html>{item.teaching}</f:format.html>
+    </div>
+</f:if>
+
+<f:if condition="{item.courses -> f:count()} > 0">
+    <h3 class="h5 mb-3">
+        <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:fe.courses" />
+    </h3>
+    <ul class="list-group list-group-flush mb-4">
+        <f:for each="{item.courses}" as="course">
+            <li class="list-group-item px-0 py-2">
+                <span class="fw-bold">{course.title}</span>
+                <f:if condition="{course.courseCode}">
+                    <span class="text-muted ms-2">({course.courseCode})</span>
+                </f:if>
+            </li>
+        </f:for>
+    </ul>
+</f:if>
+
+<f:if condition="{item.studyPrograms -> f:count()} > 0">
+    <h3 class="h5 mb-3">
+        <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:person.study_programs" />
+    </h3>
+    <ul class="list-group list-group-flush">
+        <f:for each="{item.studyPrograms}" as="program">
+            <li class="list-group-item px-0 py-2">
+                <span class="fw-bold">{program.title}</span>
+                <f:if condition="{program.degree}">
+                    <span class="text-muted ms-2">({program.degree})</span>
+                </f:if>
+            </li>
+        </f:for>
+    </ul>
+</f:if>
+</html>

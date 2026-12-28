@@ -1,0 +1,19 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<ul class="list-group list-group-flush">
+    <f:for each="{item.projects}" as="project">
+        <li class="list-group-item px-0 py-3">
+            <div class="d-flex justify-content-between align-items-start gap-3">
+                <h3 class="h6 mb-1">{project.title}</h3>
+                <f:if condition="{project.startDate}">
+                    <small class="text-muted text-nowrap">
+                        <f:format.date format="Y">{project.startDate}</f:format.date>
+                    </small>
+                </f:if>
+            </div>
+            <f:if condition="{project.acronym}">
+                <p class="mb-0 text-muted">{project.acronym}</p>
+            </f:if>
+        </li>
+    </f:for>
+</ul>
+</html>

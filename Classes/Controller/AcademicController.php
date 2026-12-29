@@ -36,6 +36,7 @@ use RootBa\Academics\Domain\Repository\ScientificFieldRepository;
 use RootBa\Academics\Domain\Repository\StudyCycleRepository;
 use RootBa\Academics\Domain\Repository\StudyProgramRepository;
 use RootBa\Academics\Domain\Repository\StudyTypeRepository;
+use RootBa\Academics\PageTitle\AcademicPageTitleProvider;
 use RootBa\Academics\Service\DemandFactory;
 use Psr\Http\Message\ResponseInterface;
 use TYPO3\CMS\Core\Pagination\SlidingWindowPagination;
@@ -78,6 +79,9 @@ class AcademicController extends ActionController
     // Demand factory for creating entity-specific demands
     protected DemandFactory $demandFactory;
 
+    // Page title provider for detail views
+    protected AcademicPageTitleProvider $academicPageTitleProvider;
+
     public function __construct(
         OrganizationRepository $organizationRepository,
         CourseRepository $courseRepository,
@@ -97,7 +101,8 @@ class AcademicController extends ActionController
         AcademicRankRepository $academicRankRepository,
         AcademicTitleRepository $academicTitleRepository,
         PersonTypeRepository $personTypeRepository,
-        DemandFactory $demandFactory
+        DemandFactory $demandFactory,
+        AcademicPageTitleProvider $academicPageTitleProvider
     ) {
         $this->organizationRepository = $organizationRepository;
         $this->courseRepository = $courseRepository;
@@ -118,6 +123,7 @@ class AcademicController extends ActionController
         $this->academicTitleRepository = $academicTitleRepository;
         $this->personTypeRepository = $personTypeRepository;
         $this->demandFactory = $demandFactory;
+        $this->academicPageTitleProvider = $academicPageTitleProvider;
     }
 
     /**
@@ -322,6 +328,20 @@ class AcademicController extends ActionController
         } elseif (!isset($entityType) || $entityType === 'unknown') {
             // Fallback if entityType wasn't set above (though it should be)
             $entityType = (new \ReflectionClass($item))->getShortName();
+        }
+
+        if ($item !== null) {
+            $title = match (true) {
+                $item instanceof Person => $item->getFullName(),
+                $item instanceof Organization,
+                $item instanceof Course,
+                $item instanceof StudyProgram,
+                $item instanceof Project => $item->getTitle(),
+                default => '',
+            };
+            if ($title !== '') {
+                $this->academicPageTitleProvider->setTitle($title);
+            }
         }
 
         $this->view->assign('item', $item);

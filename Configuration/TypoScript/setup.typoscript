@@ -1,3 +1,10 @@
+config.pageTitleProviders {
+    spark_academics {
+        provider = RootBa\Academics\PageTitle\AcademicPageTitleProvider
+        before = record,seo
+    }
+}
+
 
 plugin.tx_academics_list {
     # Settings structure for FlexForm override

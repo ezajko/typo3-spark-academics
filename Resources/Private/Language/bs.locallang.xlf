@@ -660,6 +660,18 @@
 				<source>Selected</source>
 				<target>Odabrano</target>
 			</trans-unit>
+			<trans-unit id="studyprogram.qualification">
+				<source>Qualification</source>
+				<target>Zvanje</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.years">
+				<source>Years</source>
+				<target>Godine</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.details">
+				<source>Programme details</source>
+				<target>Detalji programa</target>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

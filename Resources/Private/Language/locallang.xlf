@@ -504,6 +504,15 @@
 			<trans-unit id="fe.selected">
 				<source>Selected</source>
 			</trans-unit>
+			<trans-unit id="studyprogram.qualification">
+				<source>Qualification</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.years">
+				<source>Years</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.details">
+				<source>Programme details</source>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

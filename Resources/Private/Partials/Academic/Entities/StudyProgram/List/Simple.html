@@ -4,10 +4,19 @@
     <f:for each="{items}" as="item">
         <li class="list-group-item d-flex justify-content-between align-items-center">
             <div>
-                <f:link.action action="show" arguments="{studyProgram: item}" pageUid="{detailPid}" pluginName="Show"
-                    extensionName="Academics" class="text-decoration-none fw-bold">
-                    {item.title}
-                </f:link.action>
+                <f:if condition="{item.landingPage}">
+                    <f:then>
+                        <f:link.page pageUid="{item.landingPage}" class="text-decoration-none fw-bold">
+                            {item.title}
+                        </f:link.page>
+                    </f:then>
+                    <f:else>
+                        <f:link.action action="show" arguments="{studyProgram: item}" pageUid="{detailPid}" pluginName="Show"
+                            extensionName="Academics" class="text-decoration-none fw-bold">
+                            {item.title}
+                        </f:link.action>
+                    </f:else>
+                </f:if>
                 <div class="small text-muted">
                     {item.qualificationTitle} &bull; {item.durationYears} Years
                 </div>

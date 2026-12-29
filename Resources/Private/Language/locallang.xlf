@@ -513,6 +513,138 @@
 			<trans-unit id="studyprogram.details">
 				<source>Programme details</source>
 			</trans-unit>
+			<trans-unit id="studyprogram.key_data">
+				<source>Key Data</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.type_of_study">
+				<source>Type of Study</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.standard_duration">
+				<source>Standard Duration of Studies</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.credits">
+				<source>Credits</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.departments">
+				<source>Departments</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.mode_of_study">
+				<source>Mode of Study</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.application_period">
+				<source>Application Period</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.admission_category">
+				<source>Admission Category</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.start">
+				<source>Start of Degree Program</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.costs">
+				<source>Costs</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.language_of_instruction">
+				<source>Language of Study</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.qualification">
+				<source>Qualification</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.accreditation">
+				<source>Accreditation</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.program_profile">
+				<source>Program Profile</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.program_structure">
+				<source>Program Structure</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.learning_outcomes">
+				<source>Learning Outcomes</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.admission">
+				<source>Application and Admission</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.admission_requirements">
+				<source>Admission Requirements</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.selection_procedure">
+				<source>Selection Procedure</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.study_organization">
+				<source>Study Organization</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.next_semester">
+				<source>Enrollment in Next Semester</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.elective_rules">
+				<source>Elective Rules</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.mobility">
+				<source>Mobility</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.practical_structure">
+				<source>Practical Teaching</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.completion">
+				<source>Study Completion</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.grading_scale">
+				<source>Grading Scale</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.quality_assurance">
+				<source>Quality Assurance</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.professional_status">
+				<source>Career Opportunities</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.regulations">
+				<source>Academic Regulations and Documents</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.versions">
+				<source>Versions</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.curricula">
+				<source>Curricula</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.contacts">
+				<source>Contact</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.program_website">
+				<source>Program Website</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.years">
+				<source>years</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.semesters">
+				<source>semesters</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.download_pdf">
+				<source>Download PDF</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.version_status">
+				<source>Status</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.valid_from">
+				<source>Valid from</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.decision">
+				<source>Decision</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.change_summary">
+				<source>Change Summary</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.coordinator">
+				<source>Program Coordinator</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.qualification_framework">
+				<source>Qualification Framework</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.framework_note">
+				<source>Qualification Framework Note</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.no_versions">
+				<source>No versions recorded.</source>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

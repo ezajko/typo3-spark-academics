@@ -1,357 +1,441 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
 
-<div class="study-program-detail">
+<div class="study-program-page">
     <!-- Header -->
-    <div class="bg-body-tertiary p-5 rounded-3 mb-5 border">
-        <span class="badge bg-primary mb-2">{item.studyCycle.title}</span>
-        <h1 class="display-5 fw-bold text-gradient">{item.title}</h1>
-        <p class="lead">{item.qualificationTitle}</p>
-
-        <div class="row mt-4">
-            <div class="col-md-3">
-                <small class="text-muted d-block text-uppercase fw-bold">Duration</small>
-                <span><i class="bi bi-clock"></i> {item.durationYears} Years ({item.durationSemesters} Semesters)</span>
-            </div>
-            <div class="col-md-3">
-                <small class="text-muted d-block text-uppercase fw-bold">Credits</small>
-                <span><i class="bi bi-award"></i> {item.ectsCredits} ECTS</span>
-            </div>
-            <div class="col-md-3">
-                <small class="text-muted d-block text-uppercase fw-bold">Language</small>
-                <f:for each="{item.languages}" as="lang" iteration="i">
-                    <span>{lang.title}{f:if(condition: i.isLast, else: ', ')}</span>
-                </f:for>
-            </div>
-            <div class="col-md-3">
-                <small class="text-muted d-block text-uppercase fw-bold">Acronym</small>
-                <span>{item.acronym}</span>
-            </div>
-        </div>
-    </div>
-
-    <div class="row g-5">
-        <!-- Main Content -->
-        <div class="col-lg-8">
-            <f:if condition="{item.description}">
-                <div class="mb-5">
-                    <h3>About the Program</h3>
-                    <f:format.html>{item.description}</f:format.html>
-                </div>
-            </f:if>
-
-            <!-- Curriculum Section -->
-            <f:if condition="{item.curricula}">
-                <div class="mb-5">
-                    <h3 class="mb-4">Curriculum</h3>
-
-                    <!-- Curriculum Tabs -->
-                    <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
-                        <f:for each="{item.curricula}" as="curriculum" iteration="i">
-                            <li class="nav-item" role="presentation">
-                                <button class="nav-link {f:if(condition: i.isFirst, then: 'active')}"
-                                    id="pills-curriculum-{curriculum.uid}-tab" data-bs-toggle="pill"
-                                    data-bs-target="#pills-curriculum-{curriculum.uid}" type="button" role="tab">
-                                    {curriculum.title}
-                                </button>
-                            </li>
-                        </f:for>
-                    </ul>
-
-                    <!-- Curriculum Content -->
-                    <div class="tab-content" id="pills-tabContent">
-                        <f:for each="{item.curricula}" as="curriculum" iteration="i">
-                            <div class="tab-pane fade {f:if(condition: i.isFirst, then: 'show active')}"
-                                id="pills-curriculum-{curriculum.uid}" role="tabpanel">
-
-                                <!-- Years Accordion -->
-                                <div class="accordion" id="accordionYear-{curriculum.uid}">
-                                    <f:for each="{curriculum.semestersByYear}" as="semesters" key="year">
-                                        <div class="accordion-item">
-                                            <h2 class="accordion-header" id="heading-year-{year}-{curriculum.uid}">
-                                                <button
-                                                    class="accordion-button {f:if(condition: '{year} == 1', else: 'collapsed')}"
-                                                    type="button" data-bs-toggle="collapse"
-                                                    data-bs-target="#collapse-year-{year}-{curriculum.uid}">
-                                                    Year {year}
-                                                </button>
-                                            </h2>
-                                            <div id="collapse-year-{year}-{curriculum.uid}"
-                                                class="accordion-collapse collapse {f:if(condition: '{year} == 1', then: 'show')}"
-                                                data-bs-parent="#accordionYear-{curriculum.uid}">
-                                                <div class="accordion-body">
-
-                                                    <!-- Semester Tabs -->
-                                                    <ul class="nav nav-tabs mb-3" id="tab-year-{year}-{curriculum.uid}"
-                                                        role="tablist">
-                                                        <f:for each="{semesters}" as="semester" iteration="s">
-                                                            <li class="nav-item" role="presentation">
-                                                                <button
-                                                                    class="nav-link {f:if(condition: s.isFirst, then: 'active')}"
-                                                                    id="sem-{semester.uid}-tab" data-bs-toggle="tab"
-                                                                    data-bs-target="#sem-{semester.uid}" type="button"
-                                                                    role="tab">
-                                                                    {semester.title}
-                                                                </button>
-                                                            </li>
-                                                        </f:for>
-                                                    </ul>
-
-                                                    <div class="tab-content">
-                                                        <f:for each="{semesters}" as="semester" iteration="s">
-                                                            <div class="tab-pane fade {f:if(condition: s.isFirst, then: 'show active')}"
-                                                                id="sem-{semester.uid}" role="tabpanel">
-
-                                                                <!-- Semester Table -->
-                                                                <div class="table-responsive mb-4">
-                                                                    <table
-                                                                        class="table table-hover align-middle border">
-                                                                        <thead class="table-light">
-                                                                            <tr>
-                                                                                <th scope="col" width="10%">Code</th>
-                                                                                <th scope="col" width="50%">Course</th>
-                                                                                <th scope="col" width="15%"
-                                                                                    class="text-center">Hours</th>
-                                                                                <th scope="col" width="10%"
-                                                                                    class="text-center">ECTS</th>
-                                                                                <th scope="col" width="15%"></th>
-                                                                            </tr>
-                                                                        </thead>
-                                                                        <tbody>
-                                                                            <!-- 1. Mandatory Courses -->
-                                                                            <f:for each="{semester.courseGroups}"
-                                                                                as="group">
-                                                                                <f:if
-                                                                                    condition="{group.type} == 'mandatory'">
-                                                                                    <f:for each="{group.courses}"
-                                                                                        as="course">
-                                                                                        <tr>
-                                                                                            <td
-                                                                                                class="text-muted small fw-mono">
-                                                                                                {course.code}</td>
-                                                                                            <td>
-                                                                                                <span
-                                                                                                    class="fw-medium">{course.title}</span>
-                                                                                                <f:if
-                                                                                                    condition="{course.acronym}">
-                                                                                                    <small
-                                                                                                        class="text-muted ms-1">({course.acronym})</small>
-                                                                                                </f:if>
-                                                                                            </td>
-                                                                                            <td
-                                                                                                class="text-center small text-muted">
-                                                                                                {course.currentSyllabus.hoursLecture}+{course.currentSyllabus.hoursExercise}+{course.currentSyllabus.hoursSeminar}
-                                                                                            </td>
-                                                                                            <td
-                                                                                                class="text-center fw-bold">
-                                                                                                {course.currentSyllabus.ects}
-                                                                                            </td>
-                                                                                            <td class="text-end">
-                                                                                                <f:link.action
-                                                                                                    action="show"
-                                                                                                    controller="Academic"
-                                                                                                    extensionName="SparkAcademics"
-                                                                                                    pluginName="Display"
-                                                                                                    pageUid="{settings.detailPid}"
-                                                                                                    arguments="{course: course}"
-                                                                                                    class="btn btn-sm btn-outline-primary py-0 px-2">
-                                                                                                    Detail
-                                                                                                </f:link.action>
-                                                                                            </td>
-                                                                                        </tr>
-                                                                                    </f:for>
-                                                                                </f:if>
-                                                                            </f:for>
-
-                                                                            <!-- 2. Elective Slots (Placeholders) -->
-                                                                            <f:for each="{semester.courseGroups}"
-                                                                                as="group">
-                                                                                <f:if
-                                                                                    condition="{group.type} == 'elective'">
-                                                                                    <tr class="table-light">
-                                                                                        <td
-                                                                                            class="text-muted small fw-mono">
-                                                                                            -</td>
-                                                                                        <td
-                                                                                            class="fst-italic text-muted">
-                                                                                            <i
-                                                                                                class="bi bi-collection me-1"></i>
-                                                                                            {group.title}
-                                                                                            <span
-                                                                                                class="badge bg-secondary ms-2 small">Elective
-                                                                                                (Select
-                                                                                                {group.requiredCounts})</span>
-                                                                                        </td>
-                                                                                        <td
-                                                                                            class="text-center small text-muted">
-                                                                                            -</td>
-                                                                                        <td
-                                                                                            class="text-center fw-bold text-muted">
-                                                                                            -</td>
-                                                                                        <td class="text-end">
-                                                                                            <a href="#group-{group.uid}"
-                                                                                                class="btn btn-sm btn-link text-decoration-none py-0 px-2 text-muted">
-                                                                                                <small>See list <i
-                                                                                                        class="bi bi-arrow-down"></i></small>
-                                                                                            </a>
-                                                                                        </td>
-                                                                                    </tr>
-                                                                                </f:if>
-                                                                            </f:for>
-                                                                        </tbody>
-                                                                    </table>
-                                                                </div>
-
-                                                                <!-- Elective Details List -->
-                                                                <f:for each="{semester.courseGroups}" as="group">
-                                                                    <f:if condition="{group.type} == 'elective'">
-                                                                        <div id="group-{group.uid}" class="mt-4 mb-3">
-                                                                            <h6
-                                                                                class="fw-bold mb-3 d-flex align-items-center">
-                                                                                <i
-                                                                                    class="bi bi-collection me-2 text-primary"></i>
-                                                                                {group.title}
-                                                                            </h6>
-                                                                            <div class="table-responsive">
-                                                                                <table
-                                                                                    class="table table-sm table-hover align-middle mb-0 border">
-                                                                                    <thead class="table-light">
-                                                                                        <tr>
-                                                                                            <th scope="col" width="10%">
-                                                                                                Code</th>
-                                                                                            <th scope="col" width="50%">
-                                                                                                Course</th>
-                                                                                            <th scope="col" width="15%"
-                                                                                                class="text-center">
-                                                                                                Hours</th>
-                                                                                            <th scope="col" width="10%"
-                                                                                                class="text-center">ECTS
-                                                                                            </th>
-                                                                                            <th scope="col" width="15%">
-                                                                                            </th>
-                                                                                        </tr>
-                                                                                    </thead>
-                                                                                    <tbody>
-                                                                                        <f:for each="{group.courses}"
-                                                                                            as="course">
-                                                                                            <tr>
-                                                                                                <td
-                                                                                                    class="text-muted small fw-mono">
-                                                                                                    {course.code}</td>
-                                                                                                <td>
-                                                                                                    <span
-                                                                                                        class="fw-medium">{course.title}</span>
-                                                                                                    <f:if
-                                                                                                        condition="{course.acronym}">
-                                                                                                        <small
-                                                                                                            class="text-muted ms-1">({course.acronym})</small>
-                                                                                                    </f:if>
-                                                                                                </td>
-                                                                                                <td
-                                                                                                    class="text-center small text-muted">
-                                                                                                    {course.currentSyllabus.hoursLecture}+{course.currentSyllabus.hoursExercise}+{course.currentSyllabus.hoursSeminar}
-                                                                                                </td>
-                                                                                                <td
-                                                                                                    class="text-center fw-bold">
-                                                                                                    {course.currentSyllabus.ects}
-                                                                                                </td>
-                                                                                                <td class="text-end">
-                                                                                                    <f:link.action
-                                                                                                        action="show"
-                                                                                                        controller="Academic"
-                                                                                                        extensionName="SparkAcademics"
-                                                                                                        pluginName="Display"
-                                                                                                        pageUid="{settings.detailPid}"
-                                                                                                        arguments="{course: course}"
-                                                                                                        class="btn btn-sm btn-outline-secondary py-0 px-2">
-                                                                                                        <i
-                                                                                                            class="bi bi-arrow-right"></i>
-                                                                                                    </f:link.action>
-                                                                                                </td>
-                                                                                            </tr>
-                                                                                        </f:for>
-                                                                                    </tbody>
-                                                                                </table>
-                                                                            </div>
-                                                                        </div>
-                                                                    </f:if>
-                                                                </f:for>
-
-                                                            </div>
-                                                        </f:for>
-                                                    </div>
-
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </f:for>
-                                </div>
-                                <f:if condition="{curriculum.note}">
-                                    <div class="alert alert-info mt-3 small">
-                                        <i class="bi bi-info-circle me-1"></i> {curriculum.note}
-                                    </div>
-                                </f:if>
-                            </div>
-                        </f:for>
+    <div class="page-banner">
+        <section class="hero hero-xs bg-primary text-white hero-pageheader">
+            <div class="hero-content container">
+                <div class="row align-items-center">
+                    <div class="col-lg-8 text-start">
+                        <f:if condition="{item.studyCycle}">
+                            <span class="badge bg-white text-primary mb-2">{item.studyCycle.title}</span>
+                        </f:if>
+                        <h1 class="hero-title mb-2">{item.title}</h1>
+                        <f:if condition="{item.qualificationTitle}">
+                            <p class="hero-subtitle text-white-50 mb-0">{item.qualificationTitle}</p>
+                        </f:if>
                     </div>
-            </f:if>
-        </div>
-
-        <!-- Sidebar -->
-        <div class="col-lg-4">
-            <div class="card shadow-sm border-0 mb-4">
-                <div class="card-header bg-body fw-bold">Organizations</div>
-                <div class="list-group list-group-flush">
-                    <f:if condition="{item.organizations}">
-                        <f:for each="{item.organizations}" as="org">
-                            <div class="list-group-item">
-                                <div class="fw-medium">{org.title}</div>
-                            </div>
-                        </f:for>
+                    <f:if condition="{item.programWebsite}">
+                        <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+                            <f:link.typolink parameter="{item.programWebsite}"
+                                class="btn btn-light text-primary fw-bold px-4 py-2">
+                                <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.program_website" />
+                            </f:link.typolink>
+                        </div>
                     </f:if>
                 </div>
             </div>
+        </section>
+    </div>
 
-            <div class="card shadow-sm border-0 mb-4">
-                <div class="card-header bg-body fw-bold">Details</div>
-                <div class="card-body">
-                    <div class="mb-3">
-                        <label class="small text-muted d-block">Study Types</label>
-                        <f:for each="{item.studyTypes}" as="type">
-                            <span class="badge bg-body-tertiary text-body border me-1">{type.title}</span>
-                        </f:for>
-                    </div>
-                    <div class="mb-3">
-                        <label class="small text-muted d-block">Modes of Study</label>
-                        <f:for each="{item.modesOfStudy}" as="mode">
-                            <span class="badge bg-body-tertiary text-body border me-1">{mode.title}</span>
-                        </f:for>
-                    </div>
-                    <div>
-                        <label class="small text-muted d-block">Scientific Field</label>
-                        <span>{item.scientificField.title}</span>
-                    </div>
-                </div>
+    <div class="container py-4 py-lg-5">
+        <f:if condition="{item.summary}">
+            <p class="lead mb-4">{item.summary}</p>
+        </f:if>
+
+        <div class="row g-4 g-lg-5">
+            <!-- Main Content -->
+            <div class="col-lg-8">
+                <f:if condition="{item.programObjectives}">
+                    <section class="mb-5">
+                        <h2 class="mb-3">
+                            <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.program_profile" />
+                        </h2>
+                        <f:format.html>{item.programObjectives}</f:format.html>
+                    </section>
+                </f:if>
+
+                <f:if condition="{item.learningOutcomes}">
+                    <section class="mb-5">
+                        <h2 class="mb-3">
+                            <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.learning_outcomes" />
+                        </h2>
+                        <f:format.html>{item.learningOutcomes}</f:format.html>
+                    </section>
+                </f:if>
+
+                <f:if condition="{item.admissionRequirements} || {item.selectionProcedure} || {item.applicationPeriods} || {item.startSemesters}">
+                    <section class="mb-5">
+                        <h2 class="mb-3">
+                            <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.admission" />
+                        </h2>
+                        <f:if condition="{item.admissionRequirements}">
+                            <div class="card border-0 bg-light p-4 mb-4">
+                                <h3 class="h5 mb-3">
+                                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.admission_requirements" />
+                                </h3>
+                                <f:format.html>{item.admissionRequirements}</f:format.html>
+                            </div>
+                        </f:if>
+                        <f:if condition="{item.selectionProcedure}">
+                            <div class="mb-4">
+                                <h3 class="h5 mb-2">
+                                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.selection_procedure" />
+                                </h3>
+                                <f:format.html>{item.selectionProcedure}</f:format.html>
+                            </div>
+                        </f:if>
+                    </section>
+                </f:if>
+
+                <f:if condition="{item.professionalStatus}">
+                    <section class="mb-5">
+                        <h2 class="mb-3">
+                            <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.professional_status" />
+                        </h2>
+                        <f:format.html>{item.professionalStatus}</f:format.html>
+                    </section>
+                </f:if>
+
+                <f:if condition="{item.versions} || {item.curricula}">
+                    <section class="mb-5">
+                        <h2 class="mb-3">
+                            <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.program_structure" />
+                        </h2>
+                        <p class="mb-4">
+                            <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.standard_duration" />:
+                            {item.durationYears}
+                            <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.years" />
+                            ({item.durationSemesters}
+                            <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.semesters" />)
+                            &middot; {item.ectsCredits} ECTS
+                        </p>
+
+                        <f:if condition="{item.versions}">
+                            <f:then>
+                                <f:for each="{item.versions}" as="version">
+                                    <div class="card mb-3">
+                                        <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
+                                            <h3 class="h5 mb-0">{version.title}</h3>
+                                            <span class="badge bg-white text-primary">
+                                                <f:if condition="{version.academicYear}">
+                                                    <f:then>{version.academicYear}</f:then>
+                                                    <f:else>{version.status}</f:else>
+                                                </f:if>
+                                            </span>
+                                        </div>
+                                        <div class="card-body">
+                                            <f:if condition="{version.changeSummary}">
+                                                <f:format.html>{version.changeSummary}</f:format.html>
+                                            </f:if>
+                                            <f:if condition="{version.curricula}">
+                                                <ul class="list-unstyled mb-0 mt-2">
+                                                    <f:for each="{version.curricula}" as="curriculum">
+                                                        <li class="mb-2">
+                                                            <f:if condition="{curriculum.document}">
+                                                                <f:then>
+                                                                    <i class="bi bi-file-earmark-pdf text-danger me-2"></i>
+                                                                    <a href="{curriculum.document.originalResource.publicUrl}"
+                                                                        target="_blank" rel="noopener">
+                                                                        {curriculum.title}
+                                                                    </a>
+                                                                </f:then>
+                                                                <f:else>
+                                                                    <i class="bi bi-journal-text text-primary me-2"></i>
+                                                                    {curriculum.title}
+                                                                </f:else>
+                                                            </f:if>
+                                                        </li>
+                                                    </f:for>
+                                                </ul>
+                                            </f:if>
+                                            <f:if condition="{version.documentLinks}">
+                                                <div class="mt-3">
+                                                    <f:format.html>{version.documentLinks}</f:format.html>
+                                                </div>
+                                            </f:if>
+                                        </div>
+                                    </div>
+                                </f:for>
+                            </f:then>
+                            <f:else>
+                                <f:if condition="{item.curricula}">
+                                    <ul class="list-unstyled mb-0">
+                                        <f:for each="{item.curricula}" as="curriculum">
+                                            <li class="mb-2">
+                                                <f:if condition="{curriculum.document}">
+                                                    <f:then>
+                                                        <i class="bi bi-file-earmark-pdf text-danger me-2"></i>
+                                                        <a href="{curriculum.document.originalResource.publicUrl}"
+                                                            target="_blank" rel="noopener">
+                                                            {curriculum.title}
+                                                        </a>
+                                                    </f:then>
+                                                    <f:else>
+                                                        <i class="bi bi-journal-text text-primary me-2"></i>
+                                                        {curriculum.title}
+                                                    </f:else>
+                                                </f:if>
+                                            </li>
+                                        </f:for>
+                                    </ul>
+                                </f:if>
+                            </f:else>
+                        </f:if>
+                    </section>
+                </f:if>
+
+                <f:if condition="{item.nextSemesterRequirements} || {item.electiveRules} || {item.mobilityRules} || {item.practicalTeachingNote} || {item.studyCompletionRules} || {item.gradingScale} || {item.qualityAssurance}">
+                    <section class="mb-5">
+                        <h2 class="mb-3">
+                            <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.study_organization" />
+                        </h2>
+                        <f:if condition="{item.nextSemesterRequirements}">
+                            <div class="mb-4">
+                                <h3 class="h5 mb-2">
+                                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.next_semester" />
+                                </h3>
+                                <f:format.html>{item.nextSemesterRequirements}</f:format.html>
+                            </div>
+                        </f:if>
+                        <f:if condition="{item.electiveRules}">
+                            <div class="mb-4">
+                                <h3 class="h5 mb-2">
+                                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.elective_rules" />
+                                </h3>
+                                <f:format.html>{item.electiveRules}</f:format.html>
+                            </div>
+                        </f:if>
+                        <f:if condition="{item.mobilityRules}">
+                            <div class="mb-4">
+                                <h3 class="h5 mb-2">
+                                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.mobility" />
+                                </h3>
+                                <f:format.html>{item.mobilityRules}</f:format.html>
+                            </div>
+                        </f:if>
+                        <f:if condition="{item.practicalTeachingNote}">
+                            <div class="mb-4">
+                                <h3 class="h5 mb-2">
+                                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.practical_structure" />
+                                </h3>
+                                <f:format.html>{item.practicalTeachingNote}</f:format.html>
+                            </div>
+                        </f:if>
+                        <f:if condition="{item.studyCompletionRules}">
+                            <div class="mb-4">
+                                <h3 class="h5 mb-2">
+                                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.completion" />
+                                </h3>
+                                <f:format.html>{item.studyCompletionRules}</f:format.html>
+                            </div>
+                        </f:if>
+                        <f:if condition="{item.gradingScale}">
+                            <div class="mb-4">
+                                <h3 class="h5 mb-2">
+                                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.grading_scale" />
+                                </h3>
+                                <f:format.html>{item.gradingScale}</f:format.html>
+                            </div>
+                        </f:if>
+                        <f:if condition="{item.qualityAssurance}">
+                            <div class="mb-4">
+                                <h3 class="h5 mb-2">
+                                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.quality_assurance" />
+                                </h3>
+                                <f:format.html>{item.qualityAssurance}</f:format.html>
+                            </div>
+                        </f:if>
+                    </section>
+                </f:if>
+
+                <f:if condition="{item.regulationLinks}">
+                    <section class="mb-5">
+                        <h2 class="mb-3">
+                            <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.regulations" />
+                        </h2>
+                        <f:format.html>{item.regulationLinks}</f:format.html>
+                    </section>
+                </f:if>
             </div>
 
-            <f:if condition="{item.persons}">
-                <div class="card shadow-sm border-0">
-                    <div class="card-header bg-body fw-bold">Program Staff</div>
+            <!-- Sidebar: Key Data + Contact -->
+            <div class="col-lg-4">
+                <div class="card mb-4">
+                    <div class="card-header d-flex align-items-center">
+                        <i class="bi bi-info-circle me-2" aria-hidden="true"></i>
+                        <h2 class="h6 card-title mb-0 fw-bold">
+                            <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.key_data" />
+                        </h2>
+                    </div>
                     <div class="list-group list-group-flush">
-                        <f:for each="{item.persons}" as="person">
-                            <div class="list-group-item d-flex align-items-center">
-                                <f:if condition="{person.image}">
-                                    <f:image image="{person.image}" class="rounded-circle me-2" width="32" height="32"
-                                        cropVariant="default" />
-                                </f:if>
-                                <div>
-                                    <div class="fw-medium">{person.firstName} {person.lastName}</div>
-                                    <small class="text-muted">{person.academicTitle.title}</small>
-                                </div>
+                        <f:if condition="{item.studyTypes}">
+                            <div class="list-group-item d-flex justify-content-between align-items-start gap-3">
+                                <span class="text-muted">
+                                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.type_of_study" />
+                                </span>
+                                <span class="fw-bold text-end">
+                                    <f:for each="{item.studyTypes}" as="type" iteration="i">
+                                        {type.title}{f:if(condition: i.isLast, else: ', ')}
+                                    </f:for>
+                                </span>
                             </div>
-                        </f:for>
+                        </f:if>
+                        <f:if condition="{item.modesOfStudy}">
+                            <div class="list-group-item d-flex justify-content-between align-items-start gap-3">
+                                <span class="text-muted">
+                                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.mode_of_study" />
+                                </span>
+                                <span class="fw-bold text-end">
+                                    <f:for each="{item.modesOfStudy}" as="mode" iteration="i">
+                                        {mode.title}{f:if(condition: i.isLast, else: ', ')}
+                                    </f:for>
+                                </span>
+                            </div>
+                        </f:if>
+                        <div class="list-group-item d-flex justify-content-between align-items-start gap-3">
+                            <span class="text-muted">
+                                <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.standard_duration" />
+                            </span>
+                            <span class="fw-bold text-end">
+                                {item.durationYears}
+                                <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.years" />
+                                ({item.durationSemesters}
+                                <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.semesters" />)
+                            </span>
+                        </div>
+                        <div class="list-group-item d-flex justify-content-between align-items-start gap-3">
+                            <span class="text-muted">
+                                <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.credits" />
+                            </span>
+                            <span class="fw-bold text-end">{item.ectsCredits} ECTS</span>
+                        </div>
+                        <f:if condition="{item.qualificationTitle}">
+                            <div class="list-group-item d-flex justify-content-between align-items-start gap-3">
+                                <span class="text-muted">
+                                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.qualification" />
+                                </span>
+                                <span class="fw-bold text-end">{item.qualificationTitle}</span>
+                            </div>
+                        </f:if>
+                        <f:if condition="{item.languages}">
+                            <div class="list-group-item d-flex justify-content-between align-items-start gap-3">
+                                <span class="text-muted">
+                                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.language_of_instruction" />
+                                </span>
+                                <span class="fw-bold text-end">
+                                    <f:for each="{item.languages}" as="language" iteration="i">
+                                        {language.title}{f:if(condition: i.isLast, else: ', ')}
+                                    </f:for>
+                                </span>
+                            </div>
+                        </f:if>
+                        <f:if condition="{item.organizations}">
+                            <div class="list-group-item d-flex justify-content-between align-items-start gap-3">
+                                <span class="text-muted">
+                                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.departments" />
+                                </span>
+                                <span class="fw-bold text-end">
+                                    <f:for each="{item.organizations}" as="organization" iteration="i">
+                                        {organization.title}{f:if(condition: i.isLast, else: ', ')}
+                                    </f:for>
+                                </span>
+                            </div>
+                        </f:if>
+                        <f:if condition="{item.startSemesters}">
+                            <div class="list-group-item d-flex justify-content-between align-items-start gap-3">
+                                <span class="text-muted">
+                                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.start" />
+                                </span>
+                                <span class="fw-bold text-end">{item.startSemesters}</span>
+                            </div>
+                        </f:if>
+                        <f:if condition="{item.admissionCategory}">
+                            <div class="list-group-item d-flex justify-content-between align-items-start gap-3">
+                                <span class="text-muted">
+                                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.admission_category" />
+                                </span>
+                                <span class="fw-bold text-end">{item.admissionCategory}</span>
+                            </div>
+                        </f:if>
+                        <f:if condition="{item.applicationPeriods}">
+                            <div class="list-group-item">
+                                <div class="text-muted mb-1">
+                                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.application_period" />
+                                </div>
+                                <f:format.html>{item.applicationPeriods}</f:format.html>
+                            </div>
+                        </f:if>
+                        <f:if condition="{item.feesText}">
+                            <div class="list-group-item">
+                                <div class="text-muted mb-1">
+                                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.costs" />
+                                </div>
+                                <f:format.html>{item.feesText}</f:format.html>
+                            </div>
+                        </f:if>
+                        <f:if condition="{item.accreditations}">
+                            <div class="list-group-item">
+                                <div class="text-muted mb-1">
+                                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.accreditation" />
+                                </div>
+                                <f:format.html>{item.accreditations}</f:format.html>
+                            </div>
+                        </f:if>
                     </div>
                 </div>
-            </f:if>
+
+                <f:if condition="{item.programCoordinator} || {item.organizations}">
+                    <div class="card mb-4">
+                        <div class="card-header d-flex align-items-center">
+                            <i class="bi bi-chat-dots me-2" aria-hidden="true"></i>
+                            <h2 class="h6 card-title mb-0 fw-bold">
+                                <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.contacts" />
+                            </h2>
+                        </div>
+                        <div class="card-body">
+                            <f:if condition="{item.programCoordinator}">
+                                <div class="mb-3">
+                                    <div class="small text-muted mb-1">
+                                        <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.coordinator" />
+                                    </div>
+                                    <div class="fw-bold">{item.programCoordinator.fullName}</div>
+                                    <f:if condition="{item.programCoordinator.contactEmail}">
+                                        <div class="small">
+                                            <i class="bi bi-envelope me-1"></i>
+                                            <a href="mailto:{item.programCoordinator.contactEmail}">{item.programCoordinator.contactEmail}</a>
+                                        </div>
+                                    </f:if>
+                                    <f:if condition="{item.programCoordinator.phoneOffice}">
+                                        <div class="small">
+                                            <i class="bi bi-telephone me-1"></i>{item.programCoordinator.phoneOffice}
+                                        </div>
+                                    </f:if>
+                                </div>
+                            </f:if>
+                            <f:for each="{item.organizations}" as="organization">
+                                <f:if condition="{organization.email} || {organization.phone} || {organization.website} || {organization.address}">
+                                    <div class="mb-2">
+                                        <div class="fw-bold">{organization.title}</div>
+                                        <f:if condition="{organization.email}">
+                                            <div class="small">
+                                                <i class="bi bi-envelope me-1"></i>
+                                                <a href="mailto:{organization.email}">{organization.email}</a>
+                                            </div>
+                                        </f:if>
+                                        <f:if condition="{organization.phone}">
+                                            <div class="small">
+                                                <i class="bi bi-telephone me-1"></i>{organization.phone}
+                                            </div>
+                                        </f:if>
+                                        <f:if condition="{organization.website}">
+                                            <div class="small">
+                                                <i class="bi bi-globe me-1"></i>
+                                                <a href="{organization.website}" target="_blank" rel="noopener">{organization.website}</a>
+                                            </div>
+                                        </f:if>
+                                        <f:if condition="{organization.address}">
+                                            <div class="small">
+                                                <i class="bi bi-geo-alt me-1"></i>{organization.address}
+                                            </div>
+                                        </f:if>
+                                    </div>
+                                </f:if>
+                            </f:for>
+                        </div>
+                    </div>
+                </f:if>
+            </div>
         </div>
     </div>
 </div>

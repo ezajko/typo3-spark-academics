@@ -672,6 +672,182 @@
 				<source>Programme details</source>
 				<target>Detalji programa</target>
 			</trans-unit>
+			<trans-unit id="studyprogram.key_data">
+				<source>Key Data</source>
+				<target>Ključni podaci</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.type_of_study">
+				<source>Type of Study</source>
+				<target>Tip studija</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.standard_duration">
+				<source>Standard Duration of Studies</source>
+				<target>Standardno trajanje studija</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.credits">
+				<source>Credits</source>
+				<target>ECTS bodovi</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.departments">
+				<source>Departments</source>
+				<target>Odsjeci</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.mode_of_study">
+				<source>Mode of Study</source>
+				<target>Način studiranja</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.application_period">
+				<source>Application Period</source>
+				<target>Period prijave</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.admission_category">
+				<source>Admission Category</source>
+				<target>Kategorija upisa</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.start">
+				<source>Start of Degree Program</source>
+				<target>Početak studija</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.costs">
+				<source>Costs</source>
+				<target>Troškovi</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.language_of_instruction">
+				<source>Language of Study</source>
+				<target>Jezik izvođenja</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.qualification">
+				<source>Qualification</source>
+				<target>Zvanje</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.accreditation">
+				<source>Accreditation</source>
+				<target>Akreditacija</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.program_profile">
+				<source>Program Profile</source>
+				<target>Pregled programa</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.program_structure">
+				<source>Program Structure</source>
+				<target>Struktura studija</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.learning_outcomes">
+				<source>Learning Outcomes</source>
+				<target>Ishodi učenja</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.admission">
+				<source>Application and Admission</source>
+				<target>Upis i prijem</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.admission_requirements">
+				<source>Admission Requirements</source>
+				<target>Uslovi za upis</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.selection_procedure">
+				<source>Selection Procedure</source>
+				<target>Postupak selekcije</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.study_organization">
+				<source>Study Organization</source>
+				<target>Organizacija studija</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.next_semester">
+				<source>Enrollment in Next Semester</source>
+				<target>Upis u naredni semestar</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.elective_rules">
+				<source>Elective Rules</source>
+				<target>Izborni predmeti</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.mobility">
+				<source>Mobility</source>
+				<target>Mobilnost</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.practical_structure">
+				<source>Practical Teaching</source>
+				<target>Praktična nastava</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.completion">
+				<source>Study Completion</source>
+				<target>Završetak studija</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.grading_scale">
+				<source>Grading Scale</source>
+				<target>Skala ocjenjivanja</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.quality_assurance">
+				<source>Quality Assurance</source>
+				<target>Osiguranje kvaliteta</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.professional_status">
+				<source>Career Opportunities</source>
+				<target>Karijerne mogućnosti</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.regulations">
+				<source>Academic Regulations and Documents</source>
+				<target>Propisi i dokumenti</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.versions">
+				<source>Versions</source>
+				<target>Verzije</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.curricula">
+				<source>Curricula</source>
+				<target>Nastavni planovi i programi</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.contacts">
+				<source>Contact</source>
+				<target>Kontakt</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.program_website">
+				<source>Program Website</source>
+				<target>Web stranica programa</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.years">
+				<source>years</source>
+				<target>godina</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.semesters">
+				<source>semesters</source>
+				<target>semestara</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.download_pdf">
+				<source>Download PDF</source>
+				<target>Preuzmi PDF</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.version_status">
+				<source>Status</source>
+				<target>Status</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.valid_from">
+				<source>Valid from</source>
+				<target>Važi od</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.decision">
+				<source>Decision</source>
+				<target>Odluka</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.change_summary">
+				<source>Change Summary</source>
+				<target>Sažetak promjena</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.coordinator">
+				<source>Program Coordinator</source>
+				<target>Koordinator programa</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.qualification_framework">
+				<source>Qualification Framework</source>
+				<target>Kvalifikacijski okvir</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.framework_note">
+				<source>Qualification Framework Note</source>
+				<target>Napomena o kvalifikacijskom okviru</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.no_versions">
+				<source>No versions recorded.</source>
+				<target>Nema evidentiranih verzija.</target>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

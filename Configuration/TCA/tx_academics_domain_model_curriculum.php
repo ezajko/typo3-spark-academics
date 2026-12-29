@@ -37,7 +37,7 @@ return [
             'showitem' => '
                 --div--;General,
                     sys_language_uid, l10n_parent, l10n_diffsource, hidden, is_active,
-                    title, year, uuid, note,
+                    title, year, uuid, note, document,
                 --div--;Semesters,
                     semesters
             ',
@@ -127,6 +127,15 @@ return [
                 'cols' => 40,
                 'rows' => 5,
                 'eval' => 'trim',
+            ],
+        ],
+        'document' => [
+            'exclude' => true,
+            'label' => 'Curriculum Document (PDF)',
+            'config' => [
+                'type' => 'file',
+                'maxitems' => 1,
+                'allowed' => 'pdf',
             ],
         ],
         'semesters' => [

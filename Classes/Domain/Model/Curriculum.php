@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace RootBa\Academics\Domain\Model;
 
+use TYPO3\CMS\Extbase\Domain\Model\FileReference;
 use TYPO3\CMS\Extbase\DomainObject\AbstractEntity;
 use TYPO3\CMS\Extbase\Persistence\ObjectStorage;
 
@@ -23,6 +24,7 @@ class Curriculum extends AbstractEntity
     protected string $uuid = '';
     protected string $note = '';
     protected bool $isActive = false;
+    protected ?FileReference $document = null;
 
     /**
      * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\RootBa\Academics\Domain\Model\CurriculumSemester>
@@ -82,6 +84,16 @@ class Curriculum extends AbstractEntity
     public function setIsActive(bool $isActive): void
     {
         $this->isActive = $isActive;
+    }
+
+    public function getDocument(): ?FileReference
+    {
+        return $this->document;
+    }
+
+    public function setDocument(?FileReference $document): void
+    {
+        $this->document = $document;
     }
 
     /**

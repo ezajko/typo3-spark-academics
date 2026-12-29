@@ -29,7 +29,31 @@ class StudyProgram extends AbstractEntity
     protected string $acronym = '';
     protected string $uuid = '';
     protected string $description = '';
+    protected string $summary = '';
     protected int $landingPage = 0;
+    protected bool $isActive = false;
+    protected string $programWebsite = '';
+    protected string $startSemesters = '';
+    protected string $admissionCategory = '';
+    protected string $qualificationFrameworkLevel = '';
+    protected string $programObjectives = '';
+    protected string $learningOutcomes = '';
+    protected string $admissionRequirements = '';
+    protected string $selectionProcedure = '';
+    protected string $qualificationFrameworkNote = '';
+    protected string $professionalStatus = '';
+    protected string $gradingScale = '';
+    protected string $qualityAssurance = '';
+    protected string $studyCompletionRules = '';
+    protected string $nextSemesterRequirements = '';
+    protected string $electiveRules = '';
+    protected string $mobilityRules = '';
+    protected string $practicalTeachingNote = '';
+    protected string $applicationPeriods = '';
+    protected string $feesText = '';
+    protected string $accreditations = '';
+    protected string $regulationLinks = '';
+    protected ?Person $programCoordinator = null;
 
     /**
      * Organizations (unified, replaces deprecated departments/chairs)
@@ -74,6 +98,11 @@ class StudyProgram extends AbstractEntity
      */
     protected ?ObjectStorage $curricula = null;
 
+    /**
+     * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\RootBa\Academics\Domain\Model\StudyProgramVersion>
+     */
+    protected ?ObjectStorage $versions = null;
+
     public function __construct()
     {
         $this->beUsers = new ObjectStorage();
@@ -83,6 +112,7 @@ class StudyProgram extends AbstractEntity
         $this->modesOfStudy = new ObjectStorage();
         $this->languages = new ObjectStorage();
         $this->curricula = new ObjectStorage();
+        $this->versions = new ObjectStorage();
     }
 
     public function getTitle(): string
@@ -123,6 +153,246 @@ class StudyProgram extends AbstractEntity
     public function setDescription(string $description): void
     {
         $this->description = $description;
+    }
+
+    public function getSummary(): string
+    {
+        return $this->summary;
+    }
+
+    public function setSummary(string $summary): void
+    {
+        $this->summary = $summary;
+    }
+
+    public function isActive(): bool
+    {
+        return $this->isActive;
+    }
+
+    public function setIsActive(bool $isActive): void
+    {
+        $this->isActive = $isActive;
+    }
+
+    public function getProgramWebsite(): string
+    {
+        return $this->programWebsite;
+    }
+
+    public function setProgramWebsite(string $programWebsite): void
+    {
+        $this->programWebsite = $programWebsite;
+    }
+
+    public function getStartSemesters(): string
+    {
+        return $this->startSemesters;
+    }
+
+    public function setStartSemesters(string $startSemesters): void
+    {
+        $this->startSemesters = $startSemesters;
+    }
+
+    public function getAdmissionCategory(): string
+    {
+        return $this->admissionCategory;
+    }
+
+    public function setAdmissionCategory(string $admissionCategory): void
+    {
+        $this->admissionCategory = $admissionCategory;
+    }
+
+    public function getQualificationFrameworkLevel(): string
+    {
+        return $this->qualificationFrameworkLevel;
+    }
+
+    public function setQualificationFrameworkLevel(string $qualificationFrameworkLevel): void
+    {
+        $this->qualificationFrameworkLevel = $qualificationFrameworkLevel;
+    }
+
+    public function getProgramObjectives(): string
+    {
+        return $this->programObjectives;
+    }
+
+    public function setProgramObjectives(string $programObjectives): void
+    {
+        $this->programObjectives = $programObjectives;
+    }
+
+    public function getLearningOutcomes(): string
+    {
+        return $this->learningOutcomes;
+    }
+
+    public function setLearningOutcomes(string $learningOutcomes): void
+    {
+        $this->learningOutcomes = $learningOutcomes;
+    }
+
+    public function getAdmissionRequirements(): string
+    {
+        return $this->admissionRequirements;
+    }
+
+    public function setAdmissionRequirements(string $admissionRequirements): void
+    {
+        $this->admissionRequirements = $admissionRequirements;
+    }
+
+    public function getSelectionProcedure(): string
+    {
+        return $this->selectionProcedure;
+    }
+
+    public function setSelectionProcedure(string $selectionProcedure): void
+    {
+        $this->selectionProcedure = $selectionProcedure;
+    }
+
+    public function getQualificationFrameworkNote(): string
+    {
+        return $this->qualificationFrameworkNote;
+    }
+
+    public function setQualificationFrameworkNote(string $qualificationFrameworkNote): void
+    {
+        $this->qualificationFrameworkNote = $qualificationFrameworkNote;
+    }
+
+    public function getProfessionalStatus(): string
+    {
+        return $this->professionalStatus;
+    }
+
+    public function setProfessionalStatus(string $professionalStatus): void
+    {
+        $this->professionalStatus = $professionalStatus;
+    }
+
+    public function getGradingScale(): string
+    {
+        return $this->gradingScale;
+    }
+
+    public function setGradingScale(string $gradingScale): void
+    {
+        $this->gradingScale = $gradingScale;
+    }
+
+    public function getQualityAssurance(): string
+    {
+        return $this->qualityAssurance;
+    }
+
+    public function setQualityAssurance(string $qualityAssurance): void
+    {
+        $this->qualityAssurance = $qualityAssurance;
+    }
+
+    public function getStudyCompletionRules(): string
+    {
+        return $this->studyCompletionRules;
+    }
+
+    public function setStudyCompletionRules(string $studyCompletionRules): void
+    {
+        $this->studyCompletionRules = $studyCompletionRules;
+    }
+
+    public function getNextSemesterRequirements(): string
+    {
+        return $this->nextSemesterRequirements;
+    }
+
+    public function setNextSemesterRequirements(string $nextSemesterRequirements): void
+    {
+        $this->nextSemesterRequirements = $nextSemesterRequirements;
+    }
+
+    public function getElectiveRules(): string
+    {
+        return $this->electiveRules;
+    }
+
+    public function setElectiveRules(string $electiveRules): void
+    {
+        $this->electiveRules = $electiveRules;
+    }
+
+    public function getMobilityRules(): string
+    {
+        return $this->mobilityRules;
+    }
+
+    public function setMobilityRules(string $mobilityRules): void
+    {
+        $this->mobilityRules = $mobilityRules;
+    }
+
+    public function getPracticalTeachingNote(): string
+    {
+        return $this->practicalTeachingNote;
+    }
+
+    public function setPracticalTeachingNote(string $practicalTeachingNote): void
+    {
+        $this->practicalTeachingNote = $practicalTeachingNote;
+    }
+
+    public function getApplicationPeriods(): string
+    {
+        return $this->applicationPeriods;
+    }
+
+    public function setApplicationPeriods(string $applicationPeriods): void
+    {
+        $this->applicationPeriods = $applicationPeriods;
+    }
+
+    public function getFeesText(): string
+    {
+        return $this->feesText;
+    }
+
+    public function setFeesText(string $feesText): void
+    {
+        $this->feesText = $feesText;
+    }
+
+    public function getAccreditations(): string
+    {
+        return $this->accreditations;
+    }
+
+    public function setAccreditations(string $accreditations): void
+    {
+        $this->accreditations = $accreditations;
+    }
+
+    public function getRegulationLinks(): string
+    {
+        return $this->regulationLinks;
+    }
+
+    public function setRegulationLinks(string $regulationLinks): void
+    {
+        $this->regulationLinks = $regulationLinks;
+    }
+
+    public function getProgramCoordinator(): ?Person
+    {
+        return $this->programCoordinator;
+    }
+
+    public function setProgramCoordinator(?Person $programCoordinator): void
+    {
+        $this->programCoordinator = $programCoordinator;
     }
 
     /**
@@ -316,5 +586,50 @@ class StudyProgram extends AbstractEntity
     public function setCurricula(ObjectStorage $curricula): void
     {
         $this->curricula = $curricula;
+    }
+
+    /**
+     * @return \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\RootBa\Academics\Domain\Model\StudyProgramVersion>
+     */
+    public function getVersions(): ?ObjectStorage
+    {
+        return $this->versions;
+    }
+
+    /**
+     * @param \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\RootBa\Academics\Domain\Model\StudyProgramVersion> $versions
+     */
+    public function setVersions(ObjectStorage $versions): void
+    {
+        $this->versions = $versions;
+    }
+
+    public function addVersion(StudyProgramVersion $version): void
+    {
+        $this->versions->attach($version);
+    }
+
+    public function removeVersion(StudyProgramVersion $version): void
+    {
+        $this->versions->detach($version);
+    }
+
+    /**
+     * Returns the currently active version, if any.
+     */
+    public function getActiveVersion(): ?StudyProgramVersion
+    {
+        if (!$this->versions) {
+            return null;
+        }
+        $active = null;
+        foreach ($this->versions as $version) {
+            if ($version->isActive()) {
+                if ($active === null || $version->getAcademicYear() > $active->getAcademicYear()) {
+                    $active = $version;
+                }
+            }
+        }
+        return $active;
     }
 }

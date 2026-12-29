@@ -31,6 +31,7 @@ class StudyProgramRepository extends AbstractRepository
     protected array $searchFields = [
         'title',
         'acronym',
+        'summary',
         'description',
     ];
 

@@ -848,6 +848,10 @@
 				<source>No versions recorded.</source>
 				<target>Nema evidentiranih verzija.</target>
 			</trans-unit>
+			<trans-unit id="studyprogram.duration_format">
+				<source>%1$s years (%2$s semesters) · %3$s ECTS</source>
+				<target>%1$s godine (%2$s semestara) · %3$s ECTS</target>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

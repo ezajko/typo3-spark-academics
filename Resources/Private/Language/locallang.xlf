@@ -645,6 +645,9 @@
 			<trans-unit id="studyprogram.no_versions">
 				<source>No versions recorded.</source>
 			</trans-unit>
+			<trans-unit id="studyprogram.duration_format">
+				<source>%1$s years (%2$s semesters) · %3$s ECTS</source>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

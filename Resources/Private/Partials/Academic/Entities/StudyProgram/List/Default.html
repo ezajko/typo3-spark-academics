@@ -17,7 +17,7 @@
                     <h5 class="card-title">
                         <f:link.action action="show" arguments="{studyProgram: item}" pageUid="{detailPid}"
                             pluginName="Show" extensionName="Academics"
-                            class="text-decoration-none text-dark stretched-link">
+                            class="text-decoration-none text-body stretched-link">
                             {item.title}
                         </f:link.action>
                     </h5>
@@ -36,12 +36,12 @@
                     <div class="mt-3">
                         <f:if condition="{item.studyTypes}">
                             <f:for each="{item.studyTypes}" as="type">
-                                <span class="badge bg-light text-dark border me-1">{type.title}</span>
+                                <span class="badge bg-body-tertiary text-body border me-1">{type.title}</span>
                             </f:for>
                         </f:if>
                         <f:if condition="{item.modesOfStudy}">
                             <f:for each="{item.modesOfStudy}" as="mode">
-                                <span class="badge bg-light text-dark border me-1">{mode.title}</span>
+                                <span class="badge bg-body-tertiary text-body border me-1">{mode.title}</span>
                             </f:for>
                         </f:if>
                     </div>

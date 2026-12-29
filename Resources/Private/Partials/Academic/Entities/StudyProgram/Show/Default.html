@@ -2,7 +2,7 @@
 
 <div class="study-program-detail">
     <!-- Header -->
-    <div class="bg-light p-5 rounded-3 mb-5 border">
+    <div class="bg-body-tertiary p-5 rounded-3 mb-5 border">
         <span class="badge bg-primary mb-2">{item.studyCycle.title}</span>
         <h1 class="display-5 fw-bold text-gradient">{item.title}</h1>
         <p class="lead">{item.qualificationTitle}</p>
@@ -299,7 +299,7 @@
         <!-- Sidebar -->
         <div class="col-lg-4">
             <div class="card shadow-sm border-0 mb-4">
-                <div class="card-header bg-white fw-bold">Organizations</div>
+                <div class="card-header bg-body fw-bold">Organizations</div>
                 <div class="list-group list-group-flush">
                     <f:if condition="{item.organizations}">
                         <f:for each="{item.organizations}" as="org">
@@ -312,18 +312,18 @@
             </div>
 
             <div class="card shadow-sm border-0 mb-4">
-                <div class="card-header bg-white fw-bold">Details</div>
+                <div class="card-header bg-body fw-bold">Details</div>
                 <div class="card-body">
                     <div class="mb-3">
                         <label class="small text-muted d-block">Study Types</label>
                         <f:for each="{item.studyTypes}" as="type">
-                            <span class="badge bg-light text-dark border me-1">{type.title}</span>
+                            <span class="badge bg-body-tertiary text-body border me-1">{type.title}</span>
                         </f:for>
                     </div>
                     <div class="mb-3">
                         <label class="small text-muted d-block">Modes of Study</label>
                         <f:for each="{item.modesOfStudy}" as="mode">
-                            <span class="badge bg-light text-dark border me-1">{mode.title}</span>
+                            <span class="badge bg-body-tertiary text-body border me-1">{mode.title}</span>
                         </f:for>
                     </div>
                     <div>
@@ -335,7 +335,7 @@
 
             <f:if condition="{item.persons}">
                 <div class="card shadow-sm border-0">
-                    <div class="card-header bg-white fw-bold">Program Staff</div>
+                    <div class="card-header bg-body fw-bold">Program Staff</div>
                     <div class="list-group list-group-flush">
                         <f:for each="{item.persons}" as="person">
                             <div class="list-group-item d-flex align-items-center">

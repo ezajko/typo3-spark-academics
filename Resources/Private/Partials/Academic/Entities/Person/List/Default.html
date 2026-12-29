@@ -19,7 +19,7 @@
                                 </f:then>
                                 <f:else>
                                     <div
-                                        class="rounded-circle w-100 h-100 bg-light d-flex align-items-center justify-content-center shadow-sm">
+                                        class="rounded-circle w-100 h-100 bg-body-tertiary d-flex align-items-center justify-content-center shadow-sm">
                                         <i class="bi bi-person fs-1 text-muted"></i>
                                     </div>
                                 </f:else>
@@ -31,7 +31,7 @@
                             <h5 class="card-title mb-1">
                                 <f:link.action action="show" arguments="{person: item}" pageUid="{detailPid}"
                                     pluginName="Show" extensionName="Academics"
-                                    class="text-decoration-none text-dark stretched-link">
+                                    class="text-decoration-none text-body stretched-link">
                                     <f:if condition="{item.academicTitle.abbreviation}">{item.academicTitle.abbreviation} </f:if>{item.firstName} {item.lastName}
                                 </f:link.action>
                             </h5>
@@ -53,7 +53,7 @@
 
                         <!-- Card Footer (Email) -->
                         <f:if condition="{item.contactEmail}">
-                            <div class="card-footer bg-white border-0 p-0 mt-3 pt-3 border-top">
+                            <div class="card-footer bg-body border-0 p-0 mt-3 pt-3 border-top">
                                 <a href="mailto:{item.contactEmail}"
                                     class="text-muted text-decoration-none small position-relative" style="z-index: 2;">
                                     <i class="bi bi-envelope me-1"></i>{item.contactEmail}

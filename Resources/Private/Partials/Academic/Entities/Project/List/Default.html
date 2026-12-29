@@ -15,14 +15,14 @@
                                 <span class="badge bg-secondary rounded-pill">{item.status.title}</span>
                             </f:if>
                             <f:if condition="{item.acronym}">
-                                <span class="badge bg-light text-dark border">{item.acronym}</span>
+                                <span class="badge bg-body-tertiary text-body border">{item.acronym}</span>
                             </f:if>
                         </div>
 
                         <h5 class="card-title mb-2">
                             <f:link.action action="show" arguments="{project: item}" pageUid="{detailPid}"
                                 pluginName="Show" extensionName="Academics"
-                                class="text-decoration-none text-dark stretched-link">
+                                class="text-decoration-none text-body stretched-link">
                                 {item.title}
                             </f:link.action>
                         </h5>

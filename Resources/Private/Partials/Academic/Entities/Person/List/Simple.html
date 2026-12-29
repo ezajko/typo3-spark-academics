@@ -19,7 +19,7 @@
                                     alt="{item.firstName} {item.lastName}" />
                             </f:then>
                             <f:else>
-                                <div class="rounded-circle bg-light d-flex align-items-center justify-content-center"
+                                <div class="rounded-circle bg-body-tertiary d-flex align-items-center justify-content-center"
                                     style="width: 48px; height: 48px;">
                                     <i class="bi bi-person text-muted"></i>
                                 </div>
@@ -41,7 +41,7 @@
                     <!-- Email (optional) -->
                     <f:if condition="{item.contactEmail}">
                         <div class="flex-shrink-0">
-                            <span class="badge bg-light text-muted">{item.contactEmail}</span>
+                            <span class="badge bg-body-tertiary text-muted">{item.contactEmail}</span>
                         </div>
                     </f:if>
                 </f:link.action>

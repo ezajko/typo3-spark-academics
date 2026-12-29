@@ -16,7 +16,7 @@
                         alt="{item.firstName} {item.lastName}" />
                 </f:then>
                 <f:else>
-                    <div class="rounded-circle bg-light d-flex align-items-center justify-content-center shadow-sm"
+                    <div class="rounded-circle bg-body-tertiary d-flex align-items-center justify-content-center shadow-sm"
                         style="width: 120px; height: 120px;">
                         <i class="bi bi-person fs-1 text-muted"></i>
                     </div>
@@ -253,7 +253,7 @@
                             <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:person.keywords" />
                         </h6>
                         <f:for each="{item.keywordsArray}" as="keyword">
-                            <span class="badge bg-light text-dark border me-1">{keyword}</span>
+                            <span class="badge bg-body-tertiary text-body border me-1">{keyword}</span>
                         </f:for>
                     </div>
                 </f:if>
@@ -280,7 +280,7 @@
                                 <f:if condition="{pub.accessUrl}">
                                     <f:then>
                                         <a href="{pub.accessUrl}" target="_blank"
-                                            class="text-decoration-none text-dark">
+                                            class="text-decoration-none text-body">
                                             {pub.title}
                                             <i class="bi bi-box-arrow-up-right small ms-1 text-primary"></i>
                                         </a>
@@ -314,7 +314,7 @@
 
                             <!-- Identifiers & Type -->
                             <div class="d-flex gap-2 align-items-center mt-2 small">
-                                <span class="badge bg-light text-dark border text-uppercase"
+                                <span class="badge bg-body-tertiary text-body border text-uppercase"
                                     style="font-size: 0.7rem;">{pub.publicationType}</span>
                                 <f:if condition="{pub.doi}">
                                     <a href="https://doi.org/{pub.doi}" target="_blank"
@@ -368,8 +368,8 @@
                             </div>
                             <p class="mb-1">{mentored.thesisTitle}</p>
                             <div class="d-flex gap-2">
-                                <span class="badge bg-light text-dark">{mentored.thesisType}</span>
-                                <span class="badge bg-light text-dark">{mentored.role}</span>
+                                <span class="badge bg-body-tertiary text-body">{mentored.thesisType}</span>
+                                <span class="badge bg-body-tertiary text-body">{mentored.role}</span>
                             </div>
                         </div>
                     </f:for>

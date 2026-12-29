@@ -10,7 +10,14 @@
 <f:variable name="searchPlaceholderLabel"><f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:fe.search_placeholder" /></f:variable>
 <f:variable name="filterLabel"><f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:fe.filter" /></f:variable>
 
-<div class="spark-academics-filter mb-4 p-4 bg-light rounded">
+<div class="spark-academics-filter mb-4 p-4 bg-body-tertiary rounded">
+    <button class="btn btn-outline-secondary w-100 d-md-none mb-3" type="button" data-bs-toggle="collapse"
+        data-bs-target="#academicsFilterCollapse" aria-expanded="false" aria-controls="academicsFilterCollapse">
+        <i class="bi bi-funnel me-2" aria-hidden="true"></i>
+        <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:fe.filter" />
+    </button>
+
+    <div class="collapse d-md-block" id="academicsFilterCollapse">
     <f:form action="list" method="post" class="row g-3">
 
         <!-- Search Field (conditional) -->
@@ -68,6 +75,7 @@
             </div>
         </f:if>
     </f:form>
+    </div>
 </div>
 
 </html>

@@ -40,7 +40,7 @@
             <!-- Child Organizations -->
             <f:if condition="{childrenCount} > 0">
                 <div class="card mb-4 shadow-sm">
-                    <div class="card-header bg-light">
+                    <div class="card-header bg-body-tertiary">
                         <h5 class="mb-0">
                             <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:organization.sub_organizations" />
                         </h5>
@@ -62,7 +62,7 @@
             <!-- Members -->
             <f:if condition="{membersCount} > 0">
                 <div class="card mb-4 shadow-sm">
-                    <div class="card-header bg-light">
+                    <div class="card-header bg-body-tertiary">
                         <h5 class="mb-0">
                             <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:organization.members" />
                         </h5>
@@ -86,7 +86,7 @@
             <!-- Quick Info -->
             <f:if condition="{item.headPerson} || {item.parent} || {childrenCount}">
                 <div class="card mb-4 shadow-sm">
-                    <div class="card-header bg-light">
+                    <div class="card-header bg-body-tertiary">
                         <h5 class="card-title mb-0 h6">
                             <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:organization.information" />
                         </h5>
@@ -125,7 +125,7 @@
             <!-- Contact -->
             <f:if condition="{item.email} || {item.phone} || {item.website} || {item.address} || {item.room} || {item.landingPage}">
                 <div class="card mb-4 shadow-sm">
-                    <div class="card-header bg-light">
+                    <div class="card-header bg-body-tertiary">
                         <h5 class="card-title mb-0 h6">
                             <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:organization.contact" />
                         </h5>

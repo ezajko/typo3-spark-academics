@@ -28,7 +28,7 @@
                 <span class="badge bg-info text-dark me-2"><i class="bi bi-bank me-1"></i>{item.fundingProgram.title}</span>
             </f:if>
             <f:if condition="{item.grantAgreementNumber}">
-                <span class="badge bg-light text-dark border"><i class="bi bi-file-earmark-text me-1"></i>
+                <span class="badge bg-body-tertiary text-body border"><i class="bi bi-file-earmark-text me-1"></i>
                     <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:project.grant_agreement" />:
                     {item.grantAgreementNumber}</span>
             </f:if>
@@ -83,7 +83,7 @@
                     </h4>
                     <div>
                         <f:for each="{item.scientificFields}" as="field">
-                            <span class="badge bg-light text-dark border me-1 mb-1">{field.code} - {field.title}</span>
+                            <span class="badge bg-body-tertiary text-body border me-1 mb-1">{field.code} - {field.title}</span>
                         </f:for>
                     </div>
                 </section>
@@ -100,7 +100,7 @@
         </div>
 
         <div class="col-lg-4">
-            <div class="card bg-light border-0">
+            <div class="card bg-body-tertiary border-0">
                 <div class="card-body">
                     <h5 class="card-title mb-3">
                         <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:project.key_facts" />
@@ -174,7 +174,7 @@
             <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
                 <f:for each="{item.persons}" as="person">
                     <div class="col">
-                        <div class="card h-100 border-0 bg-light">
+                        <div class="card h-100 border-0 bg-body-tertiary">
                             <div class="card-body py-2">
                                 <i class="bi bi-person me-1"></i>{person.firstName} {person.lastName}
                             </div>
@@ -193,7 +193,7 @@
             <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
                 <f:for each="{item.partners}" as="partner">
                     <div class="col">
-                        <div class="card h-100 border-0 bg-light">
+                        <div class="card h-100 border-0 bg-body-tertiary">
                             <div class="card-body py-2">
                                 <i class="bi bi-building me-1"></i>{partner.title}
                             </div>

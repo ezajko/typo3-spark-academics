@@ -83,7 +83,7 @@
         <f:if condition="{item.latestSyllabus}">
             <f:alias map="{syllabus: item.latestSyllabus}">
                 <div class="card mb-4 shadow-sm">
-                    <div class="card-header bg-light">
+                    <div class="card-header bg-body-tertiary">
                         <h5 class="card-title mb-0 h6">Course Facts</h5>
                     </div>
                     <ul class="list-group list-group-flush">
@@ -120,7 +120,7 @@
 
                 <!-- Workload -->
                 <div class="card mb-4 shadow-sm">
-                    <div class="card-header bg-light">
+                    <div class="card-header bg-body-tertiary">
                         <h5 class="card-title mb-0 h6">Workload (Hours)</h5>
                     </div>
                     <ul class="list-group list-group-flush">
@@ -150,9 +150,9 @@
                         </f:if>
                         <li class="list-group-item d-flex justify-content-between align-items-center">
                             <span>Self Study</span>
-                            <span class="badge bg-light text-dark border rounded-pill">{syllabus.hoursSelfStudy}</span>
+                            <span class="badge bg-body-tertiary text-body border rounded-pill">{syllabus.hoursSelfStudy}</span>
                         </li>
-                        <li class="list-group-item d-flex justify-content-between align-items-center bg-light fw-bold">
+                        <li class="list-group-item d-flex justify-content-between align-items-center bg-body-tertiary fw-bold">
                             <span>Total</span>
                             <span>{syllabus.hoursTotal}h</span>
                         </li>
@@ -163,7 +163,7 @@
 
         <!-- Organization -->
         <div class="card mb-4 shadow-sm">
-            <div class="card-header bg-light">
+            <div class="card-header bg-body-tertiary">
                 <h5 class="card-title mb-0 h6">Organization</h5>
             </div>
             <div class="card-body">

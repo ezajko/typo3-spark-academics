@@ -31,10 +31,10 @@
 </f:if>
 
 <f:render partial="Academic/Entities/{entity}/List/{viewType}"
-    arguments="{items: items, settings: settings, detailPid: detailPid}" optional="true">
+    arguments="{_all}" optional="true">
     <!-- Fallback if specific view type doesn't exist -->
     <f:render partial="Academic/Entities/{entity}/List/List"
-        arguments="{items: items, settings: settings, detailPid: detailPid}" optional="true">
+        arguments="{_all}" optional="true">
         <div class="alert alert-warning">
             Template partial "Partials/Academic/Entities/{entity}/List/{viewType}.html" (or fallback List/List.html) not
             found.

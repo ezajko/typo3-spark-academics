@@ -60,11 +60,12 @@
                                 <p class="card-text text-muted smaller mb-0">
                                     <f:if condition="{item.primaryOrganization.landingPage}">
                                         <f:then>
-                                            <f:link.typolink parameter="{item.primaryOrganization.landingPage}"
-                                                class="text-muted text-decoration-none position-relative"
-                                                style="z-index: 2;">
-                                                {item.primaryOrganization.title}
-                                            </f:link.typolink>
+                                            <span class="position-relative" style="z-index: 2;">
+                                                <f:link.typolink parameter="{item.primaryOrganization.landingPage}"
+                                                    class="text-muted text-decoration-none">
+                                                    {item.primaryOrganization.title}
+                                                </f:link.typolink>
+                                            </span>
                                         </f:then>
                                         <f:else>{item.primaryOrganization.title}</f:else>
                                     </f:if>

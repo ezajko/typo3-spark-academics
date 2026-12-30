@@ -30,6 +30,7 @@ use RootBa\Academics\Domain\Repository\OrganizationRepository;
 use RootBa\Academics\Domain\Repository\OrganizationTypeRepository;
 use RootBa\Academics\Domain\Repository\PersonRepository;
 use RootBa\Academics\Domain\Repository\ProjectRepository;
+use RootBa\Academics\Domain\Repository\ProjectPersonRepository;
 use RootBa\Academics\Domain\Repository\ProjectStatusRepository;
 use RootBa\Academics\Domain\Repository\ProjectTypeRepository;
 use RootBa\Academics\Domain\Repository\ScientificFieldRepository;
@@ -43,6 +44,7 @@ use TYPO3\CMS\Core\Pagination\SlidingWindowPagination;
 use TYPO3\CMS\Core\Site\Entity\Site;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 use TYPO3\CMS\Extbase\Pagination\QueryResultPaginator;
+use TYPO3\CMS\Extbase\Persistence\ObjectStorage;
 
 /**
  * Frontend controller for displaying academic entities
@@ -59,6 +61,7 @@ class AcademicController extends ActionController
     protected CourseRepository $courseRepository;
     protected StudyProgramRepository $studyProgramRepository;
     protected ProjectRepository $projectRepository;
+    protected ProjectPersonRepository $projectPersonRepository;
     protected PersonRepository $personRepository;
     
     // Lookup repositories for filter dropdowns
@@ -87,6 +90,7 @@ class AcademicController extends ActionController
         CourseRepository $courseRepository,
         StudyProgramRepository $studyProgramRepository,
         ProjectRepository $projectRepository,
+        ProjectPersonRepository $projectPersonRepository,
         PersonRepository $personRepository,
         OrganizationTypeRepository $organizationTypeRepository,
         ProjectStatusRepository $projectStatusRepository,
@@ -108,6 +112,7 @@ class AcademicController extends ActionController
         $this->courseRepository = $courseRepository;
         $this->studyProgramRepository = $studyProgramRepository;
         $this->projectRepository = $projectRepository;
+        $this->projectPersonRepository = $projectPersonRepository;
         $this->personRepository = $personRepository;
         $this->organizationTypeRepository = $organizationTypeRepository;
         $this->projectStatusRepository = $projectStatusRepository;
@@ -344,12 +349,33 @@ class AcademicController extends ActionController
             }
         }
 
+        if ($item instanceof Person) {
+            $this->loadProjectsForPerson($item);
+        }
+
         $this->view->assign('item', $item);
         $this->view->assign('entityType', $entityType);
         $this->view->assign('detailPid', $this->resolveDetailPid($entityType, $this->settings));
+        $this->view->assign('personDetailPid', $this->resolveDetailPid('Person'));
+        $this->view->assign('projectDetailPid', $this->resolveDetailPid('Project'));
         $this->view->assign('settings', $this->settings);
 
         return $this->htmlResponse();
+    }
+
+    protected function loadProjectsForPerson(Person $person): void
+    {
+        $projectUids = $this->projectPersonRepository->findProjectUidsByPerson((int)$person->getUid());
+        $projects = new ObjectStorage();
+
+        foreach ($projectUids as $projectUid) {
+            $project = $this->projectRepository->findByUid((int)$projectUid);
+            if ($project instanceof Project) {
+                $projects->attach($project);
+            }
+        }
+
+        $person->setProjects($projects);
     }
 
     /**

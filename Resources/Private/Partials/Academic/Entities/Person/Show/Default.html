@@ -389,18 +389,37 @@
             <div class="tab-pane fade" id="projects" role="tabpanel">
                 <div class="list-group list-group-flush">
                     <f:for each="{item.projects}" as="project">
-                        <f:link.action action="show" arguments="{project: project}" pluginName="Pi2"
-                            class="list-group-item list-group-item-action px-0">
-                            <div class="d-flex w-100 justify-content-between">
-                                <h5 class="mb-1">{project.title}</h5>
-                                <small class="text-muted">
-                                    <f:format.date format="Y">{project.startDate}</f:format.date>
-                                </small>
-                            </div>
-                            <f:if condition="{project.acronym}">
-                                <p class="mb-0 text-muted">{project.acronym}</p>
-                            </f:if>
-                        </f:link.action>
+                        <f:if condition="{project.landingPage}">
+                            <f:then>
+                                <f:link.typolink parameter="{project.landingPage}"
+                                    class="list-group-item list-group-item-action px-0">
+                                    <div class="d-flex w-100 justify-content-between">
+                                        <h5 class="mb-1">{project.title}</h5>
+                                        <small class="text-muted">
+                                            <f:format.date format="Y">{project.startDate}</f:format.date>
+                                        </small>
+                                    </div>
+                                    <f:if condition="{project.acronym}">
+                                        <p class="mb-0 text-muted">{project.acronym}</p>
+                                    </f:if>
+                                </f:link.typolink>
+                            </f:then>
+                            <f:else>
+                                <f:link.action action="show" arguments="{project: project}" pageUid="{projectDetailPid}"
+                                    pluginName="Show" extensionName="Academics"
+                                    class="list-group-item list-group-item-action px-0">
+                                    <div class="d-flex w-100 justify-content-between">
+                                        <h5 class="mb-1">{project.title}</h5>
+                                        <small class="text-muted">
+                                            <f:format.date format="Y">{project.startDate}</f:format.date>
+                                        </small>
+                                    </div>
+                                    <f:if condition="{project.acronym}">
+                                        <p class="mb-0 text-muted">{project.acronym}</p>
+                                    </f:if>
+                                </f:link.action>
+                            </f:else>
+                        </f:if>
                     </f:for>
                 </div>
             </div>

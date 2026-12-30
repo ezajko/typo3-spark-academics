@@ -188,6 +188,13 @@ class AcademicController extends ActionController
      */
     protected function dispatchListAction(array $settings, int $currentPage = 1, ?array $filter = null): ResponseInterface
     {
+        // The same page can host both the List and Show plugins (e.g. /studij/programi).
+        // Do not render the catalogue when the request is rendering a program detail.
+        $queryParams = isset($GLOBALS['TYPO3_REQUEST']) ? $GLOBALS['TYPO3_REQUEST']->getQueryParams() : [];
+        if (!empty($queryParams['tx_academics_show'])) {
+            return $this->htmlResponse('');
+        }
+
         $entityType = $settings['entityType'] ?? 'Organization';
         
         // Use filter from action argument (POST) - empty array if not provided

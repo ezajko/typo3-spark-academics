@@ -37,7 +37,15 @@
 
             <f:if condition="{item.primaryOrganization}">
                 <p class="small text-muted mb-2">
-                    <i class="bi bi-building me-1"></i>{item.primaryOrganization.title}
+                    <i class="bi bi-building me-1"></i>
+                    <f:if condition="{item.primaryOrganization.landingPage}">
+                        <f:then>
+                            <f:link.typolink parameter="{item.primaryOrganization.landingPage}">
+                                {item.primaryOrganization.title}
+                            </f:link.typolink>
+                        </f:then>
+                        <f:else>{item.primaryOrganization.title}</f:else>
+                    </f:if>
                 </p>
             </f:if>
 

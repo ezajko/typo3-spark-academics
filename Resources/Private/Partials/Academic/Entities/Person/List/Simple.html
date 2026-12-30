@@ -8,43 +8,86 @@
     <f:then>
         <div class="list-group">
             <f:for each="{items}" as="item">
-                <f:link.action action="show" arguments="{person: item}" pageUid="{detailPid}" pluginName="Show"
-                    extensionName="Academics" class="list-group-item list-group-item-action d-flex align-items-center">
-                    <!-- Avatar -->
-                    <div class="flex-shrink-0 me-3">
-                        <f:if condition="{item.mediaImage}">
-                            <f:then>
-                                <f:media file="{item.mediaImage}" class="rounded-circle"
-                                    style="width: 48px; height: 48px; object-fit: cover;"
-                                    alt="{item.firstName} {item.lastName}" />
-                            </f:then>
-                            <f:else>
-                                <div class="rounded-circle bg-body-tertiary d-flex align-items-center justify-content-center"
-                                    style="width: 48px; height: 48px;">
-                                    <i class="bi bi-person text-muted"></i>
+                <f:if condition="{item.landingPage}">
+                    <f:then>
+                        <f:link.typolink parameter="{item.landingPage}"
+                            class="list-group-item list-group-item-action d-flex align-items-center">
+                            <!-- Avatar -->
+                            <div class="flex-shrink-0 me-3">
+                                <f:if condition="{item.mediaImage}">
+                                    <f:then>
+                                        <f:media file="{item.mediaImage}" class="rounded-circle"
+                                            style="width: 48px; height: 48px; object-fit: cover;"
+                                            alt="{item.firstName} {item.lastName}" />
+                                    </f:then>
+                                    <f:else>
+                                        <div class="rounded-circle bg-body-tertiary d-flex align-items-center justify-content-center"
+                                            style="width: 48px; height: 48px;">
+                                            <i class="bi bi-person text-muted"></i>
+                                        </div>
+                                    </f:else>
+                                </f:if>
+                            </div>
+                            <!-- Content -->
+                            <div class="flex-grow-1">
+                                <h6 class="mb-0"><f:if condition="{item.academicTitle.abbreviation}">{item.academicTitle.abbreviation} </f:if>{item.firstName} {item.lastName}</h6>
+                                <small class="text-muted">
+                                    <f:if condition="{item.position}">
+                                        <f:then>{item.position}</f:then>
+                                        <f:else>
+                                            <f:if condition="{item.academicRank}">{item.academicRank.title}</f:if>
+                                        </f:else>
+                                    </f:if>
+                                </small>
+                            </div>
+                            <!-- Email (optional) -->
+                            <f:if condition="{item.contactEmail}">
+                                <div class="flex-shrink-0">
+                                    <span class="badge bg-body-tertiary text-muted">{item.contactEmail}</span>
                                 </div>
-                            </f:else>
-                        </f:if>
-                    </div>
-                    <!-- Content -->
-                    <div class="flex-grow-1">
-                        <h6 class="mb-0"><f:if condition="{item.academicTitle.abbreviation}">{item.academicTitle.abbreviation} </f:if>{item.firstName} {item.lastName}</h6>
-                        <small class="text-muted">
-                            <f:if condition="{item.position}">
-                                <f:then>{item.position}</f:then>
-                                <f:else>
-                                    <f:if condition="{item.academicRank}">{item.academicRank.title}</f:if>
-                                </f:else>
                             </f:if>
-                        </small>
-                    </div>
-                    <!-- Email (optional) -->
-                    <f:if condition="{item.contactEmail}">
-                        <div class="flex-shrink-0">
-                            <span class="badge bg-body-tertiary text-muted">{item.contactEmail}</span>
-                        </div>
-                    </f:if>
-                </f:link.action>
+                        </f:link.typolink>
+                    </f:then>
+                    <f:else>
+                        <f:link.action action="show" arguments="{person: item}" pageUid="{detailPid}" pluginName="Show"
+                            extensionName="Academics" class="list-group-item list-group-item-action d-flex align-items-center">
+                            <!-- Avatar -->
+                            <div class="flex-shrink-0 me-3">
+                                <f:if condition="{item.mediaImage}">
+                                    <f:then>
+                                        <f:media file="{item.mediaImage}" class="rounded-circle"
+                                            style="width: 48px; height: 48px; object-fit: cover;"
+                                            alt="{item.firstName} {item.lastName}" />
+                                    </f:then>
+                                    <f:else>
+                                        <div class="rounded-circle bg-body-tertiary d-flex align-items-center justify-content-center"
+                                            style="width: 48px; height: 48px;">
+                                            <i class="bi bi-person text-muted"></i>
+                                        </div>
+                                    </f:else>
+                                </f:if>
+                            </div>
+                            <!-- Content -->
+                            <div class="flex-grow-1">
+                                <h6 class="mb-0"><f:if condition="{item.academicTitle.abbreviation}">{item.academicTitle.abbreviation} </f:if>{item.firstName} {item.lastName}</h6>
+                                <small class="text-muted">
+                                    <f:if condition="{item.position}">
+                                        <f:then>{item.position}</f:then>
+                                        <f:else>
+                                            <f:if condition="{item.academicRank}">{item.academicRank.title}</f:if>
+                                        </f:else>
+                                    </f:if>
+                                </small>
+                            </div>
+                            <!-- Email (optional) -->
+                            <f:if condition="{item.contactEmail}">
+                                <div class="flex-shrink-0">
+                                    <span class="badge bg-body-tertiary text-muted">{item.contactEmail}</span>
+                                </div>
+                            </f:if>
+                        </f:link.action>
+                    </f:else>
+                </f:if>
             </f:for>
         </div>
     </f:then>

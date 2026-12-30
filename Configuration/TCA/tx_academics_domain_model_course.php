@@ -47,7 +47,7 @@ return [
         '1' => [
             'showitem' => '
                 --div--;General,
-                    hidden, code, title, acronym, uuid, description, courseware_url,
+                    hidden, code, title, acronym, uuid, description, landing_page, courseware_url,
                 --div--;Organization,
                     organization,
                 --div--;Syllabi,
@@ -165,6 +165,18 @@ return [
                 'rows' => 5,
                 'eval' => 'trim',
                 'enableRichtext' => true,
+            ],
+        ],
+        'landing_page' => [
+            'exclude' => true,
+            'label' => 'Landing Page',
+            'description' => 'Internal TYPO3 page for this record',
+            'config' => [
+                'type' => 'link',
+                'allowedTypes' => ['page'],
+                'appearance' => [
+                    'browserTitle' => 'Select Landing Page',
+                ],
             ],
         ],
         'courseware_url' => [

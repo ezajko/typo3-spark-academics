@@ -383,7 +383,14 @@
                                 </span>
                                 <span class="fw-bold text-end">
                                     <f:for each="{item.organizations}" as="organization" iteration="i">
-                                        {organization.title}{f:if(condition: i.isLast, else: ', ')}
+                                        <f:if condition="{organization.landingPage}">
+                                            <f:then>
+                                                <f:link.typolink parameter="{organization.landingPage}">
+                                                    {organization.title}
+                                                </f:link.typolink>
+                                            </f:then>
+                                            <f:else>{organization.title}</f:else>
+                                        </f:if>{f:if(condition: i.isLast, else: ', ')}
                                     </f:for>
                                 </span>
                             </div>

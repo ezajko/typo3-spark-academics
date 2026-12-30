@@ -137,15 +137,14 @@ return [
         ],
         'landing_page' => [
             'exclude' => true,
-            'l10n_mode' => 'exclude',
             'label' => 'Landing Page',
+            'description' => 'Internal TYPO3 page for this record',
             'config' => [
-                'type' => 'group',
-                'allowed' => 'pages',
-                'maxitems' => 1,
-                'minitems' => 0,
-                'size' => 1,
-                'default' => 0,
+                'type' => 'link',
+                'allowedTypes' => ['page'],
+                'appearance' => [
+                    'browserTitle' => 'Select Landing Page',
+                ],
             ],
         ],
         'title' => [

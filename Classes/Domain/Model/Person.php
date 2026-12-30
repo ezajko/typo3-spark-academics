@@ -39,6 +39,7 @@ class Person extends AbstractEntity
     
     /** @var string URL path/slug for the person */
     protected string $path = '';
+    protected string $landingPage = '';
     
     /** @var int Gender (0=not specified, 1=male, 2=female, 9=other) */
     protected int $gender = 0;
@@ -265,6 +266,16 @@ class Person extends AbstractEntity
     public function setPath(string $path): void
     {
         $this->path = $path;
+    }
+
+    public function getLandingPage(): string
+    {
+        return $this->landingPage;
+    }
+
+    public function setLandingPage(string $landingPage): void
+    {
+        $this->landingPage = $landingPage;
     }
 
     public function getGender(): int

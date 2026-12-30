@@ -34,6 +34,7 @@ class Course extends AbstractEntity
     protected string $acronym = '';
     protected string $uuid = '';
     protected string $description = '';
+    protected string $landingPage = '';
     protected string $coursewareUrl = '';
 
     // =========================================================================
@@ -142,6 +143,16 @@ class Course extends AbstractEntity
     public function setDescription(string $description): void
     {
         $this->description = $description;
+    }
+
+    public function getLandingPage(): string
+    {
+        return $this->landingPage;
+    }
+
+    public function setLandingPage(string $landingPage): void
+    {
+        $this->landingPage = $landingPage;
     }
 
     public function getCoursewareUrl(): string

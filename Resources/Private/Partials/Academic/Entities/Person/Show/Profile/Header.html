@@ -34,7 +34,15 @@
                         </f:else>
                     </f:if>
                     <f:if condition="{item.primaryOrganization}">
-                        <f:if condition="{item.position} || {item.academicRank}"> · </f:if>{item.primaryOrganization.title}
+                        <f:if condition="{item.position} || {item.academicRank}"> · </f:if>
+                        <f:if condition="{item.primaryOrganization.landingPage}">
+                            <f:then>
+                                <f:link.typolink parameter="{item.primaryOrganization.landingPage}">
+                                    {item.primaryOrganization.title}
+                                </f:link.typolink>
+                            </f:then>
+                            <f:else>{item.primaryOrganization.title}</f:else>
+                        </f:if>
                     </f:if>
                 </p>
             </f:if>

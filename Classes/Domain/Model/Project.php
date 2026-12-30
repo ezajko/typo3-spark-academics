@@ -27,7 +27,7 @@ class Project extends AbstractEntity
     protected string $description = '';
     protected string $objectives = '';
     protected string $outcomes = '';
-    protected int $landingPage = 0;
+    protected string $landingPage = '';
     protected ?\DateTime $startDate = null;
     protected ?\DateTime $endDate = null;
     protected ?ProjectStatus $status = null;
@@ -191,12 +191,12 @@ class Project extends AbstractEntity
         $this->outcomes = $outcomes;
     }
 
-    public function getLandingPage(): int
+    public function getLandingPage(): string
     {
         return $this->landingPage;
     }
 
-    public function setLandingPage(int $landingPage): void
+    public function setLandingPage(string $landingPage): void
     {
         $this->landingPage = $landingPage;
     }

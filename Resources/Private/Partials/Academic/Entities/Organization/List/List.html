@@ -26,9 +26,16 @@
                     <f:if condition="{item.parent}">{item.parent.title}</f:if>
                 </td>
                 <td>
-                    <f:link.action action="show" arguments="{organization: item}" pageUid="{detailPid}"
-                        pluginName="Show" extensionName="Academics">Show
-                    </f:link.action>
+                    <f:if condition="{item.landingPage}">
+                        <f:then>
+                            <f:link.typolink parameter="{item.landingPage}">Show</f:link.typolink>
+                        </f:then>
+                        <f:else>
+                            <f:link.action action="show" arguments="{organization: item}" pageUid="{detailPid}"
+                                pluginName="Show" extensionName="Academics">Show
+                            </f:link.action>
+                        </f:else>
+                    </f:if>
                 </td>
             </tr>
         </f:for>

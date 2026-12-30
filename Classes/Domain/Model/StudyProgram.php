@@ -30,7 +30,7 @@ class StudyProgram extends AbstractEntity
     protected string $uuid = '';
     protected string $description = '';
     protected string $summary = '';
-    protected int $landingPage = 0;
+    protected string $landingPage = '';
     protected bool $isActive = false;
     protected string $programWebsite = '';
     protected string $startSemesters = '';
@@ -427,12 +427,12 @@ class StudyProgram extends AbstractEntity
         $this->persons = $persons;
     }
 
-    public function getLandingPage(): int
+    public function getLandingPage(): string
     {
         return $this->landingPage;
     }
 
-    public function setLandingPage(int $landingPage): void
+    public function setLandingPage(string $landingPage): void
     {
         $this->landingPage = $landingPage;
     }

@@ -49,6 +49,7 @@ return [
             'showitem' => '
                 --div--;LLL:EXT:academics/Resources/Private/Language/locallang.xlf:person.tab.general,
                     --palette--;;name, path, gender,
+                    landing_page,
                     --palette--;;status,
                     --palette--;;affiliation,
                     additional_organizations,
@@ -194,6 +195,18 @@ return [
             'config' => [
                 'type' => 'input',
                 'eval' => 'trim',
+            ],
+        ],
+        'landing_page' => [
+            'exclude' => true,
+            'label' => 'Landing Page',
+            'description' => 'Internal TYPO3 page for this record',
+            'config' => [
+                'type' => 'link',
+                'allowedTypes' => ['page'],
+                'appearance' => [
+                    'browserTitle' => 'Select Landing Page',
+                ],
             ],
         ],
         'gender' => [

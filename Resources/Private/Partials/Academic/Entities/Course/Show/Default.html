@@ -168,7 +168,16 @@
             </div>
             <div class="card-body">
                 <f:if condition="{item.organization}">
-                    <p class="fw-bold mb-0">{item.organization.title}</p>
+                    <p class="fw-bold mb-0">
+                        <f:if condition="{item.organization.landingPage}">
+                            <f:then>
+                                <f:link.typolink parameter="{item.organization.landingPage}">
+                                    {item.organization.title}
+                                </f:link.typolink>
+                            </f:then>
+                            <f:else>{item.organization.title}</f:else>
+                        </f:if>
+                    </p>
                 </f:if>
             </div>
         </div>

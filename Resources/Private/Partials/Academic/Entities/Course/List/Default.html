@@ -6,10 +6,19 @@
             <div class="card h-100 shadow-sm">
                 <div class="card-body">
                     <h5 class="card-title">
-                        <f:link.action action="show" arguments="{course: course}" pageUid="{detailPid}"
-                            pluginName="Show" extensionName="Academics">
-                            {course.title}
-                        </f:link.action>
+                        <f:if condition="{course.landingPage}">
+                            <f:then>
+                                <f:link.typolink parameter="{course.landingPage}">
+                                    {course.title}
+                                </f:link.typolink>
+                            </f:then>
+                            <f:else>
+                                <f:link.action action="show" arguments="{course: course}" pageUid="{detailPid}"
+                                    pluginName="Show" extensionName="Academics">
+                                    {course.title}
+                                </f:link.action>
+                            </f:else>
+                        </f:if>
                     </h5>
                     <h6 class="card-subtitle mb-2 text-muted">
                         <span class="badge bg-secondary">{course.code}</span>
@@ -31,10 +40,21 @@
                     </f:if>
                 </div>
                 <div class="card-footer bg-transparent border-top-0">
-                    <f:link.action action="show" arguments="{course: course}" pageUid="{detailPid}" pluginName="Show"
-                        extensionName="Academics" class="btn btn-sm btn-outline-primary stretched-link">
-                        View Details
-                    </f:link.action>
+                    <f:if condition="{course.landingPage}">
+                        <f:then>
+                            <f:link.typolink parameter="{course.landingPage}"
+                                class="btn btn-sm btn-outline-primary stretched-link">
+                                View Details
+                            </f:link.typolink>
+                        </f:then>
+                        <f:else>
+                            <f:link.action action="show" arguments="{course: course}" pageUid="{detailPid}"
+                                pluginName="Show" extensionName="Academics"
+                                class="btn btn-sm btn-outline-primary stretched-link">
+                                View Details
+                            </f:link.action>
+                        </f:else>
+                    </f:if>
                 </div>
             </div>
         </div>

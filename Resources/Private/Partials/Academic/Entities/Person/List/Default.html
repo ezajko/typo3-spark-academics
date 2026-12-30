@@ -29,11 +29,21 @@
                         <!-- Card Body -->
                         <div class="card-body p-0">
                             <h5 class="card-title mb-1">
-                                <f:link.action action="show" arguments="{person: item}" pageUid="{detailPid}"
-                                    pluginName="Show" extensionName="Academics"
-                                    class="text-decoration-none text-body stretched-link">
-                                    <f:if condition="{item.academicTitle.abbreviation}">{item.academicTitle.abbreviation} </f:if>{item.firstName} {item.lastName}
-                                </f:link.action>
+                                <f:if condition="{item.landingPage}">
+                                    <f:then>
+                                        <f:link.typolink parameter="{item.landingPage}"
+                                            class="text-decoration-none text-body stretched-link">
+                                            <f:if condition="{item.academicTitle.abbreviation}">{item.academicTitle.abbreviation} </f:if>{item.firstName} {item.lastName}
+                                        </f:link.typolink>
+                                    </f:then>
+                                    <f:else>
+                                        <f:link.action action="show" arguments="{person: item}" pageUid="{detailPid}"
+                                            pluginName="Show" extensionName="Academics"
+                                            class="text-decoration-none text-body stretched-link">
+                                            <f:if condition="{item.academicTitle.abbreviation}">{item.academicTitle.abbreviation} </f:if>{item.firstName} {item.lastName}
+                                        </f:link.action>
+                                    </f:else>
+                                </f:if>
                             </h5>
 
                             <f:if condition="{item.position}">
@@ -47,7 +57,18 @@
                                 </f:else>
                             </f:if>
                             <f:if condition="{item.primaryOrganization}">
-                                <p class="card-text text-muted smaller mb-0">{item.primaryOrganization.title}</p>
+                                <p class="card-text text-muted smaller mb-0">
+                                    <f:if condition="{item.primaryOrganization.landingPage}">
+                                        <f:then>
+                                            <f:link.typolink parameter="{item.primaryOrganization.landingPage}"
+                                                class="text-muted text-decoration-none position-relative"
+                                                style="z-index: 2;">
+                                                {item.primaryOrganization.title}
+                                            </f:link.typolink>
+                                        </f:then>
+                                        <f:else>{item.primaryOrganization.title}</f:else>
+                                    </f:if>
+                                </p>
                             </f:if>
                         </div>
 

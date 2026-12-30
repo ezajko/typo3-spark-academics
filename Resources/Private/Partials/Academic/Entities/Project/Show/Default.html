@@ -211,7 +211,17 @@
             </h4>
             <ul class="list-inline">
                 <f:for each="{item.organizations}" as="org">
-                    <li class="list-inline-item"><span class="badge bg-secondary">{org.title}</span></li>
+                    <li class="list-inline-item">
+                        <f:if condition="{org.landingPage}">
+                            <f:then>
+                                <f:link.typolink parameter="{org.landingPage}"
+                                    class="badge bg-secondary text-decoration-none">{org.title}</f:link.typolink>
+                            </f:then>
+                            <f:else>
+                                <span class="badge bg-secondary">{org.title}</span>
+                            </f:else>
+                        </f:if>
+                    </li>
                 </f:for>
             </ul>
         </section>

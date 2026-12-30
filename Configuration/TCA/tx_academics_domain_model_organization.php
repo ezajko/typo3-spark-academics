@@ -221,7 +221,7 @@ return [
         'landing_page' => [
             'exclude' => true,
             'label' => 'Landing Page',
-            'description' => 'Internal TYPO3 page for this organization',
+            'description' => 'Internal TYPO3 page for this record',
             'config' => [
                 'type' => 'link',
                 'allowedTypes' => ['page'],

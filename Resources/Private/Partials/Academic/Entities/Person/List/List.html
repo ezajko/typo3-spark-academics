@@ -12,10 +12,26 @@
             <tr>
                 <td>{person.uid}</td>
                 <td>{person.firstName} {person.lastName}</td>
-                <td>{person.primaryOrganization.title}</td>
                 <td>
-                    <f:link.action action="show" arguments="{person: person}" pageUid="{detailPid}" pluginName="Show"
-                        extensionName="Academics">Show</f:link.action>
+                    <f:if condition="{person.primaryOrganization.landingPage}">
+                        <f:then>
+                            <f:link.typolink parameter="{person.primaryOrganization.landingPage}">
+                                {person.primaryOrganization.title}
+                            </f:link.typolink>
+                        </f:then>
+                        <f:else>{person.primaryOrganization.title}</f:else>
+                    </f:if>
+                </td>
+                <td>
+                    <f:if condition="{person.landingPage}">
+                        <f:then>
+                            <f:link.typolink parameter="{person.landingPage}">Show</f:link.typolink>
+                        </f:then>
+                        <f:else>
+                            <f:link.action action="show" arguments="{person: person}" pageUid="{detailPid}"
+                                pluginName="Show" extensionName="Academics">Show</f:link.action>
+                        </f:else>
+                    </f:if>
                 </td>
             </tr>
         </f:for>

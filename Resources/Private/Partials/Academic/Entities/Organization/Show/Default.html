@@ -47,13 +47,26 @@
                     </div>
                     <div class="list-group list-group-flush">
                         <f:for each="{item.children}" as="child">
-                            <f:link.action action="show" arguments="{organization: child}" pageUid="{detailPid}"
-                                class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
-                                {child.title}
-                                <f:if condition="{child.type}">
-                                    <span class="badge bg-secondary">{child.type.title}</span>
-                                </f:if>
-                            </f:link.action>
+                            <f:if condition="{child.landingPage}">
+                                <f:then>
+                                    <f:link.typolink parameter="{child.landingPage}"
+                                        class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                        {child.title}
+                                        <f:if condition="{child.type}">
+                                            <span class="badge bg-secondary">{child.type.title}</span>
+                                        </f:if>
+                                    </f:link.typolink>
+                                </f:then>
+                                <f:else>
+                                    <f:link.action action="show" arguments="{organization: child}" pageUid="{detailPid}"
+                                        class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                        {child.title}
+                                        <f:if condition="{child.type}">
+                                            <span class="badge bg-secondary">{child.type.title}</span>
+                                        </f:if>
+                                    </f:link.action>
+                                </f:else>
+                            </f:if>
                         </f:for>
                     </div>
                 </div>
@@ -105,9 +118,19 @@
                                 <span>
                                     <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:organization.parent" />
                                 </span>
-                                <f:link.action action="show" arguments="{organization: item.parent}" pageUid="{detailPid}">
-                                    {item.parent.title}
-                                </f:link.action>
+                                <f:if condition="{item.parent.landingPage}">
+                                    <f:then>
+                                        <f:link.typolink parameter="{item.parent.landingPage}">
+                                            {item.parent.title}
+                                        </f:link.typolink>
+                                    </f:then>
+                                    <f:else>
+                                        <f:link.action action="show" arguments="{organization: item.parent}"
+                                            pageUid="{detailPid}">
+                                            {item.parent.title}
+                                        </f:link.action>
+                                    </f:else>
+                                </f:if>
                             </li>
                         </f:if>
                         <f:if condition="{childrenCount} > 0">

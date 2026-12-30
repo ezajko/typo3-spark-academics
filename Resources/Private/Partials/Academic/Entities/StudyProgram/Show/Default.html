@@ -260,10 +260,12 @@
                                                                         <f:if condition="{curriculum.document}">
                                                                             <f:then>
                                                                                 <i class="bi bi-file-earmark-pdf text-danger me-2"></i>
-                                                                                <a href="{curriculum.document.originalResource.publicUrl}"
-                                                                                    target="_blank" rel="noopener">
+                                                                                <f:link.action action="downloadCurriculum"
+                                                                                    arguments="{curriculum: curriculum}"
+                                                                                    pluginName="Show" extensionName="Academics"
+                                                                                    pageUid="{detailPid}" target="_blank" rel="noopener">
                                                                                     {curriculum.title}
-                                                                                </a>
+                                                                                </f:link.action>
                                                                             </f:then>
                                                                             <f:else>
                                                                                 <i class="bi bi-journal-text text-primary me-2"></i>
@@ -291,10 +293,12 @@
                                                             <f:if condition="{curriculum.document}">
                                                                 <f:then>
                                                                     <i class="bi bi-file-earmark-pdf text-danger me-2"></i>
-                                                                    <a href="{curriculum.document.originalResource.publicUrl}"
-                                                                        target="_blank" rel="noopener">
+                                                                    <f:link.action action="downloadCurriculum"
+                                                                        arguments="{curriculum: curriculum}"
+                                                                        pluginName="Show" extensionName="Academics"
+                                                                        pageUid="{detailPid}" target="_blank" rel="noopener">
                                                                         {curriculum.title}
-                                                                    </a>
+                                                                    </f:link.action>
                                                                 </f:then>
                                                                 <f:else>
                                                                     <i class="bi bi-journal-text text-primary me-2"></i>

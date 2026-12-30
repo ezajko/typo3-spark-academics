@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace RootBa\Academics\Controller;
 
 use RootBa\Academics\Domain\Model\Course;
+use RootBa\Academics\Domain\Model\Curriculum;
 use RootBa\Academics\Domain\Model\Organization;
 use RootBa\Academics\Domain\Model\Person;
 use RootBa\Academics\Domain\Model\Project;
@@ -39,7 +40,10 @@ use RootBa\Academics\Domain\Repository\StudyProgramRepository;
 use RootBa\Academics\Domain\Repository\StudyTypeRepository;
 use RootBa\Academics\PageTitle\AcademicPageTitleProvider;
 use RootBa\Academics\Service\DemandFactory;
+use Psr\Http\Message\ResponseFactoryInterface;
 use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\StreamFactoryInterface;
+use TYPO3\CMS\Core\Http\PropagateResponseException;
 use TYPO3\CMS\Core\Pagination\SlidingWindowPagination;
 use TYPO3\CMS\Core\Site\Entity\Site;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
@@ -85,6 +89,9 @@ class AcademicController extends ActionController
     // Page title provider for detail views
     protected AcademicPageTitleProvider $academicPageTitleProvider;
 
+    protected ResponseFactoryInterface $responseFactory;
+    protected StreamFactoryInterface $streamFactory;
+
     public function __construct(
         OrganizationRepository $organizationRepository,
         CourseRepository $courseRepository,
@@ -106,7 +113,9 @@ class AcademicController extends ActionController
         AcademicTitleRepository $academicTitleRepository,
         PersonTypeRepository $personTypeRepository,
         DemandFactory $demandFactory,
-        AcademicPageTitleProvider $academicPageTitleProvider
+        AcademicPageTitleProvider $academicPageTitleProvider,
+        ResponseFactoryInterface $responseFactory,
+        StreamFactoryInterface $streamFactory
     ) {
         $this->organizationRepository = $organizationRepository;
         $this->courseRepository = $courseRepository;
@@ -129,6 +138,8 @@ class AcademicController extends ActionController
         $this->personTypeRepository = $personTypeRepository;
         $this->demandFactory = $demandFactory;
         $this->academicPageTitleProvider = $academicPageTitleProvider;
+        $this->responseFactory = $responseFactory;
+        $this->streamFactory = $streamFactory;
     }
 
     /**
@@ -361,6 +372,32 @@ class AcademicController extends ActionController
         $this->view->assign('settings', $this->settings);
 
         return $this->htmlResponse();
+    }
+
+    /**
+     * Serve a StudyProgram curriculum PDF through TYPO3 (avoids direct /fileadmin/*.pdf redirects).
+     */
+    public function downloadCurriculumAction(?Curriculum $curriculum = null): ResponseInterface
+    {
+        if ($curriculum === null) {
+            throw new PropagateResponseException($this->responseFactory->createResponse(404));
+        }
+
+        $fileReference = $curriculum->getDocument();
+        if ($fileReference === null) {
+            throw new PropagateResponseException($this->responseFactory->createResponse(404));
+        }
+
+        $originalFile = $fileReference->getOriginalResource()->getOriginalFile();
+        $filename = str_replace('"', '', $originalFile->getName());
+
+        $response = $this->responseFactory->createResponse()
+            ->withHeader('Content-Type', $originalFile->getMimeType())
+            ->withHeader('Content-Disposition', 'inline; filename="' . $filename . '"')
+            ->withHeader('Content-Length', (string)$originalFile->getSize())
+            ->withBody($this->streamFactory->createStream($originalFile->getContents()));
+
+        throw new PropagateResponseException($response);
     }
 
     protected function loadProjectsForPerson(Person $person): void

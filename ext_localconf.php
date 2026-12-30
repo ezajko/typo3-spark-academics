@@ -40,9 +40,11 @@ defined('TYPO3') or die();
     'Academics',
     'Show',
     [
-        \RootBa\Academics\Controller\AcademicController::class => 'show',
+        \RootBa\Academics\Controller\AcademicController::class => 'show, downloadCurriculum',
     ],
-    [],
+    [
+        \RootBa\Academics\Controller\AcademicController::class => 'downloadCurriculum',
+    ],
     \TYPO3\CMS\Extbase\Utility\ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT
 );
 

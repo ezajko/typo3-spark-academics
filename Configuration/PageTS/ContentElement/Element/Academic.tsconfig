@@ -86,6 +86,8 @@ TCEFORM.tt_content.pi_flexform.academics_show.sStudyProgram.settings\.view\.view
     addItems {
         Simple = Simple
         Debug = Debug
+        Hero = Hero
+        Sidebar = Sidebar
     }
 }
 

@@ -728,6 +728,18 @@
 				<source>Program Profile</source>
 				<target>Pregled programa</target>
 			</trans-unit>
+			<trans-unit id="studyprogram.at_a_glance">
+				<source>Programme at a glance</source>
+				<target>Ukratko o programu</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.documents">
+				<source>Documents</source>
+				<target>Dokumenti</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.contact_widget">
+				<source>Contact and advising</source>
+				<target>Kontakt i savjetovanje</target>
+			</trans-unit>
 			<trans-unit id="studyprogram.program_objectives">
 				<source>Educational objectives</source>
 				<target>Obrazovni ciljevi</target>

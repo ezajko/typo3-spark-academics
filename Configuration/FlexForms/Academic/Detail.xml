@@ -215,6 +215,14 @@
                                     <label>Default</label>
                                     <value>Default</value>
                                 </numIndex>
+                                <numIndex index="1">
+                                    <label>Hero</label>
+                                    <value>Hero</value>
+                                </numIndex>
+                                <numIndex index="2">
+                                    <label>Sidebar</label>
+                                    <value>Sidebar</value>
+                                </numIndex>
                             </items>
                         </config>
                     </settings.view.viewType.studyprogram>

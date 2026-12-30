@@ -1,307 +1,212 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
 
-<div class="study-program-page">
-    <!-- Header -->
-    <div class="page-banner">
-        <section class="hero hero-xs bg-primary text-white hero-pageheader">
-            <div class="hero-content container">
-                <div class="row align-items-center">
-                    <div class="col-lg-8 text-start">
-                        <f:if condition="{item.studyCycle}">
-                            <span class="badge bg-white text-primary mb-2">{item.studyCycle.title}</span>
-                        </f:if>
-                        <f:if condition="!{item.isActive}">
-                            <span class="badge bg-warning text-dark mb-2">
-                                <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.inactive_badge" />
-                            </span>
-                        </f:if>
-                        <h1 class="hero-title mb-2">{item.title}</h1>
-                        <f:if condition="{item.qualificationTitle}">
-                            <p class="hero-subtitle text-white-50 mb-0">{item.qualificationTitle}</p>
-                        </f:if>
-                    </div>
-                    <f:if condition="{item.programWebsite}">
-                        <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
-                            <f:link.typolink parameter="{item.programWebsite}"
-                                class="btn btn-light text-primary fw-bold px-4 py-2">
-                                <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.program_website" />
-                            </f:link.typolink>
-                        </div>
-                    </f:if>
-                </div>
+<div class="study-program-content">
+    <f:if condition="{item.isActive}">
+        <f:if condition="{settings.listPid}">
+            <div class="mb-4">
+                <f:link.action action="list" pageUid="{settings.listPid}" extensionName="Academics" pluginName="List"
+                    class="btn btn-outline-secondary btn-sm">
+                    <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>
+                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:fe.back_to_list" />
+                </f:link.action>
             </div>
-        </section>
+        </f:if>
+    </f:if>
+    <f:if condition="!{item.isActive}">
+        <div class="alert alert-warning d-flex align-items-start gap-2" role="alert">
+            <i class="bi bi-exclamation-triangle-fill mt-1" aria-hidden="true"></i>
+            <div>
+                <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.inactive_notice" />
+            </div>
+        </div>
+        <f:if condition="{settings.archivePid}">
+            <div class="mb-4">
+                <f:link.typolink parameter="{settings.archivePid}" class="btn btn-outline-secondary btn-sm">
+                    <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>
+                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.back_to_archive" />
+                </f:link.typolink>
+            </div>
+        </f:if>
+    </f:if>
+
+    <!-- Overview -->
+    <div class="mb-5">
+        <h2 class="mb-4">
+            <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.program_profile" />
+        </h2>
+        <f:if condition="{item.summary}">
+            <p class="lead">{item.summary}</p>
+        </f:if>
+        <f:if condition="{item.description}">
+            <p>{item.description}</p>
+        </f:if>
+        <f:if condition="{item.programObjectives}">
+            <h3 class="h4 mb-3 mt-4">
+                <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.program_objectives" />
+            </h3>
+            <f:format.html>{item.programObjectives}</f:format.html>
+        </f:if>
     </div>
 
-    <div class="container py-4 py-lg-5">
-        <f:if condition="{item.isActive}">
-            <f:if condition="{settings.listPid}">
-                <div class="mb-3">
-                    <f:link.action action="list" pageUid="{settings.listPid}" extensionName="Academics" pluginName="List"
-                        class="btn btn-outline-secondary btn-sm">
-                        <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>
-                        <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:fe.back_to_list" />
-                    </f:link.action>
+    <!-- Learning Outcomes -->
+    <f:if condition="{item.learningOutcomes}">
+        <div class="mb-5">
+            <h3 class="mb-4">
+                <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.learning_outcomes" />
+            </h3>
+            <f:format.html>{item.learningOutcomes}</f:format.html>
+        </div>
+    </f:if>
+
+    <!-- Admission -->
+    <f:if condition="{item.admissionRequirements} || {item.selectionProcedure} || {item.applicationPeriods}">
+        <div id="admission" class="mb-5">
+            <h3 class="mb-4">
+                <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.admission" />
+            </h3>
+            <f:if condition="{item.admissionRequirements}">
+                <div class="card border-0 bg-light p-4 {f:if(condition: '{item.selectionProcedure} || {item.applicationPeriods}', then: 'mb-3')}">
+                    <div class="d-flex">
+                        <div class="flex-shrink-0">
+                            <i class="bi bi-check-circle-fill text-success fs-4" aria-hidden="true"></i>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h5 class="mb-2">
+                                <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.admission_requirements" />
+                            </h5>
+                            <f:format.html>{item.admissionRequirements}</f:format.html>
+                        </div>
+                    </div>
                 </div>
             </f:if>
-        </f:if>
-        <f:if condition="!{item.isActive}">
-            <div class="alert alert-warning d-flex align-items-start gap-2" role="alert">
-                <i class="bi bi-exclamation-triangle-fill mt-1" aria-hidden="true"></i>
-                <div>
-                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.inactive_notice" />
-                </div>
-            </div>
-            <f:if condition="{settings.archivePid}">
-                <div class="mb-3">
-                    <f:link.typolink parameter="{settings.archivePid}" class="btn btn-outline-secondary btn-sm">
-                        <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>
-                        <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.back_to_archive" />
-                    </f:link.typolink>
+            <f:if condition="{item.selectionProcedure}">
+                <div class="card border-0 bg-light p-4 mb-3">
+                    <h5 class="mb-2">
+                        <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.selection_procedure" />
+                    </h5>
+                    <f:format.html>{item.selectionProcedure}</f:format.html>
                 </div>
             </f:if>
-        </f:if>
+            <f:if condition="{item.applicationPeriods}">
+                <div class="card border-0 bg-light p-4">
+                    <h5 class="mb-2">
+                        <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.application_period" />
+                    </h5>
+                    <f:format.html>{item.applicationPeriods}</f:format.html>
+                </div>
+            </f:if>
+        </div>
+    </f:if>
 
-        <f:if condition="{item.summary}">
-            <p class="lead mb-4">{item.summary}</p>
-        </f:if>
+    <!-- Program Structure -->
+    <f:if condition="{item.durationYears} || {item.durationSemesters} || {item.ectsCredits} || {item.versions} || {item.curricula}">
+        <div class="mb-5">
+            <h3 class="mb-4">
+                <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.program_structure" />
+            </h3>
+            <f:if condition="{item.durationYears} || {item.durationSemesters} || {item.ectsCredits}">
+                <p class="mb-4">
+                    <f:render partial="Academic/Entities/StudyProgram/Duration" arguments="{item: item}" />
+                </p>
+            </f:if>
 
-        <div class="row g-4 g-lg-5">
-            <!-- Main Content -->
-            <div class="col-lg-8">
-                <div class="accordion" id="studyProgramAccordion-{item.uid}">
-                    <f:if condition="{item.description} || {item.programObjectives}">
-                        <div class="accordion-item">
-                            <h2 class="accordion-header" id="sp-heading-profile-{item.uid}">
-                                <button class="accordion-button" type="button" data-bs-toggle="collapse"
-                                    data-bs-target="#sp-collapse-profile-{item.uid}" aria-expanded="true"
-                                    aria-controls="sp-collapse-profile-{item.uid}">
-                                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.program_profile" />
-                                </button>
-                            </h2>
-                            <div id="sp-collapse-profile-{item.uid}" class="accordion-collapse collapse show"
-                                aria-labelledby="sp-heading-profile-{item.uid}">
-                                <div class="accordion-body">
-                                    <f:if condition="{item.description}">
-                                        <p class="mb-4">{item.description}</p>
-                                    </f:if>
-                                    <f:if condition="{item.programObjectives}">
-                                        <h3 class="h5 mb-3">
-                                            <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.program_objectives" />
-                                        </h3>
-                                        <f:format.html>{item.programObjectives}</f:format.html>
-                                    </f:if>
-                                </div>
-                            </div>
-                        </div>
-                    </f:if>
-
-                    <f:if condition="{item.learningOutcomes}">
-                        <div class="accordion-item">
-                            <h2 class="accordion-header" id="sp-heading-outcomes-{item.uid}">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                                    data-bs-target="#sp-collapse-outcomes-{item.uid}" aria-expanded="false"
-                                    aria-controls="sp-collapse-outcomes-{item.uid}">
-                                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.learning_outcomes" />
-                                </button>
-                            </h2>
-                            <div id="sp-collapse-outcomes-{item.uid}" class="accordion-collapse collapse"
-                                aria-labelledby="sp-heading-outcomes-{item.uid}">
-                                <div class="accordion-body">
-                                    <f:format.html>{item.learningOutcomes}</f:format.html>
-                                </div>
-                            </div>
-                        </div>
-                    </f:if>
-
-                    <f:if condition="{item.admissionRequirements} || {item.selectionProcedure} || {item.applicationPeriods} || {item.startSemesters}">
-                        <div class="accordion-item">
-                            <h2 class="accordion-header" id="sp-heading-admission-{item.uid}">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                                    data-bs-target="#sp-collapse-admission-{item.uid}" aria-expanded="false"
-                                    aria-controls="sp-collapse-admission-{item.uid}">
-                                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.admission" />
-                                </button>
-                            </h2>
-                            <div id="sp-collapse-admission-{item.uid}" class="accordion-collapse collapse"
-                                aria-labelledby="sp-heading-admission-{item.uid}">
-                                <div class="accordion-body">
-                                    <f:if condition="{item.admissionRequirements}">
-                                        <div class="card border-0 bg-light p-4 mb-4">
-                                            <h3 class="h5 mb-3">
-                                                <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.admission_requirements" />
-                                            </h3>
-                                            <f:format.html>{item.admissionRequirements}</f:format.html>
-                                        </div>
-                                    </f:if>
-                                    <f:if condition="{item.selectionProcedure}">
-                                        <div class="mb-4">
-                                            <h3 class="h5 mb-2">
-                                                <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.selection_procedure" />
-                                            </h3>
-                                            <f:format.html>{item.selectionProcedure}</f:format.html>
-                                        </div>
-                                    </f:if>
-                                </div>
-                            </div>
-                        </div>
-                    </f:if>
-
-                    <f:if condition="{item.professionalStatus}">
-                        <div class="accordion-item">
-                            <h2 class="accordion-header" id="sp-heading-career-{item.uid}">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                                    data-bs-target="#sp-collapse-career-{item.uid}" aria-expanded="false"
-                                    aria-controls="sp-collapse-career-{item.uid}">
-                                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.professional_status" />
-                                </button>
-                            </h2>
-                            <div id="sp-collapse-career-{item.uid}" class="accordion-collapse collapse"
-                                aria-labelledby="sp-heading-career-{item.uid}">
-                                <div class="accordion-body">
-                                    <f:format.html>{item.professionalStatus}</f:format.html>
-                                </div>
-                            </div>
-                        </div>
-                    </f:if>
-
-                    <f:if condition="{item.versions} || {item.curricula}">
-                        <div class="accordion-item">
-                            <h2 class="accordion-header" id="sp-heading-structure-{item.uid}">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                                    data-bs-target="#sp-collapse-structure-{item.uid}" aria-expanded="false"
-                                    aria-controls="sp-collapse-structure-{item.uid}">
-                                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.program_structure" />
-                                </button>
-                            </h2>
-                            <div id="sp-collapse-structure-{item.uid}" class="accordion-collapse collapse"
-                                aria-labelledby="sp-heading-structure-{item.uid}">
-                                <div class="accordion-body">
-                                    <f:if condition="{item.durationYears} || {item.durationSemesters} || {item.ectsCredits}">
-                                        <p class="mb-4">
-                                            <f:render partial="Academic/Entities/StudyProgram/Duration" arguments="{item: item}" />
-                                        </p>
-                                    </f:if>
-
-                                    <f:if condition="{item.versions}">
-                                        <f:then>
-                                            <f:for each="{item.versions}" as="version">
-                                                <div class="card mb-3">
-                                                    <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
-                                                        <h3 class="h5 mb-0">{version.title}</h3>
-                                                        <span class="badge bg-white text-primary">
-                                                            <f:if condition="{version.academicYear}">
-                                                                <f:then>{version.academicYear}</f:then>
-                                                                <f:else>
-                                                                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.version_status" />:
-                                                                    <f:translate
-                                                                        key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.status_values.{version.status}"
-                                                                        default="{version.status}" />
-                                                                </f:else>
+            <f:if condition="{item.versions}">
+                <f:then>
+                    <div class="accordion" id="studyProgramVersions-{item.uid}">
+                        <f:for each="{item.versions}" as="version" iteration="vIter">
+                            <f:if condition="{version.curricula} || {version.documentLinks} || {version.changeSummary} || {version.decisionBody} || {version.decisionNumber} || {version.decisionDate} || {version.validFrom} || {version.validTo} || {version.changeType}">
+                                <div class="accordion-item">
+                                    <h2 class="accordion-header" id="sp-version-heading-{item.uid}-{vIter.cycle}">
+                                        <button class="accordion-button fw-bold {f:if(condition: vIter.isFirst, else: 'collapsed')}"
+                                            type="button" data-bs-toggle="collapse"
+                                            data-bs-target="#sp-version-{item.uid}-{vIter.cycle}"
+                                            aria-expanded="{f:if(condition: vIter.isFirst, then: 'true', else: 'false')}"
+                                            aria-controls="sp-version-{item.uid}-{vIter.cycle}">
+                                            <span>{version.title}</span>
+                                            <span class="badge bg-primary-subtle text-primary ms-2">
+                                                <f:if condition="{version.academicYear}">
+                                                    <f:then>{version.academicYear}</f:then>
+                                                    <f:else>
+                                                        <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.version_status" />:
+                                                        <f:translate
+                                                            key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.status_values.{version.status}"
+                                                            default="{version.status}" />
+                                                    </f:else>
+                                                </f:if>
+                                            </span>
+                                        </button>
+                                    </h2>
+                                    <div id="sp-version-{item.uid}-{vIter.cycle}"
+                                        class="accordion-collapse collapse {f:if(condition: vIter.isFirst, then: 'show')}"
+                                        aria-labelledby="sp-version-heading-{item.uid}-{vIter.cycle}">
+                                        <div class="accordion-body">
+                                            <f:if condition="{version.decisionBody} || {version.decisionNumber} || {version.decisionDate} || {version.validFrom} || {version.validTo} || {version.changeType}">
+                                                <dl class="row small mb-3">
+                                                    <f:if condition="{version.decisionBody}">
+                                                        <dt class="col-sm-4 text-muted">
+                                                            <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.decision_body" />
+                                                        </dt>
+                                                        <dd class="col-sm-8">
+                                                            <f:translate
+                                                                key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.decision_body_values.{version.decisionBody}"
+                                                                default="{version.decisionBody}" />
+                                                        </dd>
+                                                    </f:if>
+                                                    <f:if condition="{version.decisionNumber}">
+                                                        <dt class="col-sm-4 text-muted">
+                                                            <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.decision_number" />
+                                                        </dt>
+                                                        <dd class="col-sm-8">{version.decisionNumber}</dd>
+                                                    </f:if>
+                                                    <f:if condition="{version.decisionDate}">
+                                                        <dt class="col-sm-4 text-muted">
+                                                            <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.decision_date" />
+                                                        </dt>
+                                                        <dd class="col-sm-8">
+                                                            <f:format.date format="d.m.Y">{version.decisionDate}</f:format.date>
+                                                        </dd>
+                                                    </f:if>
+                                                    <f:if condition="{version.changeType}">
+                                                        <dt class="col-sm-4 text-muted">
+                                                            <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.change_type" />
+                                                        </dt>
+                                                        <dd class="col-sm-8">
+                                                            <f:translate
+                                                                key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.change_type_values.{version.changeType}"
+                                                                default="{version.changeType}" />
+                                                            <f:if condition="{version.changePercentage}">
+                                                                (<f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.change_percentage" />: {version.changePercentage}%)
                                                             </f:if>
-                                                        </span>
-                                                    </div>
-                                                    <div class="card-body">
-                                                        <f:if condition="{version.decisionBody} || {version.decisionNumber} || {version.decisionDate} || {version.validFrom} || {version.validTo} || {version.changeType} || {version.changePercentage}">
-                                                            <dl class="row small mb-3">
-                                                                <f:if condition="{version.decisionBody}">
-                                                                    <dt class="col-sm-4 text-muted">
-                                                                        <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.decision_body" />
-                                                                    </dt>
-                                                                    <dd class="col-sm-8">
-                                                                        <f:translate
-                                                                            key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.decision_body_values.{version.decisionBody}"
-                                                                            default="{version.decisionBody}" />
-                                                                    </dd>
-                                                                </f:if>
-                                                                <f:if condition="{version.decisionNumber}">
-                                                                    <dt class="col-sm-4 text-muted">
-                                                                        <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.decision_number" />
-                                                                    </dt>
-                                                                    <dd class="col-sm-8">{version.decisionNumber}</dd>
-                                                                </f:if>
-                                                                <f:if condition="{version.decisionDate}">
-                                                                    <dt class="col-sm-4 text-muted">
-                                                                        <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.decision_date" />
-                                                                    </dt>
-                                                                    <dd class="col-sm-8">
-                                                                        <f:format.date format="d.m.Y">{version.decisionDate}</f:format.date>
-                                                                    </dd>
-                                                                </f:if>
-                                                                <f:if condition="{version.changeType}">
-                                                                    <dt class="col-sm-4 text-muted">
-                                                                        <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.change_type" />
-                                                                    </dt>
-                                                                    <dd class="col-sm-8">
-                                                                        <f:translate
-                                                                            key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.change_type_values.{version.changeType}"
-                                                                            default="{version.changeType}" />
-                                                                        <f:if condition="{version.changePercentage}">
-                                                                            (<f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.change_percentage" />: {version.changePercentage}%)
-                                                                        </f:if>
-                                                                    </dd>
-                                                                </f:if>
-                                                                <f:if condition="{version.validFrom}">
-                                                                    <dt class="col-sm-4 text-muted">
-                                                                        <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.valid_from" />
-                                                                    </dt>
-                                                                    <dd class="col-sm-8">
-                                                                        <f:format.date format="d.m.Y">{version.validFrom}</f:format.date>
-                                                                    </dd>
-                                                                </f:if>
-                                                                <f:if condition="{version.validTo}">
-                                                                    <dt class="col-sm-4 text-muted">
-                                                                        <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.valid_to" />
-                                                                    </dt>
-                                                                    <dd class="col-sm-8">
-                                                                        <f:format.date format="d.m.Y">{version.validTo}</f:format.date>
-                                                                    </dd>
-                                                                </f:if>
-                                                            </dl>
-                                                        </f:if>
-                                                        <f:if condition="{version.changeSummary}">
-                                                            <f:format.html>{version.changeSummary}</f:format.html>
-                                                        </f:if>
-                                                        <f:if condition="{version.curricula}">
-                                                            <ul class="list-unstyled mb-0 mt-2">
-                                                                <f:for each="{version.curricula}" as="curriculum">
-                                                                    <li class="mb-2">
-                                                                        <f:if condition="{curriculum.document}">
-                                                                            <f:then>
-                                                                                <i class="bi bi-file-earmark-pdf text-danger me-2"></i>
-                                                                                <f:link.action action="downloadCurriculum"
-                                                                                    arguments="{curriculum: curriculum}"
-                                                                                    pluginName="Show" extensionName="Academics"
-                                                                                    pageUid="{detailPid}" target="_blank" rel="noopener">
-                                                                                    {curriculum.title}
-                                                                                </f:link.action>
-                                                                            </f:then>
-                                                                            <f:else>
-                                                                                <i class="bi bi-journal-text text-primary me-2"></i>
-                                                                                {curriculum.title}
-                                                                            </f:else>
-                                                                        </f:if>
-                                                                    </li>
-                                                                </f:for>
-                                                            </ul>
-                                                        </f:if>
-                                                        <f:if condition="{version.documentLinks}">
-                                                            <div class="mt-3">
-                                                                <f:format.raw>{version.documentLinks}</f:format.raw>
-                                                            </div>
-                                                        </f:if>
-                                                    </div>
-                                                </div>
-                                            </f:for>
-                                        </f:then>
-                                        <f:else>
-                                            <f:if condition="{item.curricula}">
-                                                <ul class="list-unstyled mb-0">
-                                                    <f:for each="{item.curricula}" as="curriculum">
+                                                        </dd>
+                                                    </f:if>
+                                                    <f:if condition="{version.validFrom}">
+                                                        <dt class="col-sm-4 text-muted">
+                                                            <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.valid_from" />
+                                                        </dt>
+                                                        <dd class="col-sm-8">
+                                                            <f:format.date format="d.m.Y">{version.validFrom}</f:format.date>
+                                                        </dd>
+                                                    </f:if>
+                                                    <f:if condition="{version.validTo}">
+                                                        <dt class="col-sm-4 text-muted">
+                                                            <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.valid_to" />
+                                                        </dt>
+                                                        <dd class="col-sm-8">
+                                                            <f:format.date format="d.m.Y">{version.validTo}</f:format.date>
+                                                        </dd>
+                                                    </f:if>
+                                                </dl>
+                                            </f:if>
+                                            <f:if condition="{version.changeSummary}">
+                                                <f:format.html>{version.changeSummary}</f:format.html>
+                                            </f:if>
+                                            <f:if condition="{version.curricula}">
+                                                <ul class="list-unstyled mb-0 mt-2">
+                                                    <f:for each="{version.curricula}" as="curriculum">
                                                         <li class="mb-2">
                                                             <f:if condition="{curriculum.document}">
                                                                 <f:then>
-                                                                    <i class="bi bi-file-earmark-pdf text-danger me-2"></i>
+                                                                    <i class="bi bi-file-earmark-pdf text-danger me-2" aria-hidden="true"></i>
                                                                     <f:link.action action="downloadCurriculum"
                                                                         arguments="{curriculum: curriculum}"
                                                                         pluginName="Show" extensionName="Academics"
@@ -310,7 +215,7 @@
                                                                     </f:link.action>
                                                                 </f:then>
                                                                 <f:else>
-                                                                    <i class="bi bi-journal-text text-primary me-2"></i>
+                                                                    <i class="bi bi-journal-text text-primary me-2" aria-hidden="true"></i>
                                                                     {curriculum.title}
                                                                 </f:else>
                                                             </f:if>
@@ -318,262 +223,131 @@
                                                     </f:for>
                                                 </ul>
                                             </f:if>
+                                            <f:if condition="{version.documentLinks}">
+                                                <div class="mt-3">
+                                                    <f:format.raw>{version.documentLinks}</f:format.raw>
+                                                </div>
+                                            </f:if>
+                                        </div>
+                                    </div>
+                                </div>
+                            </f:if>
+                        </f:for>
+                    </div>
+                </f:then>
+                <f:else>
+                    <f:if condition="{item.curricula}">
+                        <ul class="list-unstyled mb-0">
+                            <f:for each="{item.curricula}" as="curriculum">
+                                <li class="mb-2">
+                                    <f:if condition="{curriculum.document}">
+                                        <f:then>
+                                            <i class="bi bi-file-earmark-pdf text-danger me-2" aria-hidden="true"></i>
+                                            <f:link.action action="downloadCurriculum"
+                                                arguments="{curriculum: curriculum}"
+                                                pluginName="Show" extensionName="Academics"
+                                                pageUid="{detailPid}" target="_blank" rel="noopener">
+                                                {curriculum.title}
+                                            </f:link.action>
+                                        </f:then>
+                                        <f:else>
+                                            <i class="bi bi-journal-text text-primary me-2" aria-hidden="true"></i>
+                                            {curriculum.title}
                                         </f:else>
                                     </f:if>
-                                </div>
-                            </div>
-                        </div>
+                                </li>
+                            </f:for>
+                        </ul>
                     </f:if>
-
-                    <f:if condition="{item.nextSemesterRequirements} || {item.electiveRules} || {item.mobilityRules} || {item.practicalTeachingNote} || {item.studyCompletionRules} || {item.gradingScale} || {item.qualityAssurance}">
-                        <div class="accordion-item">
-                            <h2 class="accordion-header" id="sp-heading-organization-{item.uid}">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                                    data-bs-target="#sp-collapse-organization-{item.uid}" aria-expanded="false"
-                                    aria-controls="sp-collapse-organization-{item.uid}">
-                                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.study_organization" />
-                                </button>
-                            </h2>
-                            <div id="sp-collapse-organization-{item.uid}" class="accordion-collapse collapse"
-                                aria-labelledby="sp-heading-organization-{item.uid}">
-                                <div class="accordion-body">
-                                    <f:if condition="{item.nextSemesterRequirements}">
-                                        <div class="mb-4">
-                                            <h3 class="h5 mb-2">
-                                                <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.next_semester" />
-                                            </h3>
-                                            <f:format.html>{item.nextSemesterRequirements}</f:format.html>
-                                        </div>
-                                    </f:if>
-                                    <f:if condition="{item.electiveRules}">
-                                        <div class="mb-4">
-                                            <h3 class="h5 mb-2">
-                                                <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.elective_rules" />
-                                            </h3>
-                                            <f:format.html>{item.electiveRules}</f:format.html>
-                                        </div>
-                                    </f:if>
-                                    <f:if condition="{item.mobilityRules}">
-                                        <div class="mb-4">
-                                            <h3 class="h5 mb-2">
-                                                <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.mobility" />
-                                            </h3>
-                                            <f:format.html>{item.mobilityRules}</f:format.html>
-                                        </div>
-                                    </f:if>
-                                    <f:if condition="{item.practicalTeachingNote}">
-                                        <div class="mb-4">
-                                            <h3 class="h5 mb-2">
-                                                <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.practical_structure" />
-                                            </h3>
-                                            <f:format.html>{item.practicalTeachingNote}</f:format.html>
-                                        </div>
-                                    </f:if>
-                                    <f:if condition="{item.studyCompletionRules}">
-                                        <div class="mb-4">
-                                            <h3 class="h5 mb-2">
-                                                <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.completion" />
-                                            </h3>
-                                            <f:format.html>{item.studyCompletionRules}</f:format.html>
-                                        </div>
-                                    </f:if>
-                                    <f:if condition="{item.gradingScale}">
-                                        <div class="mb-4">
-                                            <h3 class="h5 mb-2">
-                                                <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.grading_scale" />
-                                            </h3>
-                                            <f:format.html>{item.gradingScale}</f:format.html>
-                                        </div>
-                                    </f:if>
-                                    <f:if condition="{item.qualityAssurance}">
-                                        <div class="mb-4">
-                                            <h3 class="h5 mb-2">
-                                                <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.quality_assurance" />
-                                            </h3>
-                                            <f:format.html>{item.qualityAssurance}</f:format.html>
-                                        </div>
-                                    </f:if>
-                                </div>
-                            </div>
-                        </div>
-                    </f:if>
-
-                    <f:if condition="{item.regulationLinks}">
-                        <div class="accordion-item">
-                            <h2 class="accordion-header" id="sp-heading-regulations-{item.uid}">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                                    data-bs-target="#sp-collapse-regulations-{item.uid}" aria-expanded="false"
-                                    aria-controls="sp-collapse-regulations-{item.uid}">
-                                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.regulations" />
-                                </button>
-                            </h2>
-                            <div id="sp-collapse-regulations-{item.uid}" class="accordion-collapse collapse"
-                                aria-labelledby="sp-heading-regulations-{item.uid}">
-                                <div class="accordion-body">
-                                    <f:format.html>{item.regulationLinks}</f:format.html>
-                                </div>
-                            </div>
-                        </div>
-                    </f:if>
-                </div>
-            </div>
-
-            <!-- Sidebar: Key Data + Contact -->
-            <div class="col-lg-4">
-                <div class="card mb-4">
-                    <div class="card-header d-flex align-items-center">
-                        <i class="bi bi-info-circle me-2" aria-hidden="true"></i>
-                        <h2 class="h6 card-title mb-0 fw-bold">
-                            <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.key_data" />
-                        </h2>
-                    </div>
-                    <div class="list-group list-group-flush">
-                        <f:if condition="{item.studyTypes}">
-                            <div class="list-group-item d-flex justify-content-between align-items-start gap-3">
-                                <span class="text-muted">
-                                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.type_of_study" />
-                                </span>
-                                <span class="fw-bold text-end">
-                                    <f:for each="{item.studyTypes}" as="type" iteration="i">
-                                        {type.title}{f:if(condition: i.isLast, else: ', ')}
-                                    </f:for>
-                                </span>
-                            </div>
-                        </f:if>
-                        <f:if condition="{item.modesOfStudy}">
-                            <div class="list-group-item d-flex justify-content-between align-items-start gap-3">
-                                <span class="text-muted">
-                                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.mode_of_study" />
-                                </span>
-                                <span class="fw-bold text-end">
-                                    <f:for each="{item.modesOfStudy}" as="mode" iteration="i">
-                                        {mode.title}{f:if(condition: i.isLast, else: ', ')}
-                                    </f:for>
-                                </span>
-                            </div>
-                        </f:if>
-                        <f:if condition="{item.durationYears} || {item.durationSemesters} || {item.ectsCredits}">
-                            <div class="list-group-item d-flex justify-content-between align-items-start gap-3">
-                                <span class="text-muted">
-                                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.standard_duration" />
-                                </span>
-                                <span class="fw-bold text-end">
-                                    <f:render partial="Academic/Entities/StudyProgram/Duration" arguments="{item: item}" />
-                                </span>
-                            </div>
-                        </f:if>
-                        <f:if condition="{item.qualificationTitle}">
-                            <div class="list-group-item d-flex justify-content-between align-items-start gap-3">
-                                <span class="text-muted">
-                                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.qualification" />
-                                </span>
-                                <span class="fw-bold text-end">{item.qualificationTitle}</span>
-                            </div>
-                        </f:if>
-                        <f:if condition="{item.languages}">
-                            <div class="list-group-item d-flex justify-content-between align-items-start gap-3">
-                                <span class="text-muted">
-                                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.language_of_instruction" />
-                                </span>
-                                <span class="fw-bold text-end">
-                                    <f:for each="{item.languages}" as="language" iteration="i">
-                                        {language.title}{f:if(condition: i.isLast, else: ', ')}
-                                    </f:for>
-                                </span>
-                            </div>
-                        </f:if>
-                        <f:if condition="{item.organizations}">
-                            <div class="list-group-item d-flex justify-content-between align-items-start gap-3">
-                                <span class="text-muted">
-                                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.departments" />
-                                </span>
-                                <span class="fw-bold text-end">
-                                    <f:for each="{item.organizations}" as="organization" iteration="i">
-                                        <f:if condition="{organization.landingPage}">
-                                            <f:then>
-                                                <f:link.typolink parameter="{organization.landingPage}">
-                                                    {organization.title}
-                                                </f:link.typolink>
-                                            </f:then>
-                                            <f:else>{organization.title}</f:else>
-                                        </f:if>{f:if(condition: i.isLast, else: ', ')}
-                                    </f:for>
-                                </span>
-                            </div>
-                        </f:if>
-                        <f:if condition="{item.startSemesters}">
-                            <div class="list-group-item d-flex justify-content-between align-items-start gap-3">
-                                <span class="text-muted">
-                                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.start" />
-                                </span>
-                                <span class="fw-bold text-end">{item.startSemesters}</span>
-                            </div>
-                        </f:if>
-                        <f:if condition="{item.admissionCategory}">
-                            <div class="list-group-item d-flex justify-content-between align-items-start gap-3">
-                                <span class="text-muted">
-                                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.admission_category" />
-                                </span>
-                                <span class="fw-bold text-end">{item.admissionCategory}</span>
-                            </div>
-                        </f:if>
-                        <f:if condition="{item.applicationPeriods}">
-                            <div class="list-group-item">
-                                <div class="text-muted mb-1">
-                                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.application_period" />
-                                </div>
-                                <f:format.html>{item.applicationPeriods}</f:format.html>
-                            </div>
-                        </f:if>
-                        <f:if condition="{item.feesText}">
-                            <div class="list-group-item">
-                                <div class="text-muted mb-1">
-                                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.costs" />
-                                </div>
-                                <f:format.html>{item.feesText}</f:format.html>
-                            </div>
-                        </f:if>
-                        <f:if condition="{item.accreditations}">
-                            <div class="list-group-item">
-                                <div class="text-muted mb-1">
-                                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.accreditation" />
-                                </div>
-                                <f:format.html>{item.accreditations}</f:format.html>
-                            </div>
-                        </f:if>
-                    </div>
-                </div>
-
-                <f:if condition="{item.programCoordinator}">
-                    <div class="card mb-4">
-                        <div class="card-header d-flex align-items-center">
-                            <i class="bi bi-chat-dots me-2" aria-hidden="true"></i>
-                            <h2 class="h6 card-title mb-0 fw-bold">
-                                <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.contacts" />
-                            </h2>
-                        </div>
-                        <div class="card-body">
-                            <div class="small text-muted mb-1">
-                                <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.coordinator" />
-                            </div>
-                            <div class="fw-bold">{item.programCoordinator.fullName}</div>
-                            <f:if condition="{item.programCoordinator.contactEmail}">
-                                <div class="small">
-                                    <i class="bi bi-envelope me-1"></i>
-                                    <a href="mailto:{item.programCoordinator.contactEmail}">{item.programCoordinator.contactEmail}</a>
-                                </div>
-                            </f:if>
-                            <f:if condition="{item.programCoordinator.phoneOffice}">
-                                <div class="small">
-                                    <i class="bi bi-telephone me-1"></i>{item.programCoordinator.phoneOffice}
-                                </div>
-                            </f:if>
-                        </div>
-                    </div>
-                </f:if>
-            </div>
+                </f:else>
+            </f:if>
         </div>
-    </div>
+    </f:if>
+
+    <!-- Study Organization -->
+    <f:if condition="{item.nextSemesterRequirements} || {item.electiveRules} || {item.mobilityRules} || {item.practicalTeachingNote} || {item.studyCompletionRules} || {item.gradingScale} || {item.qualityAssurance}">
+        <div class="mb-5">
+            <h3 class="mb-4">
+                <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.study_organization" />
+            </h3>
+            <f:if condition="{item.nextSemesterRequirements}">
+                <div class="mb-4">
+                    <h5 class="mb-2">
+                        <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.next_semester" />
+                    </h5>
+                    <f:format.html>{item.nextSemesterRequirements}</f:format.html>
+                </div>
+            </f:if>
+            <f:if condition="{item.electiveRules}">
+                <div class="mb-4">
+                    <h5 class="mb-2">
+                        <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.elective_rules" />
+                    </h5>
+                    <f:format.html>{item.electiveRules}</f:format.html>
+                </div>
+            </f:if>
+            <f:if condition="{item.mobilityRules}">
+                <div class="mb-4">
+                    <h5 class="mb-2">
+                        <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.mobility" />
+                    </h5>
+                    <f:format.html>{item.mobilityRules}</f:format.html>
+                </div>
+            </f:if>
+            <f:if condition="{item.practicalTeachingNote}">
+                <div class="mb-4">
+                    <h5 class="mb-2">
+                        <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.practical_structure" />
+                    </h5>
+                    <f:format.html>{item.practicalTeachingNote}</f:format.html>
+                </div>
+            </f:if>
+            <f:if condition="{item.studyCompletionRules}">
+                <div class="mb-4">
+                    <h5 class="mb-2">
+                        <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.completion" />
+                    </h5>
+                    <f:format.html>{item.studyCompletionRules}</f:format.html>
+                </div>
+            </f:if>
+            <f:if condition="{item.gradingScale}">
+                <div class="mb-4">
+                    <h5 class="mb-2">
+                        <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.grading_scale" />
+                    </h5>
+                    <f:format.html>{item.gradingScale}</f:format.html>
+                </div>
+            </f:if>
+            <f:if condition="{item.qualityAssurance}">
+                <div class="mb-4">
+                    <h5 class="mb-2">
+                        <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.quality_assurance" />
+                    </h5>
+                    <f:format.html>{item.qualityAssurance}</f:format.html>
+                </div>
+            </f:if>
+        </div>
+    </f:if>
+
+    <!-- Career Opportunities -->
+    <f:if condition="{item.professionalStatus}">
+        <div class="mb-5">
+            <h3 class="mb-4">
+                <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.professional_status" />
+            </h3>
+            <f:format.html>{item.professionalStatus}</f:format.html>
+        </div>
+    </f:if>
+
+    <!-- Regulations -->
+    <f:if condition="{item.regulationLinks}">
+        <div class="mb-5">
+            <h3 class="mb-4">
+                <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.regulations" />
+            </h3>
+            <f:format.html>{item.regulationLinks}</f:format.html>
+        </div>
+    </f:if>
 </div>
 
 </html>

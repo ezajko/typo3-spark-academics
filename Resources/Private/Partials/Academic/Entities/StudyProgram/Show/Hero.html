@@ -1,0 +1,32 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:if condition="{item}">
+    <section class="hero hero-xs bg-primary text-white hero-pageheader">
+        <div class="hero-content container">
+            <div class="row align-items-center">
+                <div class="col-lg-8 text-start">
+                    <f:if condition="{item.studyCycle}">
+                        <span class="badge bg-white text-primary mb-2">{item.studyCycle.title}</span>
+                    </f:if>
+                    <f:if condition="!{item.isActive}">
+                        <span class="badge bg-warning text-dark mb-2">
+                            <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.inactive_badge" />
+                        </span>
+                    </f:if>
+                    <h1 class="hero-title mb-2">{item.title}</h1>
+                    <f:if condition="{item.qualificationTitle}">
+                        <p class="hero-subtitle text-white-50 mb-0">{item.qualificationTitle}</p>
+                    </f:if>
+                </div>
+                <f:if condition="{item.programWebsite}">
+                    <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+                        <f:link.typolink parameter="{item.programWebsite}"
+                            class="btn btn-light text-primary fw-bold px-4 py-2">
+                            <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.program_website" />
+                        </f:link.typolink>
+                    </div>
+                </f:if>
+            </div>
+        </div>
+    </section>
+</f:if>
+</html>

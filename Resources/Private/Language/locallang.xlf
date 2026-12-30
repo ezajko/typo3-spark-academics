@@ -555,6 +555,15 @@
 			<trans-unit id="studyprogram.program_profile">
 				<source>Program Profile</source>
 			</trans-unit>
+			<trans-unit id="studyprogram.at_a_glance">
+				<source>Programme at a glance</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.documents">
+				<source>Documents</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.contact_widget">
+				<source>Contact and advising</source>
+			</trans-unit>
 			<trans-unit id="studyprogram.program_objectives">
 				<source>Educational objectives</source>
 			</trans-unit>

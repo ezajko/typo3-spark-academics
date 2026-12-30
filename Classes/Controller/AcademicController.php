@@ -372,6 +372,8 @@ class AcademicController extends ActionController
         }
 
         $this->view->assign('item', $item);
+        $documents = $this->collectStudyProgramDocuments($item);
+        $this->view->assign('documents', $documents);
         $this->view->assign('entityType', $entityType);
         $this->view->assign('detailPid', $this->resolveDetailPid($entityType, $this->settings));
         $this->view->assign('personDetailPid', $this->resolveDetailPid('Person'));
@@ -379,6 +381,35 @@ class AcademicController extends ActionController
         $this->view->assign('settings', $this->settings);
 
         return $this->htmlResponse();
+    }
+
+    /**
+     * Collect curriculum documents of a study program for the sidebar.
+     *
+     * @return array<int, Curriculum>
+     */
+    protected function collectStudyProgramDocuments(?object $item): array
+    {
+        if (!$item instanceof StudyProgram) {
+            return [];
+        }
+
+        $documents = [];
+        foreach ($item->getVersions() ?? [] as $version) {
+            foreach ($version->getCurricula() ?? [] as $curriculum) {
+                if ($curriculum->getDocument() !== null) {
+                    $documents[$curriculum->getUid()] = $curriculum;
+                }
+            }
+        }
+        if ($documents === []) {
+            foreach ($item->getCurricula() ?? [] as $curriculum) {
+                if ($curriculum->getDocument() !== null) {
+                    $documents[$curriculum->getUid()] = $curriculum;
+                }
+            }
+        }
+        return array_values($documents);
     }
 
     /**

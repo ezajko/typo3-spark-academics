@@ -555,6 +555,9 @@
 			<trans-unit id="studyprogram.program_profile">
 				<source>Program Profile</source>
 			</trans-unit>
+			<trans-unit id="studyprogram.program_objectives">
+				<source>Educational objectives</source>
+			</trans-unit>
 			<trans-unit id="studyprogram.program_structure">
 				<source>Program Structure</source>
 			</trans-unit>
@@ -647,6 +650,9 @@
 			</trans-unit>
 			<trans-unit id="studyprogram.duration_format">
 				<source>%1$s years (%2$s semesters) · %3$s ECTS</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.duration_format_no_ects">
+				<source>%1$s years (%2$s semesters)</source>
 			</trans-unit>
 			<trans-unit id="fe.study_cycle">
 				<source>Study Cycle</source>

@@ -1,0 +1,27 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:if condition="{item.durationYears} && {item.durationSemesters} && {item.ectsCredits}">
+    <f:then>
+        <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.duration_format"
+            arguments="{0: item.durationYears, 1: item.durationSemesters, 2: item.ectsCredits}" />
+    </f:then>
+    <f:else>
+        <f:if condition="{item.durationYears} && {item.durationSemesters}">
+            <f:then>
+                <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.duration_format_no_ects"
+                    arguments="{0: item.durationYears, 1: item.durationSemesters}" />
+            </f:then>
+            <f:else>
+                <f:if condition="{item.durationSemesters}">
+                    {item.durationSemesters} <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.semesters" />
+                </f:if>
+                <f:if condition="{item.durationYears}">
+                    <f:if condition="{item.durationSemesters}"> </f:if>{item.durationYears} <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.years" />
+                </f:if>
+                <f:if condition="{item.ectsCredits}">
+                    <f:if condition="{item.durationYears} || {item.durationSemesters}"> · </f:if>{item.ectsCredits} ECTS
+                </f:if>
+            </f:else>
+        </f:if>
+    </f:else>
+</f:if>
+</html>

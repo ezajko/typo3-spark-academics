@@ -70,7 +70,7 @@
             <!-- Main Content -->
             <div class="col-lg-8">
                 <div class="accordion" id="studyProgramAccordion-{item.uid}">
-                    <f:if condition="{item.programObjectives}">
+                    <f:if condition="{item.description} || {item.programObjectives}">
                         <div class="accordion-item">
                             <h2 class="accordion-header" id="sp-heading-profile-{item.uid}">
                                 <button class="accordion-button" type="button" data-bs-toggle="collapse"
@@ -82,7 +82,15 @@
                             <div id="sp-collapse-profile-{item.uid}" class="accordion-collapse collapse show"
                                 aria-labelledby="sp-heading-profile-{item.uid}">
                                 <div class="accordion-body">
-                                    <f:format.html>{item.programObjectives}</f:format.html>
+                                    <f:if condition="{item.description}">
+                                        <p class="mb-4">{item.description}</p>
+                                    </f:if>
+                                    <f:if condition="{item.programObjectives}">
+                                        <h3 class="h5 mb-3">
+                                            <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.program_objectives" />
+                                        </h3>
+                                        <f:format.html>{item.programObjectives}</f:format.html>
+                                    </f:if>
                                 </div>
                             </div>
                         </div>
@@ -169,10 +177,11 @@
                             <div id="sp-collapse-structure-{item.uid}" class="accordion-collapse collapse"
                                 aria-labelledby="sp-heading-structure-{item.uid}">
                                 <div class="accordion-body">
-                                    <p class="mb-4">
-                                        <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.duration_format"
-                                            arguments="{0: item.durationYears, 1: item.durationSemesters, 2: item.ectsCredits}" />
-                                    </p>
+                                    <f:if condition="{item.durationYears} || {item.durationSemesters} || {item.ectsCredits}">
+                                        <p class="mb-4">
+                                            <f:render partial="Academic/Entities/StudyProgram/Duration" arguments="{item: item}" />
+                                        </p>
+                                    </f:if>
 
                                     <f:if condition="{item.versions}">
                                         <f:then>
@@ -443,15 +452,16 @@
                                 </span>
                             </div>
                         </f:if>
-                        <div class="list-group-item d-flex justify-content-between align-items-start gap-3">
-                            <span class="text-muted">
-                                <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.standard_duration" />
-                            </span>
-                            <span class="fw-bold text-end">
-                                <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.duration_format"
-                                    arguments="{0: item.durationYears, 1: item.durationSemesters, 2: item.ectsCredits}" />
-                            </span>
-                        </div>
+                        <f:if condition="{item.durationYears} || {item.durationSemesters} || {item.ectsCredits}">
+                            <div class="list-group-item d-flex justify-content-between align-items-start gap-3">
+                                <span class="text-muted">
+                                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.standard_duration" />
+                                </span>
+                                <span class="fw-bold text-end">
+                                    <f:render partial="Academic/Entities/StudyProgram/Duration" arguments="{item: item}" />
+                                </span>
+                            </div>
+                        </f:if>
                         <f:if condition="{item.qualificationTitle}">
                             <div class="list-group-item d-flex justify-content-between align-items-start gap-3">
                                 <span class="text-muted">

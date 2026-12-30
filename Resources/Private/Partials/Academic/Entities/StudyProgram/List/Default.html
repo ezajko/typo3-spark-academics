@@ -46,18 +46,24 @@
                             </f:if>
                         </div>
                         <div class="col-md-4 text-md-end mt-3 mt-md-0">
-                            <div class="d-flex justify-content-md-end gap-3 mb-3">
-                                <div class="text-center px-3 border-end">
-                                    <span class="d-block fw-bold fs-5">{item.durationYears}</span>
-                                    <small class="text-muted">
-                                        <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.years" />
-                                    </small>
+                            <f:if condition="{item.durationYears} || {item.ectsCredits}">
+                                <div class="d-flex justify-content-md-end gap-3 mb-3">
+                                    <f:if condition="{item.durationYears}">
+                                        <div class="text-center px-3 {f:if(condition: '{item.ectsCredits}', then: 'border-end')}">
+                                            <span class="d-block fw-bold fs-5">{item.durationYears}</span>
+                                            <small class="text-muted">
+                                                <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.years" />
+                                            </small>
+                                        </div>
+                                    </f:if>
+                                    <f:if condition="{item.ectsCredits}">
+                                        <div class="text-center px-3">
+                                            <span class="d-block fw-bold fs-5">{item.ectsCredits}</span>
+                                            <small class="text-muted">ECTS</small>
+                                        </div>
+                                    </f:if>
                                 </div>
-                                <div class="text-center px-3">
-                                    <span class="d-block fw-bold fs-5">{item.ectsCredits}</span>
-                                    <small class="text-muted">ECTS</small>
-                                </div>
-                            </div>
+                            </f:if>
                             <f:if condition="{item.landingPage}">
                                 <f:then>
                                     <f:link.typolink parameter="{item.landingPage}"

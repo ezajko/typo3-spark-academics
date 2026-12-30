@@ -21,21 +21,11 @@
                         </div>
 
                         <h5 class="card-title mb-2">
-                            <f:if condition="{item.landingPage}">
-                                <f:then>
-                                    <f:link.typolink parameter="{item.landingPage}"
-                                        class="text-decoration-none text-body stretched-link">
-                                        {item.title}
-                                    </f:link.typolink>
-                                </f:then>
-                                <f:else>
-                                    <f:link.action action="show" arguments="{organization: item}" pageUid="{detailPid}"
-                                        pluginName="Show" extensionName="Academics"
-                                        class="text-decoration-none text-body stretched-link">
-                                        {item.title}
-                                    </f:link.action>
-                                </f:else>
-                            </f:if>
+                            <f:link.action action="show" arguments="{organization: item}" pageUid="{detailPid}"
+                                pluginName="Show" extensionName="Academics"
+                                class="text-decoration-none text-body stretched-link">
+                                {item.title}
+                            </f:link.action>
                         </h5>
 
                         <f:if condition="{item.parent}">

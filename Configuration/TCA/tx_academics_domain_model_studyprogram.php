@@ -38,7 +38,7 @@ return [
         '1' => [
             'showitem' => '
                 --div--;General,
-                    hidden, landing_page, is_active, title, acronym, uuid, summary, description, program_website,
+                    hidden, landing_page, is_active, title, acronym, slug, uuid, summary, description, program_website,
                 --div--;Organization,
                     organizations, study_cycle, scientific_field, study_types, modes_of_study, languages,
                 --div--;Details,
@@ -154,6 +154,22 @@ return [
                 'type' => 'input',
                 'size' => 30,
                 'eval' => 'trim,required'
+            ],
+        ],
+        'slug' => [
+            'exclude' => true,
+            'label' => 'URL Slug',
+            'config' => [
+                'type' => 'slug',
+                'generatorOptions' => [
+                    'fields' => ['title'],
+                    'replacements' => [
+                        '/' => '-',
+                    ],
+                ],
+                'fallbackCharacter' => '-',
+                'eval' => 'unique',
+                'default' => '',
             ],
         ],
         'acronym' => [

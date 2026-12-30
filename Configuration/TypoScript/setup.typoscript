@@ -45,6 +45,10 @@ plugin.tx_academics_list {
             organizationType = 0
             academicRank = 0
             studyCycle = 0
+            studyType = 0
+            modeOfStudy = 0
+            language = 0
+            isActive =
             courseCategory = 0
             projectStatus = 0
             projectType = 0

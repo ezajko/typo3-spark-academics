@@ -852,6 +852,118 @@
 				<source>%1$s years (%2$s semesters) · %3$s ECTS</source>
 				<target>%1$s godine (%2$s semestara) · %3$s ECTS</target>
 			</trans-unit>
+			<trans-unit id="fe.study_cycle">
+				<source>Study Cycle</source>
+				<target>Ciklus studija</target>
+			</trans-unit>
+			<trans-unit id="fe.study_type">
+				<source>Study Type</source>
+				<target>Tip studija</target>
+			</trans-unit>
+			<trans-unit id="fe.mode_of_study">
+				<source>Mode of Study</source>
+				<target>Način studiranja</target>
+			</trans-unit>
+			<trans-unit id="fe.language">
+				<source>Language</source>
+				<target>Jezik</target>
+			</trans-unit>
+			<trans-unit id="fe.status">
+				<source>Status</source>
+				<target>Status</target>
+			</trans-unit>
+			<trans-unit id="fe.active">
+				<source>Active</source>
+				<target>Aktivni</target>
+			</trans-unit>
+			<trans-unit id="fe.inactive">
+				<source>Inactive / Historical</source>
+				<target>Neaktivni / historijski</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.filter.search_placeholder">
+				<source>Search study programmes...</source>
+				<target>Pretraži studijske programe...</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.inactive_badge">
+				<source>Inactive / historical programme</source>
+				<target>Neaktivan / historijski program</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.inactive_notice">
+				<source>Inactive / historical study programme — enrolment is closed.</source>
+				<target>Neaktivan / historijski studijski program — upis nije aktivan.</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.back_to_archive">
+				<source>Back to programme archive</source>
+				<target>Nazad na arhivu programa</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.decision_body">
+				<source>Decision Body</source>
+				<target>Donositelj odluke</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.decision_number">
+				<source>Decision Number</source>
+				<target>Broj odluke</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.decision_date">
+				<source>Decision Date</source>
+				<target>Datum odluke</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.valid_to">
+				<source>Valid to</source>
+				<target>Važi do</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.change_type">
+				<source>Change Type</source>
+				<target>Vrsta promjene</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.change_percentage">
+				<source>Change Percentage</source>
+				<target>Procenat promjene</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.decision_body_values.senate">
+				<source>Senate</source>
+				<target>Senat</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.decision_body_values.faculty_council">
+				<source>Faculty Council</source>
+				<target>Vijeće fakulteta</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.decision_body_values.other">
+				<source>Other</source>
+				<target>Ostalo</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.status_values.draft">
+				<source>Draft</source>
+				<target>Nacrt</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.status_values.adopted">
+				<source>Adopted</source>
+				<target>Usvojen</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.status_values.active">
+				<source>Active</source>
+				<target>Aktivan</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.status_values.archived">
+				<source>Archived</source>
+				<target>Arhiviran</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.change_type_values.new">
+				<source>New study programme</source>
+				<target>Novi studijski program</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.change_type_values.modification">
+				<source>Change / amendment</source>
+				<target>Izmjena / dopuna</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.change_type_values.modernization">
+				<source>Regular modernization</source>
+				<target>Redovna modernizacija</target>
+			</trans-unit>
+			<trans-unit id="studyprogram.change_type_values.other">
+				<source>Other</source>
+				<target>Ostalo</target>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

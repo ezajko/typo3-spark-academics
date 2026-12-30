@@ -43,7 +43,7 @@ routeEnhancers:
       program:
         type: PersistedAliasMapper
         tableName: tx_academics_domain_model_studyprogram
-        routeFieldName: title
+        routeFieldName: slug
         languageAware: true
       project:
         type: PersistedAliasMapper

@@ -10,6 +10,11 @@
                         <f:if condition="{item.studyCycle}">
                             <span class="badge bg-white text-primary mb-2">{item.studyCycle.title}</span>
                         </f:if>
+                        <f:if condition="!{item.isActive}">
+                            <span class="badge bg-warning text-dark mb-2">
+                                <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.inactive_badge" />
+                            </span>
+                        </f:if>
                         <h1 class="hero-title mb-2">{item.title}</h1>
                         <f:if condition="{item.qualificationTitle}">
                             <p class="hero-subtitle text-white-50 mb-0">{item.qualificationTitle}</p>
@@ -29,6 +34,34 @@
     </div>
 
     <div class="container py-4 py-lg-5">
+        <f:if condition="{item.isActive}">
+            <f:if condition="{settings.listPid}">
+                <div class="mb-3">
+                    <f:link.action action="list" pageUid="{settings.listPid}" extensionName="Academics" pluginName="List"
+                        class="btn btn-outline-secondary btn-sm">
+                        <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>
+                        <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:fe.back_to_list" />
+                    </f:link.action>
+                </div>
+            </f:if>
+        </f:if>
+        <f:if condition="!{item.isActive}">
+            <div class="alert alert-warning d-flex align-items-start gap-2" role="alert">
+                <i class="bi bi-exclamation-triangle-fill mt-1" aria-hidden="true"></i>
+                <div>
+                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.inactive_notice" />
+                </div>
+            </div>
+            <f:if condition="{settings.archivePid}">
+                <div class="mb-3">
+                    <f:link.typolink parameter="{settings.archivePid}" class="btn btn-outline-secondary btn-sm">
+                        <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>
+                        <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.back_to_archive" />
+                    </f:link.typolink>
+                </div>
+            </f:if>
+        </f:if>
+
         <f:if condition="{item.summary}">
             <p class="lead mb-4">{item.summary}</p>
         </f:if>
@@ -152,12 +185,71 @@
                                                                 <f:then>{version.academicYear}</f:then>
                                                                 <f:else>
                                                                     <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.version_status" />:
-                                                                    {version.status}
+                                                                    <f:translate
+                                                                        key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.status_values.{version.status}"
+                                                                        default="{version.status}" />
                                                                 </f:else>
                                                             </f:if>
                                                         </span>
                                                     </div>
                                                     <div class="card-body">
+                                                        <f:if condition="{version.decisionBody} || {version.decisionNumber} || {version.decisionDate} || {version.validFrom} || {version.validTo} || {version.changeType} || {version.changePercentage}">
+                                                            <dl class="row small mb-3">
+                                                                <f:if condition="{version.decisionBody}">
+                                                                    <dt class="col-sm-4 text-muted">
+                                                                        <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.decision_body" />
+                                                                    </dt>
+                                                                    <dd class="col-sm-8">
+                                                                        <f:translate
+                                                                            key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.decision_body_values.{version.decisionBody}"
+                                                                            default="{version.decisionBody}" />
+                                                                    </dd>
+                                                                </f:if>
+                                                                <f:if condition="{version.decisionNumber}">
+                                                                    <dt class="col-sm-4 text-muted">
+                                                                        <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.decision_number" />
+                                                                    </dt>
+                                                                    <dd class="col-sm-8">{version.decisionNumber}</dd>
+                                                                </f:if>
+                                                                <f:if condition="{version.decisionDate}">
+                                                                    <dt class="col-sm-4 text-muted">
+                                                                        <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.decision_date" />
+                                                                    </dt>
+                                                                    <dd class="col-sm-8">
+                                                                        <f:format.date format="d.m.Y">{version.decisionDate}</f:format.date>
+                                                                    </dd>
+                                                                </f:if>
+                                                                <f:if condition="{version.changeType}">
+                                                                    <dt class="col-sm-4 text-muted">
+                                                                        <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.change_type" />
+                                                                    </dt>
+                                                                    <dd class="col-sm-8">
+                                                                        <f:translate
+                                                                            key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.change_type_values.{version.changeType}"
+                                                                            default="{version.changeType}" />
+                                                                        <f:if condition="{version.changePercentage}">
+                                                                            (<f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.change_percentage" />: {version.changePercentage}%)
+                                                                        </f:if>
+                                                                    </dd>
+                                                                </f:if>
+                                                                <f:if condition="{version.validFrom}">
+                                                                    <dt class="col-sm-4 text-muted">
+                                                                        <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.valid_from" />
+                                                                    </dt>
+                                                                    <dd class="col-sm-8">
+                                                                        <f:format.date format="d.m.Y">{version.validFrom}</f:format.date>
+                                                                    </dd>
+                                                                </f:if>
+                                                                <f:if condition="{version.validTo}">
+                                                                    <dt class="col-sm-4 text-muted">
+                                                                        <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.valid_to" />
+                                                                    </dt>
+                                                                    <dd class="col-sm-8">
+                                                                        <f:format.date format="d.m.Y">{version.validTo}</f:format.date>
+                                                                    </dd>
+                                                                </f:if>
+                                                            </dl>
+                                                        </f:if>
                                                         <f:if condition="{version.changeSummary}">
                                                             <f:format.html>{version.changeSummary}</f:format.html>
                                                         </f:if>

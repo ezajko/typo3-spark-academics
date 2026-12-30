@@ -1,11 +1,12 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
 <!--
     StudyProgram Frontend Filter
-    Filter by organization, study cycle, type, mode, language
+    Filter by organization, study cycle, type, mode, language, active status
     Author: Ernedin Zajko <ezajko@root.ba>
 -->
+<f:variable name="allLabel"><f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:fe.all" /></f:variable>
 
-<div class="spark-academics-filter mb-4 p-4 bg-body-tertiary rounded">
+<div class="spark-academics-filter mb-4 p-4 bg-body-tertiary">
     <button class="btn btn-outline-secondary w-100 d-md-none mb-3" type="button" data-bs-toggle="collapse"
         data-bs-target="#academicsFilterCollapse" aria-expanded="false" aria-controls="academicsFilterCollapse">
         <i class="bi bi-funnel me-2" aria-hidden="true"></i>
@@ -17,56 +18,106 @@
 
         <!-- Search Field -->
         <f:if condition="{settings.view.frontendFilter.showSearch}">
-            <div class="col-md-3">
-                <label for="filter-search" class="form-label fw-bold">Search</label>
+            <div class="col-lg-3 col-md-6">
+                <label for="filter-search" class="form-label fw-bold">
+                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:fe.search" />
+                </label>
                 <f:form.textfield name="filter[search]" id="filter-search" value="{filter.search}" class="form-control"
-                    placeholder="Program title..." />
+                    placeholder="{f:translate(key: 'LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.filter.search_placeholder')}" />
             </div>
         </f:if>
 
         <!-- Filter Dropdowns -->
         <f:if condition="{settings.view.frontendFilter.showFilters}">
+            <!-- Organization Filter -->
+            <f:if condition="{availableOrganizations}">
+                <div class="col-lg-2 col-md-4">
+                    <label for="filter-org" class="form-label fw-bold">
+                        <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:fe.organization" />
+                    </label>
+                    <f:form.select name="filter[organization]" id="filter-org" options="{availableOrganizations}"
+                        optionValueField="uid" optionLabelField="title" prependOptionLabel="{allLabel}"
+                        prependOptionValue="" value="{filter.organization}" class="form-select" />
+                </div>
+            </f:if>
+
             <!-- Study Cycle Filter -->
             <f:if condition="{availableCycles}">
-                <div class="col-md-2">
-                    <label for="filter-cycle" class="form-label fw-bold">Study Cycle</label>
+                <div class="col-lg-2 col-md-4">
+                    <label for="filter-cycle" class="form-label fw-bold">
+                        <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:fe.study_cycle" />
+                    </label>
                     <f:form.select name="filter[studyCycle]" id="filter-cycle" options="{availableCycles}"
-                        optionValueField="uid" optionLabelField="title" prependOptionLabel="-- All --"
+                        optionValueField="uid" optionLabelField="title" prependOptionLabel="{allLabel}"
                         prependOptionValue="" value="{filter.studyCycle}" class="form-select" />
                 </div>
             </f:if>
 
             <!-- Study Type Filter -->
             <f:if condition="{availableStudyTypes}">
-                <div class="col-md-2">
-                    <label for="filter-type" class="form-label fw-bold">Study Type</label>
+                <div class="col-lg-2 col-md-4">
+                    <label for="filter-type" class="form-label fw-bold">
+                        <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:fe.study_type" />
+                    </label>
                     <f:form.select name="filter[studyType]" id="filter-type" options="{availableStudyTypes}"
-                        optionValueField="uid" optionLabelField="title" prependOptionLabel="-- All --"
+                        optionValueField="uid" optionLabelField="title" prependOptionLabel="{allLabel}"
                         prependOptionValue="" value="{filter.studyType}" class="form-select" />
                 </div>
             </f:if>
 
             <!-- Mode of Study Filter -->
             <f:if condition="{availableModes}">
-                <div class="col-md-2">
-                    <label for="filter-mode" class="form-label fw-bold">Mode</label>
+                <div class="col-lg-2 col-md-4">
+                    <label for="filter-mode" class="form-label fw-bold">
+                        <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:fe.mode_of_study" />
+                    </label>
                     <f:form.select name="filter[modeOfStudy]" id="filter-mode" options="{availableModes}"
-                        optionValueField="uid" optionLabelField="title" prependOptionLabel="-- All --"
+                        optionValueField="uid" optionLabelField="title" prependOptionLabel="{allLabel}"
                         prependOptionValue="" value="{filter.modeOfStudy}" class="form-select" />
                 </div>
             </f:if>
+
+            <!-- Language Filter -->
+            <f:if condition="{availableLanguages}">
+                <div class="col-lg-2 col-md-4">
+                    <label for="filter-language" class="form-label fw-bold">
+                        <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:fe.language" />
+                    </label>
+                    <f:form.select name="filter[language]" id="filter-language" options="{availableLanguages}"
+                        optionValueField="uid" optionLabelField="title" prependOptionLabel="{allLabel}"
+                        prependOptionValue="" value="{filter.language}" class="form-select" />
+                </div>
+            </f:if>
+
+            <!-- Active Status Filter -->
+            <div class="col-lg-2 col-md-4">
+                <label for="filter-status" class="form-label fw-bold">
+                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:fe.status" />
+                </label>
+                <f:form.select name="filter[isActive]" id="filter-status" value="{filter.isActive}" class="form-select">
+                    <f:form.select.option value="">{allLabel}</f:form.select.option>
+                    <f:form.select.option value="1">
+                        <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:fe.active" />
+                    </f:form.select.option>
+                    <f:form.select.option value="0">
+                        <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:fe.inactive" />
+                    </f:form.select.option>
+                </f:form.select>
+            </div>
         </f:if>
 
         <!-- Submit Button -->
-        <div class="col-md-2 d-flex align-items-end">
-            <f:form.submit value="Filter" class="btn btn-primary w-100" />
+        <div class="col-lg-2 col-md-4 d-flex align-items-end">
+            <f:form.submit value="{f:translate(key: 'LLL:EXT:academics/Resources/Private/Language/locallang.xlf:fe.filter')}" class="btn btn-primary w-100" />
         </div>
 
         <!-- Reset Button -->
         <f:if condition="{settings.view.frontendFilter.showReset}">
-            <div class="col-md-auto d-flex align-items-end">
+            <div class="col-lg-auto col-md-4 d-flex align-items-end">
                 <f:link.action action="list" extensionName="Academics" pluginName="List"
-                    class="btn btn-outline-secondary">Reset</f:link.action>
+                    class="btn btn-outline-secondary">
+                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:fe.reset" />
+                </f:link.action>
             </div>
         </f:if>
     </f:form>

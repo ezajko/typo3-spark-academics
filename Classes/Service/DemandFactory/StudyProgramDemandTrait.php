@@ -48,18 +48,23 @@ trait StudyProgramDemandTrait
         }
         
         // Study Type filter
-        if (!empty($filter['studyType'])) {
-            $demand->setStudyType((int)$filter['studyType']);
+        if (!empty($filter['studyType']) || !empty($filter['study_type'])) {
+            $demand->setStudyType((int)($filter['studyType'] ?? $filter['study_type']));
         }
         
         // Mode of Study filter
-        if (!empty($filter['modeOfStudy'])) {
-            $demand->setModeOfStudy((int)$filter['modeOfStudy']);
+        if (!empty($filter['modeOfStudy']) || !empty($filter['mode_of_study'])) {
+            $demand->setModeOfStudy((int)($filter['modeOfStudy'] ?? $filter['mode_of_study']));
         }
         
         // Language filter
         if (!empty($filter['language'])) {
             $demand->setLanguage((int)$filter['language']);
+        }
+
+        // Active/inactive filter (explicit "0" must be applied, not skipped)
+        if (isset($filter['isActive']) && $filter['isActive'] !== '') {
+            $demand->setIsActive((bool)$filter['isActive']);
         }
         
         // Selected Study Programs (explicit selection from FlexForm group field)

@@ -1,8 +1,10 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
 
-<div class="mb-4">
-    <f:render partial="Academic/Filter/StudyProgram" arguments="{_all}" />
-</div>
+<f:if condition="!{settings.view.frontendFilter.enabled}">
+    <div class="mb-4">
+        <f:render partial="Academic/Entities/StudyProgram/List/Filter" arguments="{_all}" />
+    </div>
+</f:if>
 
 <div class="row row-cols-1 row-cols-lg-2 g-4">
     <f:for each="{items}" as="item">
@@ -13,6 +15,11 @@
                         <div class="col-md-8">
                             <f:if condition="{item.studyCycle}">
                                 <span class="badge bg-primary mb-2">{item.studyCycle.title}</span>
+                            </f:if>
+                            <f:if condition="!{item.isActive}">
+                                <span class="badge bg-warning text-dark mb-2">
+                                    <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.inactive_badge" />
+                                </span>
                             </f:if>
                             <h3 class="card-title mb-2">
                                 <f:if condition="{item.landingPage}">

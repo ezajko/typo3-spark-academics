@@ -48,6 +48,11 @@ class StudyProgramDemand extends AbstractDemand
      */
     protected int $language = 0;
 
+    /**
+     * Filter by active/inactive status (null = all)
+     */
+    protected ?bool $isActive = null;
+
     // =========================================================================
     // Organization
     // =========================================================================
@@ -124,6 +129,21 @@ class StudyProgramDemand extends AbstractDemand
     }
 
     // =========================================================================
+    // Active Status
+    // =========================================================================
+
+    public function getIsActive(): ?bool
+    {
+        return $this->isActive;
+    }
+
+    public function setIsActive(?bool $isActive): self
+    {
+        $this->isActive = $isActive;
+        return $this;
+    }
+
+    // =========================================================================
     // AbstractDemand Implementation
     // =========================================================================
 
@@ -133,7 +153,8 @@ class StudyProgramDemand extends AbstractDemand
             || $this->studyCycle > 0
             || $this->studyType > 0
             || $this->modeOfStudy > 0
-            || $this->language > 0;
+            || $this->language > 0
+            || $this->isActive !== null;
     }
 
     public function getFilterProperties(): array
@@ -154,6 +175,9 @@ class StudyProgramDemand extends AbstractDemand
         }
         if ($this->language > 0) {
             $filters['languages'] = $this->language; // M:N
+        }
+        if ($this->isActive !== null) {
+            $filters['isActive'] = $this->isActive;
         }
         
         return $filters;

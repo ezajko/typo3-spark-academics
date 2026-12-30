@@ -4,17 +4,22 @@
         <div class="col">
             <div class="card h-100">
                 <div class="card-body">
+                    <f:if condition="!{item.isActive}">
+                        <span class="badge bg-warning text-dark mb-2">
+                            <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:studyprogram.inactive_badge" />
+                        </span>
+                    </f:if>
                     <h5 class="card-title">{item.title}</h5>
                     <f:if condition="{item.landingPage}">
                         <f:then>
                             <f:link.typolink parameter="{item.landingPage}" class="btn btn-primary btn-sm mt-3">
-                                Read more
+                                <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:fe.read_more" />
                             </f:link.typolink>
                         </f:then>
                         <f:else>
                             <f:link.action action="show" arguments="{studyProgram: item}" pageUid="{detailPid}"
                                 pluginName="Show" extensionName="Academics" class="btn btn-primary btn-sm mt-3">
-                                Read more
+                                <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:fe.read_more" />
                             </f:link.action>
                         </f:else>
                     </f:if>

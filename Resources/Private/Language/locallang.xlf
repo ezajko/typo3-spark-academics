@@ -648,6 +648,90 @@
 			<trans-unit id="studyprogram.duration_format">
 				<source>%1$s years (%2$s semesters) · %3$s ECTS</source>
 			</trans-unit>
+			<trans-unit id="fe.study_cycle">
+				<source>Study Cycle</source>
+			</trans-unit>
+			<trans-unit id="fe.study_type">
+				<source>Study Type</source>
+			</trans-unit>
+			<trans-unit id="fe.mode_of_study">
+				<source>Mode of Study</source>
+			</trans-unit>
+			<trans-unit id="fe.language">
+				<source>Language</source>
+			</trans-unit>
+			<trans-unit id="fe.status">
+				<source>Status</source>
+			</trans-unit>
+			<trans-unit id="fe.active">
+				<source>Active</source>
+			</trans-unit>
+			<trans-unit id="fe.inactive">
+				<source>Inactive / Historical</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.filter.search_placeholder">
+				<source>Search study programmes...</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.inactive_badge">
+				<source>Inactive / historical programme</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.inactive_notice">
+				<source>Inactive / historical study programme — enrolment is closed.</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.back_to_archive">
+				<source>Back to programme archive</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.decision_body">
+				<source>Decision Body</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.decision_number">
+				<source>Decision Number</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.decision_date">
+				<source>Decision Date</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.valid_to">
+				<source>Valid to</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.change_type">
+				<source>Change Type</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.change_percentage">
+				<source>Change Percentage</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.decision_body_values.senate">
+				<source>Senate</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.decision_body_values.faculty_council">
+				<source>Faculty Council</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.decision_body_values.other">
+				<source>Other</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.status_values.draft">
+				<source>Draft</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.status_values.adopted">
+				<source>Adopted</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.status_values.active">
+				<source>Active</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.status_values.archived">
+				<source>Archived</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.change_type_values.new">
+				<source>New study programme</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.change_type_values.modification">
+				<source>Change / amendment</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.change_type_values.modernization">
+				<source>Regular modernization</source>
+			</trans-unit>
+			<trans-unit id="studyprogram.change_type_values.other">
+				<source>Other</source>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

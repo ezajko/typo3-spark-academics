@@ -27,6 +27,7 @@ class StudyProgram extends AbstractEntity
 {
     protected string $title = '';
     protected string $acronym = '';
+    protected string $slug = '';
     protected string $uuid = '';
     protected string $description = '';
     protected string $summary = '';
@@ -135,6 +136,16 @@ class StudyProgram extends AbstractEntity
         $this->acronym = $acronym;
     }
 
+    public function getSlug(): string
+    {
+        return $this->slug;
+    }
+
+    public function setSlug(string $slug): void
+    {
+        $this->slug = $slug;
+    }
+
     public function getUuid(): string
     {
         return $this->uuid;
@@ -166,6 +177,11 @@ class StudyProgram extends AbstractEntity
     }
 
     public function isActive(): bool
+    {
+        return $this->isActive;
+    }
+
+    public function getIsActive(): bool
     {
         return $this->isActive;
     }

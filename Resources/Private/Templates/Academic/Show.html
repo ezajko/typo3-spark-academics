@@ -31,7 +31,7 @@
                 </f:defaultCase>
             </f:switch>
             <f:render partial="Academic/Entities/{entityType}/Show/{viewType}"
-                arguments="{item: item, detailPid: detailPid, settings: settings}" />
+                arguments="{item: item, detailPid: detailPid, settings: settings, personDetailPid: personDetailPid, projectDetailPid: projectDetailPid}" />
         </f:then>
         <f:else>
             <p><f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:item.not_found" /></p>

@@ -206,6 +206,22 @@ class AcademicController extends ActionController
         // Get repository and execute query
         $repository = $this->getRepositoryForEntity($entityType);
         $items = $repository->findByDemand($demand);
+
+        // Preserve explicit selection order for Person Portrait grids (e.g. chronological Deans)
+        if ($entityType === 'Person'
+            && ($settings['view']['viewType']['person'] ?? '') === 'Portrait'
+            && $demand->hasSelectedUids()
+        ) {
+            $orderMap = array_flip(array_map('intval', $demand->getSelectedUids()));
+            $sorted = $items->toArray();
+            usort($sorted, static function ($a, $b) use ($orderMap): int {
+                $uidA = (int)($a->_getProperty('_localizedUid') ?: $a->getUid());
+                $uidB = (int)($b->_getProperty('_localizedUid') ?: $b->getUid());
+                return ($orderMap[$uidA] ?? ($orderMap[$a->getUid()] ?? PHP_INT_MAX))
+                    <=> ($orderMap[$uidB] ?? ($orderMap[$b->getUid()] ?? PHP_INT_MAX));
+            });
+            $items = $sorted;
+        }
         
         // Assign filter lookup data for frontend forms
         $this->assignFilterLookupData($entityType, $requestFilter);

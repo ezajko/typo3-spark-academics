@@ -1,0 +1,78 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<!--
+    Person List/Portrait Template
+    Clean 3:4 portrait card grid for historical Deans, ANUBiH Academicians, and Professors Emeriti.
+    Author: Ernedin Zajko <ezajko@root.ba>
+-->
+<f:if condition="{items}">
+    <f:then>
+        <div class="row row-cols-2 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+            <f:for each="{items}" as="item">
+                <div class="col">
+                    <div class="card h-100 border">
+                        <div class="ratio bg-body-tertiary overflow-hidden" style="--bs-aspect-ratio: 133.333%;">
+                            <f:if condition="{item.mediaImage}">
+                                <f:then>
+                                    <f:media file="{item.mediaImage}" class="w-100 h-100"
+                                        alt="{f:if(condition: item.academicTitle.abbreviation, then: '{item.academicTitle.abbreviation} ')}{item.firstName} {item.lastName}"
+                                        style="object-fit: cover; object-position: top;" />
+                                </f:then>
+                                <f:else>
+                                    <div class="d-flex align-items-center justify-content-center w-100 h-100">
+                                        <i class="bi bi-person fs-1 text-muted" aria-hidden="true"></i>
+                                    </div>
+                                </f:else>
+                            </f:if>
+                        </div>
+
+                        <div class="card-body p-3">
+                            <h3 class="card-title h6 mb-1 fw-semibold">
+                                <f:if condition="{item.landingPage}">
+                                    <f:then>
+                                        <f:link.typolink parameter="{item.landingPage}"
+                                            class="text-decoration-none text-body stretched-link">
+                                            <f:if condition="{item.academicTitle.abbreviation}">{item.academicTitle.abbreviation} </f:if>{item.firstName} {item.lastName}
+                                        </f:link.typolink>
+                                    </f:then>
+                                    <f:else>
+                                        <f:if condition="{item.staffStatus} == 'active' || {item.biography}">
+                                            <f:then>
+                                                <f:link.action action="show" arguments="{person: item}" pageUid="{detailPid}"
+                                                    pluginName="Show" extensionName="Academics"
+                                                    class="text-decoration-none text-body stretched-link">
+                                                    <f:if condition="{item.academicTitle.abbreviation}">{item.academicTitle.abbreviation} </f:if>{item.firstName} {item.lastName}
+                                                </f:link.action>
+                                            </f:then>
+                                            <f:else>
+                                                <f:if condition="{item.academicTitle.abbreviation}">{item.academicTitle.abbreviation} </f:if>{item.firstName} {item.lastName}
+                                            </f:else>
+                                        </f:if>
+                                    </f:else>
+                                </f:if>
+                            </h3>
+
+                            <f:if condition="{item.position}">
+                                <f:then>
+                                    <p class="card-text text-muted small mb-0">{item.position}</p>
+                                </f:then>
+                                <f:else>
+                                    <f:if condition="{item.academicRank}">
+                                        <p class="card-text text-muted small mb-0">{item.academicRank.title}</p>
+                                    </f:if>
+                                </f:else>
+                            </f:if>
+                        </div>
+                    </div>
+                </div>
+            </f:for>
+        </div>
+    </f:then>
+    <f:else>
+        <div class="alert alert-info">
+            <i class="bi bi-info-circle me-2" aria-hidden="true"></i>
+            <f:translate key="LLL:EXT:academics/Resources/Private/Language/locallang.xlf:fe.no_results" />
+        </div>
+    </f:else>
+</f:if>
+
+</html>

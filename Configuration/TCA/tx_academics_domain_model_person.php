@@ -630,6 +630,8 @@ return [
                     ['Inactive', 'inactive'],
                     ['Sabbatical', 'sabbatical'],
                     ['Retired', 'retired'],
+                    ['Former / Historical', 'former'],
+                    ['Deceased / In Memoriam', 'deceased'],
                 ],
                 'default' => 'active',
             ],

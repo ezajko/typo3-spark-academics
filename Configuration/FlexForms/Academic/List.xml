@@ -244,6 +244,10 @@
                                     <label>Default</label>
                                     <value>Default</value>
                                 </numIndex>
+                                <numIndex index="1">
+                                    <label>Portrait Grid (Deans / Academicians / Emeriti)</label>
+                                    <value>Portrait</value>
+                                </numIndex>
                             </items>
                         </config>
                     </settings.view.viewType.person>
@@ -348,6 +352,14 @@
                                 <numIndex index="4">
                                     <label>Retired</label>
                                     <value>retired</value>
+                                </numIndex>
+                                <numIndex index="5">
+                                    <label>Former / Historical</label>
+                                    <value>former</value>
+                                </numIndex>
+                                <numIndex index="6">
+                                    <label>Deceased / In Memoriam</label>
+                                    <value>deceased</value>
                                 </numIndex>
                             </items>
                             <minitems>0</minitems>

@@ -1,11 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
 
-<f:if condition="!{settings.view.frontendFilter.enabled}">
-    <div class="mb-4">
-        <f:render partial="Academic/Entities/StudyProgram/List/Filter" arguments="{_all}" />
-    </div>
-</f:if>
-
 <div class="row row-cols-1 row-cols-lg-2 g-4">
     <f:for each="{items}" as="item">
         <div class="col">

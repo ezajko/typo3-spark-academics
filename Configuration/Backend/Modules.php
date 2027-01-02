@@ -12,7 +12,7 @@
 return [
     'academic' => [
         'labels' => 'LLL:EXT:academics/Resources/Private/Language/locallang_mod.xlf:academic_category',
-        'iconIdentifier' => 'content-user',
+        'iconIdentifier' => 'actions-graduation-cap',
         'position' => ['before' => 'site'],
         'access' => 'user',
         'workspaces' => '*',
@@ -23,6 +23,7 @@ return [
         'access' => 'user',
         'workspaces' => '*',
         'path' => '/module/academic/academics-person',
+        'iconIdentifier' => 'content-user',
         'labels' => 'LLL:EXT:academics/Resources/Private/Language/locallang_mod.xlf:person',
         'extensionName' => 'Academics',
         'controllerActions' => [
@@ -36,6 +37,7 @@ return [
         'access' => 'user',
         'workspaces' => '*',
         'path' => '/module/academic/academics-organization',
+        'iconIdentifier' => 'content-building',
         'labels' => 'LLL:EXT:academics/Resources/Private/Language/locallang_mod.xlf:organization',
         'extensionName' => 'Academics',
         'controllerActions' => [
@@ -49,6 +51,7 @@ return [
         'access' => 'user',
         'workspaces' => '*',
         'path' => '/module/academic/academics-course',
+        'iconIdentifier' => 'content-book',
         'labels' => 'LLL:EXT:academics/Resources/Private/Language/locallang_mod.xlf:course',
         'extensionName' => 'Academics',
         'controllerActions' => [
@@ -62,6 +65,7 @@ return [
         'access' => 'user',
         'workspaces' => '*',
         'path' => '/module/academic/academics-program',
+        'iconIdentifier' => 'apps-clipboard-list',
         'labels' => 'LLL:EXT:academics/Resources/Private/Language/locallang_mod.xlf:program',
         'extensionName' => 'Academics',
         'controllerActions' => [
@@ -75,6 +79,7 @@ return [
         'access' => 'user',
         'workspaces' => '*',
         'path' => '/module/academic/academics-project',
+        'iconIdentifier' => 'content-briefcase',
         'labels' => 'LLL:EXT:academics/Resources/Private/Language/locallang_mod.xlf:project',
         'extensionName' => 'Academics',
         'controllerActions' => [
